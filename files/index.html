@@ -1,0 +1,4110 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f3f5f4" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="https://h1turaev.github.io/" property="og:url"/>
+<meta content="Humoyun Turaev (Ray) | Senior Lead Developer, Seeann Solution" property="og:title"/>
+<meta content="https://h1turaev.github.io/img/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://h1turaev.github.io/" rel="canonical"/>
+<meta content="시안솔루션(인천 송도) 의료 주문 플랫폼 시니어 리드 개발자. 플랫폼을 빈 저장소에서 설계해 코드부터 무중단 배포 · 인프라까지 구축. 풀스택 · DevOps, Next.js, NestJS, MySQL, AWS, Terraform. Senior Lead Developer for the medical ordering platform at Seeann Solution, Incheon: designed it from scratch, from the code to zero-downtime releases and infrastructure." property="og:description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141412'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%23ffc71f'%3E%3E_%3C/text%3E%3C/svg%3E" rel="icon"/>
+<title>
+      Humoyun Turaev (Ray) · Senior Full-Stack &amp; DevOps Engineer
+    </title>
+<meta content="Senior full-stack and DevOps engineer in Korea. Designed a medical ordering platform from scratch: Next.js 16, NestJS, MySQL, Terraform, zero-downtime releases, measured results." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+      /* Layout: one dark terminal column; text left, evidence (screens, diagrams, logs) right; code rain only in the hero. */
+      :root {
+        --void: #f4f4f1;
+        --panel: #ffffff;
+        --panel2: #f8f8f5;
+        --line: #e4e4de;
+        --line2: #cdcdc5;
+        --ink: #141412;
+        --text: #2a2a26;
+        --dim: #5a5a53;
+        --faint: #6d6d65;
+        --yel: #ffc71f;
+        --yel-deep: #d39b00;
+        --yel-soft: #fff1bf;
+        --phos: var(--ink);
+        --phos-mid: var(--ink);
+        --before: #96968d;
+        --sans:
+          "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+          "Noto Sans KR", system-ui, sans-serif;
+        --data:
+          "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, "SFMono-Regular",
+          Menlo, Consolas, monospace;
+        --mono: var(--sans);
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 64px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        background: var(--void);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.72;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+        -webkit-font-smoothing: antialiased;
+      }
+      #app:not([data-l="en"]) [lang="en"] {
+        display: none;
+      }
+      #app[data-l="en"] [lang="ko"] {
+        display: none;
+      }
+      a {
+        color: var(--phos);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line2);
+      }
+      a:hover {
+        border-bottom-color: var(--phos);
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--phos);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding-inline: 20px;
+      }
+
+      /* top bar */
+      .top {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--line);
+      }
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 52px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--dim);
+        border: 0;
+        white-space: nowrap;
+      }
+      .brand b {
+        color: var(--phos);
+        font-weight: 500;
+      }
+      .nav {
+        display: flex;
+        gap: 18px;
+        font-family: var(--mono);
+        font-size: 13px;
+        flex-wrap: wrap;
+        margin-left: auto;
+      }
+      .nav a {
+        color: var(--dim);
+        border: 0;
+      }
+      .nav a:hover {
+        color: var(--phos);
+      }
+      .lang {
+        display: flex;
+        border: 1px solid var(--line2);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .lang button {
+        font-family: var(--mono);
+        font-size: 12px;
+        background: transparent;
+        color: var(--dim);
+        border: 0;
+        padding: 4px 10px;
+        cursor: pointer;
+      }
+      .lang button[aria-pressed="true"] {
+        background: var(--phos);
+        color: var(--void);
+      }
+      @media (max-width: 720px) {
+        .top .wrap {
+          gap: 4px 12px;
+          padding-block: 6px;
+        }
+        .nav {
+          order: 3;
+          width: 100%;
+          margin-left: 0;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          gap: 16px;
+          padding: 2px 0 4px;
+          scrollbar-width: none;
+        }
+        .nav::-webkit-scrollbar {
+          display: none;
+        }
+        .nav a {
+          white-space: nowrap;
+        }
+        .lang {
+          margin-left: auto;
+        }
+        html {
+          scroll-padding-top: 96px;
+        }
+      }
+
+      /* hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+      #rain {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        opacity: 0.9;
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.1) 0%,
+          rgba(0, 0, 0, 0.16) 45%,
+          #000 78%
+        );
+        mask-image: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.1) 0%,
+          rgba(0, 0, 0, 0.16) 45%,
+          #000 78%
+        );
+      }
+      @media (max-width: 720px) {
+        #rain {
+          -webkit-mask-image: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.25) 70%,
+            #000
+          );
+          mask-image: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.25) 70%,
+            #000
+          );
+        }
+      }
+      .hero .wrap {
+        position: relative;
+        padding-block: 88px 72px;
+      }
+      .prompt {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--phos-mid);
+        margin: 0 0 18px;
+      }
+      .prompt .cur {
+        display: inline-block;
+        width: 0.6em;
+        height: 1.05em;
+        background: var(--phos);
+        vertical-align: -2px;
+        margin-left: 4px;
+        animation: blink 1.1s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .prompt .cur {
+          animation: none;
+        }
+      }
+      .hero h1 {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: clamp(38px, 6.4vw, 76px);
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        margin: 0;
+        color: var(--ink);
+        text-shadow: none;
+      }
+      .hero .alt {
+        display: block;
+        font-family: var(--sans);
+        font-weight: 500;
+        font-size: clamp(17px, 2vw, 22px);
+        letter-spacing: 0;
+        color: var(--dim);
+        margin-top: 14px;
+        text-shadow: none;
+      }
+      .role {
+        font-family: var(--mono);
+        font-size: clamp(14px, 1.5vw, 16px);
+        color: var(--phos);
+        margin: 22px 0 0;
+      }
+      .thesis {
+        font-size: clamp(19px, 2.2vw, 25px);
+        line-height: 1.5;
+        max-width: 30em;
+        margin: 26px 0 0;
+        color: var(--text);
+        text-wrap: balance;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, max-content));
+        gap: 6px 36px;
+        margin: 36px 0 0;
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      .facts div {
+        display: flex;
+        flex-direction: column;
+      }
+      .facts dt {
+        color: var(--faint);
+      }
+      .facts dd {
+        margin: 0;
+        color: var(--text);
+      }
+      @media (max-width: 720px) {
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .index {
+        list-style: none;
+        padding: 0;
+        margin: 44px 0 0;
+        max-width: 760px;
+        border-top: 1px solid var(--line);
+      }
+      .index li {
+        border-bottom: 1px solid var(--line);
+      }
+      .index a {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr) auto;
+        gap: 16px;
+        padding: 12px 0;
+        border: 0;
+        color: var(--text);
+        align-items: baseline;
+      }
+      .index a:hover .ip {
+        color: var(--phos);
+      }
+      .ip {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--phos-mid);
+      }
+      .it {
+        font-size: 15px;
+      }
+      .is {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        white-space: nowrap;
+      }
+      @media (max-width: 620px) {
+        .index a {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .is {
+          white-space: normal;
+        }
+      }
+
+      /* sections */
+      section {
+        border-bottom: 1px solid var(--line);
+      }
+      section > .wrap {
+        padding-block: 80px;
+      }
+      .sec-path {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--phos-mid);
+        margin: 0 0 10px;
+      }
+      h2 {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: clamp(26px, 3.4vw, 38px);
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        margin: 0;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+      .sec-meta {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--dim);
+        margin: 12px 0 0;
+      }
+      .sec-intro {
+        max-width: 44em;
+        margin: 20px 0 0;
+        color: var(--text);
+      }
+      .case {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+        gap: 44px;
+        margin-top: 64px;
+        padding-top: 44px;
+        border-top: 1px dashed var(--line2);
+      }
+      .case.flip {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      }
+      .case.flip > .txt {
+        order: 2;
+      }
+      @media (max-width: 900px) {
+        .case,
+        .case.flip {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .case.flip > .txt {
+          order: 0;
+        }
+      }
+      .txt,
+      .ev {
+        min-width: 0;
+      }
+      .ev {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      p.path {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--faint);
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: clamp(21px, 2.3vw, 26px);
+        line-height: 1.35;
+        margin: 0;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+      .lead {
+        margin: 14px 0 0;
+        color: var(--text);
+      }
+      .decision {
+        margin: 18px 0 0;
+        padding: 12px 14px;
+        border-left: 2px solid var(--phos);
+        background: var(--panel);
+        font-size: 15.5px;
+      }
+      .decision b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--phos);
+        margin-right: 8px;
+      }
+      .dec {
+        margin: 22px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .dec .d {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+      .dec dt {
+        font-family: var(--mono);
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--phos);
+      }
+      .dec dt::before {
+        content: "> ";
+        color: var(--faint);
+      }
+      .dec dd {
+        margin: 0;
+        font-size: 15px;
+        color: var(--text);
+      }
+      .rej {
+        margin: 16px 0 0;
+        font-size: 14.5px;
+        color: var(--dim);
+      }
+      .rej b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--before);
+        margin-right: 6px;
+      }
+      .counts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        margin: 22px 0 0;
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .counts b {
+        display: block;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      /* evidence */
+      .win {
+        margin: 0;
+        border: 1px solid var(--line2);
+        background: var(--panel);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .win .bar {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .win img {
+        width: 100%;
+      }
+      .win figcaption {
+        font-size: 13px;
+        color: var(--dim);
+        padding: 9px 12px;
+        border-top: 1px solid var(--line);
+      }
+      .phones {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .gallery {
+        display: grid;
+        gap: 22px;
+        margin: 36px 0 8px;
+        width: min(1320px, calc(100vw - 40px));
+        margin-left: calc(50% - min(660px, 50vw - 20px));
+      }
+      .gallery.g5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .gallery.g3 {
+        grid-template-columns: repeat(3, minmax(0, 300px));
+        justify-content: center;
+        gap: 32px;
+      }
+      .gallery:focus-visible {
+        outline: 2px solid var(--phos);
+        outline-offset: 6px;
+      }
+      .ph {
+        margin: 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ph img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 26px;
+        border: 1px solid var(--line2);
+        box-shadow:
+          0 0 0 6px #ffffff,
+          0 0 0 7px var(--line),
+          0 28px 60px -28px rgba(20, 20, 18, 0.3);
+      }
+      .ph-n {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--faint);
+      }
+      .ph figcaption {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--dim);
+      }
+      .ph figcaption b {
+        display: block;
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: 13.5px;
+        color: var(--phos);
+        margin-bottom: 2px;
+      }
+      @media (max-width: 1100px) {
+        .gallery.g5,
+        .gallery.g3 {
+          display: flex;
+          gap: 18px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          padding: 8px 8px 14px;
+        }
+        .gallery .ph {
+          flex: 0 0 min(250px, 64vw);
+          scroll-snap-align: start;
+        }
+      }
+      .phones.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 440px;
+      }
+      .ascii {
+        margin: 0;
+        border: 1px solid var(--line2);
+        background: var(--panel);
+        border-radius: 4px;
+      }
+      .ascii .path {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--line);
+        margin: 0;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .ascii pre {
+        margin: 0;
+        padding: 14px 14px 16px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11.6px;
+        line-height: 1.5;
+        color: var(--phos-mid);
+        white-space: pre;
+        tab-size: 2;
+      }
+      .log {
+        list-style: none;
+        margin: 0;
+        padding: 12px 14px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        font-family: var(--mono);
+        font-size: 12.6px;
+        line-height: 1.55;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .log li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 10px;
+      }
+      .log .t {
+        color: var(--faint);
+        grid-row: span 3;
+      }
+      .log .w {
+        color: var(--text);
+      }
+      .log .v {
+        font-size: 17px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .log .b {
+        color: var(--before);
+        font-weight: 500;
+      }
+      .log .arr {
+        color: var(--faint);
+        font-weight: 400;
+      }
+      .log .a {
+        color: var(--phos);
+      }
+      .log .h {
+        color: var(--dim);
+        font-family: var(--sans);
+        font-size: 12.6px;
+      }
+      .note {
+        font-size: 13.5px;
+        color: var(--dim);
+        margin: 14px 0 0;
+      }
+      .next {
+        margin: 22px 0 0;
+        font-size: 14.5px;
+        color: var(--dim);
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+      .next b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--text);
+        margin-right: 6px;
+      }
+      .gap {
+        margin: 20px 0 0;
+        padding: 12px 14px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel2);
+        font-size: 15px;
+      }
+      .gap b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--phos);
+      }
+
+      /* table */
+      .tbl {
+        overflow-x: auto;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13.5px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: 12.5px;
+        color: var(--faint);
+      }
+      td:first-child {
+        color: var(--ink);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      /* about */
+      .about {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 44px;
+        margin-top: 40px;
+      }
+      @media (max-width: 760px) {
+        .about {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .portrait {
+        margin: 0;
+        max-width: 200px;
+        align-self: start;
+        position: relative;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        overflow: hidden;
+        background: #000;
+      }
+      .portrait img {
+        filter: grayscale(1) contrast(1.15) brightness(0.92);
+        mix-blend-mode: screen;
+        opacity: 0.95;
+      }
+      .portrait::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--phos-mid);
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+      .portrait::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.28) 0 1px,
+          transparent 1px 3px
+        );
+        pointer-events: none;
+      }
+      .code {
+        margin: 24px 0 0;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      .code .path {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--line);
+        margin: 0;
+      }
+      .code ol {
+        list-style: none;
+        margin: 0;
+        padding: 12px 14px;
+        font-family: var(--mono);
+        font-size: 13.5px;
+        line-height: 1.65;
+        counter-reset: ln;
+      }
+      .code li {
+        display: grid;
+        grid-template-columns: 2.2em minmax(0, 1fr);
+        counter-increment: ln;
+      }
+      .code li::before {
+        content: counter(ln);
+        color: var(--faint);
+        text-align: right;
+        padding-right: 1em;
+      }
+      .code .k {
+        color: var(--phos);
+      }
+      .code .s {
+        color: var(--text);
+        font-family: var(--sans);
+      }
+      .code .c {
+        color: var(--faint);
+      }
+      .code .p {
+        color: var(--dim);
+      }
+
+      /* earlier + contact */
+      .grid2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 44px;
+        margin-top: 40px;
+      }
+      @media (max-width: 900px) {
+        .grid2 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .jobs {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .job h4 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .job .m {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--dim);
+        margin: 2px 0 6px;
+      }
+      .job p {
+        margin: 0;
+        font-size: 15px;
+      }
+      .contact {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .cbox {
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        padding: 12px 14px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .cbox .k {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--faint);
+      }
+      .cbox .v {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 14.5px;
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+      .copy {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--phos);
+        background: transparent;
+        border: 1px solid var(--line2);
+        border-radius: 3px;
+        padding: 2px 8px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      footer .wrap {
+        padding-block: 36px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--faint);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 28px;
+      }
+
+      .facts2 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 24px 0 0;
+      }
+      @media (max-width: 760px) {
+        .facts2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .facts2 div {
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        padding: 10px 12px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .facts2 dt {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--faint);
+      }
+      .facts2 dd {
+        margin: 2px 0 0;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .company {
+        margin: 28px 0 0;
+        padding: 16px 18px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        max-width: 60em;
+      }
+      .company .k {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--phos-mid);
+        margin: 0 0 6px;
+      }
+      .company p {
+        margin: 0;
+      }
+      .wide {
+        margin-top: 40px;
+      }
+      .stack td {
+        font-size: 13.5px;
+        vertical-align: top;
+      }
+      .stack td:first-child {
+        white-space: nowrap;
+        font-weight: 700;
+      }
+      .dbl {
+        margin: 20px 0 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 28px;
+      }
+      @media (max-width: 760px) {
+        .dbl {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .dbl div {
+        min-width: 0;
+      }
+      .dbl b {
+        display: block;
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: 13.5px;
+        color: var(--phos);
+      }
+      .dbl span {
+        font-size: 14.5px;
+      }
+      .how {
+        grid-column: 1/-1;
+        order: 3;
+        margin-top: -14px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .how > summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 12px 16px;
+        font-family: var(--mono);
+        font-size: 13.5px;
+        color: var(--phos);
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .how > summary::-webkit-details-marker {
+        display: none;
+      }
+      .how > summary > span {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        align-items: baseline;
+      }
+      #app:not([data-l="en"]) .how > summary > span[lang="en"],
+      #app[data-l="en"] .how > summary > span[lang="ko"] {
+        display: none;
+      }
+      @media (max-width: 600px) {
+        .how .hp {
+          display: none;
+        }
+      }
+      .how > summary::before {
+        content: "+";
+        flex: none;
+        width: 1.4ch;
+        color: var(--faint);
+      }
+      .how[open] > summary::before {
+        content: "-";
+      }
+      .how > summary:hover {
+        background: var(--panel2);
+      }
+      .how > summary:focus-visible {
+        outline: 2px solid var(--phos);
+        outline-offset: 2px;
+      }
+      .how .hp {
+        color: var(--faint);
+      }
+      .hw {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 8px 32px;
+        padding: 2px 18px 18px;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 900px) {
+        .hw {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .hw .hl {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--phos-mid);
+        margin: 16px 0 8px;
+      }
+      .hw ol {
+        margin: 0;
+        padding-left: 1.5em;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .hw ol li::marker {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      .hw li,
+      .hw p,
+      .hw dd {
+        font-size: 14.5px;
+        line-height: 1.65;
+      }
+      .hw p {
+        margin: 0;
+      }
+      .hw dl {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .hw dt {
+        font-weight: 600;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--ink);
+      }
+      .hw dd {
+        margin: 4px 0 0;
+        color: var(--text);
+      }
+      .hw code {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        color: var(--phos-mid);
+        overflow-wrap: anywhere;
+      }
+
+      .sheet {
+        --ink: #14201a;
+        --ink2: #3d4d43;
+        --ink3: #6a7a70;
+        --acc: #141412;
+        --rule: #d5e0d8;
+        background: #f7f9f7;
+        color: var(--ink);
+        font-family:
+          "IBM Plex Sans KR", "Pretendard", "Apple SD Gothic Neo",
+          "Malgun Gothic", system-ui, sans-serif;
+        font-size: 13.5px;
+        line-height: 1.55;
+        border-radius: 6px;
+        padding: 44px 48px;
+        max-width: 880px;
+        margin: 0 auto;
+        box-shadow:
+          0 0 0 1px var(--line2),
+          0 30px 80px -30px rgba(0, 0, 0, 0.9);
+      }
+      .sheet * {
+        box-sizing: border-box;
+      }
+      .sheet b {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .rs-head {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        padding-bottom: 18px;
+        border-bottom: 2px solid var(--ink);
+      }
+      .rs-photo {
+        width: 92px;
+        height: auto;
+        border-radius: 4px;
+        flex: none;
+        filter: none;
+      }
+      .rs-id {
+        min-width: 0;
+        flex: 1;
+      }
+      .sheet h3 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        font-family: inherit;
+      }
+      .sheet h3 small {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink3);
+        margin-left: 6px;
+        letter-spacing: 0;
+      }
+      .rs-title {
+        margin: 6px 0 10px;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--acc);
+      }
+      .rs-contact {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        font-size: 12.5px;
+        color: var(--ink2);
+      }
+      .rs-contact span {
+        color: var(--ink3);
+        margin-right: 6px;
+      }
+      .sheet section {
+        margin-top: 18px;
+        padding: 0;
+        border: 0;
+        min-height: 0;
+      }
+      .sheet h4 {
+        margin: 0 0 8px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--acc);
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 4px;
+      }
+      .sheet[lang="ko"] h4 {
+        letter-spacing: 0.06em;
+      }
+      .rs-sum {
+        margin: 0;
+        color: var(--ink2);
+      }
+      .rs-job,
+      .rs-proj {
+        margin-top: 12px;
+        break-inside: avoid;
+      }
+      .rs-job:first-of-type {
+        margin-top: 4px;
+      }
+      .rs-jh {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+      }
+      .rs-jh b {
+        font-size: 15px;
+      }
+      .rs-jh span {
+        margin-left: 8px;
+        font-size: 12.5px;
+        color: var(--ink3);
+      }
+      .rs-jh time {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        color: var(--ink3);
+        white-space: nowrap;
+      }
+      .rs-role {
+        margin: 1px 0 4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink2);
+      }
+      .rs-grp {
+        margin: 9px 0 3px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        color: var(--ink3);
+      }
+      .sheet b.ld {
+        color: var(--acc);
+      }
+      .rs-hl {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .rs-hl div {
+        border: 1px solid var(--rule);
+        border-top: 3px solid var(--acc);
+        border-radius: 4px;
+        padding: 9px 11px 10px;
+      }
+      .rs-hl b {
+        display: block;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--acc);
+      }
+      .rs-hl span {
+        display: block;
+        margin-top: 3px;
+        font-size: 11.5px;
+        line-height: 1.4;
+        color: var(--ink2);
+      }
+      @media (max-width: 700px) {
+        .rs-hl {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .dlink {
+        margin: 18px 0 0;
+        font-family: var(--mono);
+        font-size: 12.5px;
+      }
+      .dlink a {
+        color: var(--phos-mid);
+      }
+      .dlink a:hover {
+        color: var(--phos);
+      }
+      .more {
+        margin-top: 64px;
+        padding-top: 36px;
+        border-top: 1px dashed var(--line2);
+      }
+      .more h3 {
+        margin: 6px 0 0;
+        font-size: 19px;
+        color: var(--text);
+      }
+      .more ul {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 9px;
+        max-width: 54em;
+      }
+      .more li {
+        padding-left: 1.6em;
+        text-indent: -1.6em;
+      }
+      .more li::before {
+        content: "→ ";
+        font-family: var(--mono);
+        color: var(--phos-mid);
+      }
+      .more a {
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line2);
+      }
+      .more a:hover {
+        color: var(--phos);
+        border-bottom-color: var(--phos-mid);
+      }
+      .sheet ul:not(.rs-contact) {
+        margin: 0;
+        padding-left: 1.15em;
+      }
+      .sheet ul:not(.rs-contact) li {
+        margin: 2px 0;
+        color: var(--ink);
+      }
+      .sheet ul:not(.rs-contact) li::marker {
+        color: var(--acc);
+      }
+      .rs-proj p {
+        margin: 2px 0 0;
+        color: var(--ink2);
+      }
+      .rs-skills {
+        margin: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3px;
+      }
+      .rs-skills div {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 10px;
+      }
+      .rs-skills dt {
+        font-weight: 700;
+        font-size: 12.5px;
+        color: var(--ink);
+      }
+      .rs-skills dd {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--ink2);
+      }
+      .rs-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+      .rs-two p {
+        margin: 0;
+        color: var(--ink2);
+      }
+      .sheet .nw {
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .sheet {
+          padding: 26px 18px;
+          font-size: 13px;
+        }
+        .rs-head {
+          flex-direction: column;
+          gap: 14px;
+        }
+        .rs-jh {
+          flex-direction: column;
+          gap: 0;
+        }
+        .rs-two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .rs-skills div {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+        .sheet h3 {
+          font-size: 24px;
+        }
+      }
+
+      .rs-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0 26px;
+      }
+      .rs-btn {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--void);
+        background: var(--phos);
+        border-radius: 4px;
+        padding: 9px 14px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .rs-btn:hover {
+        background: #ffd34d;
+      }
+      .rs-btn:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .rs-stage {
+        padding: 0;
+      }
+
+      .svc {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .svc article {
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        padding: 16px 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+      }
+      .svc h3 {
+        font-family: var(--mono);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--phos);
+        margin: 0;
+        line-height: 1.35;
+      }
+      .svc p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--text);
+      }
+      .svc .tags {
+        margin-top: auto;
+        padding-top: 6px;
+        font-family: var(--mono);
+        font-size: 11.8px;
+        line-height: 1.6;
+        color: var(--dim);
+      }
+      .svc article.hl {
+        border-color: var(--phos-mid);
+      }
+
+      .proof-wrap {
+        margin-top: 26px;
+      }
+      .proof {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .proof th,
+      .proof td {
+        text-align: left;
+        vertical-align: top;
+        padding: 12px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .proof thead th {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--faint);
+        border-bottom: 1px solid var(--line2);
+      }
+      .proof td:first-child b {
+        display: block;
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--phos);
+        font-weight: 600;
+      }
+      .proof td:first-child span {
+        display: block;
+        font-family: var(--mono);
+        font-size: 11.8px;
+        color: var(--dim);
+        margin-top: 4px;
+        line-height: 1.5;
+      }
+      .proof td:nth-child(3) {
+        color: var(--ink);
+      }
+      .proof a {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--phos-mid);
+        white-space: nowrap;
+      }
+      @media (max-width: 860px) {
+        .proof thead {
+          display: none;
+        }
+        .proof,
+        .proof tbody,
+        .proof tr,
+        .proof td {
+          display: block;
+          width: 100%;
+        }
+        .proof tr {
+          border: 1px solid var(--line2);
+          border-radius: 4px;
+          margin-bottom: 12px;
+          background: var(--panel);
+        }
+        .proof td {
+          border: 0;
+          padding: 8px 14px;
+        }
+        .proof td:first-child {
+          padding-top: 14px;
+        }
+        .proof td:last-child {
+          padding-bottom: 14px;
+        }
+      }
+      .outcomes {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 26px;
+      }
+      @media (max-width: 1100px) {
+        .outcomes {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 860px) {
+        .outcomes {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .outcomes div {
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        padding: 16px;
+        background: var(--panel);
+      }
+      .outcomes .n {
+        font-family: var(--mono);
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--phos);
+        line-height: 1.2;
+      }
+      .outcomes .n s {
+        color: var(--before);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 18px;
+      }
+      .outcomes p {
+        margin: 6px 0 0;
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+      .stackline {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--dim);
+        margin: 18px 0 0;
+        max-width: 46em;
+      }
+      .org {
+        margin: 8px 0 0;
+        font-size: 15px;
+        color: var(--dim);
+      }
+      .org b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .org b,
+      .org .nw {
+        white-space: nowrap;
+      }
+      .opento {
+        margin: 12px 0 0;
+        font-size: 15px;
+        color: var(--text);
+      }
+      .opento b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--phos);
+        margin-right: 8px;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0 0;
+      }
+      .cta a {
+        font-family: var(--mono);
+        font-size: 13px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        padding: 8px 14px;
+        color: var(--text);
+        text-decoration: none;
+        background: var(--panel);
+      }
+      .cta a.pri {
+        background: var(--phos);
+        border-color: var(--phos);
+        color: var(--void);
+        font-weight: 600;
+      }
+      .cta a:hover {
+        border-color: var(--phos);
+      }
+      .cta a:focus-visible,
+      .totop:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .totop {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 30;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--void);
+        background: var(--phos);
+        border-radius: 4px;
+        padding: 8px 11px;
+        text-decoration: none;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .totop.on {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    
+      /* light professional theme: one sans family for reading, the mono face only for data (diagrams, logs, measured values) */
+      html, body { margin: 0; }
+      body { font-size: 16.5px; }
+      .ip { display: none; }
+      .index a { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; }
+      .it { font-size: 16px; font-weight: 500; color: var(--ink); }
+      .index a:hover .it { color: var(--phos); }
+      @media (min-width: 1080px) {
+        .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 80px; align-items: start; }
+        .hero .wrap > * { grid-column: 1; }
+        .hero .wrap > .index { grid-column: 2; grid-row: 1 / span 8; align-self: center; margin-top: 0; max-width: none; }
+        .index a { grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 15px 0; }
+      }
+      .prompt, .sec-path, .case p.path, .more p.path { display: none; }
+      .top { backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+      .brand { font-size: 15.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+      .brand b { color: var(--ink); }
+      .nav { font-size: 14px; }
+      .lang button { font-size: 12.5px; font-weight: 500; }
+      .lang button[aria-pressed="true"], .cta a.pri, .totop { color: var(--ink); background: var(--yel); }
+      .lang { border-color: var(--line2); }
+      a { border-bottom: 2px solid var(--yel); }
+      a:hover { border-bottom-color: var(--yel-deep); }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); }
+      .nav a, .brand, .index a, .cta a, .more a, .rs-btn, .totop, .ph a { border-bottom: 0; }
+      .nav a:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--yel); }
+      .hero { background: var(--panel); }
+      .hero .wrap { padding-block: 96px 76px; }
+      .hero h1 { font-family: var(--sans); font-weight: 700; font-size: clamp(46px, 7.4vw, 92px); letter-spacing: -0.04em; line-height: 0.98; }
+      .hero .alt { margin-top: 18px; }
+      .role { font-family: var(--sans); font-weight: 700; font-size: clamp(19px, 2.1vw, 24px); letter-spacing: -0.01em; margin-top: 30px; color: var(--ink); }
+      .role > span { background: linear-gradient(transparent 58%, var(--yel) 58%); padding: 0 3px; margin: 0 -3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .org { font-size: 16.5px; }
+      .thesis { color: var(--ink); max-width: 30em; line-height: 1.45; }
+      .stackline { font-size: 14.5px; max-width: 56em; line-height: 1.7; }
+      .opento b { font-weight: 700; }
+      .cta a { font-size: 15px; font-weight: 500; border-radius: 7px; padding: 11px 18px; background: var(--panel); border-color: var(--line2); color: var(--ink); }
+      .cta a { border: 1px solid var(--line2); }
+      .cta a.pri { background: var(--yel); border-color: var(--yel-deep); font-weight: 700; }
+      .cta a:hover { border-color: var(--ink); }
+      .cta a.pri:hover { background: #ffd34d; }
+      .facts { font-size: 14.5px; }
+      .ip { font-size: 14.5px; font-weight: 500; }
+      .is { font-size: 13.5px; }
+      h2 { font-family: var(--sans); font-weight: 700; font-size: clamp(30px, 3.9vw, 46px); letter-spacing: -0.03em; line-height: 1.12; }
+      h3 { letter-spacing: -0.018em; }
+      .sec-meta { font-size: 15px; }
+      .case { border-top: 1px solid var(--line); }
+      .dec dt { font-size: 16px; font-weight: 700; color: var(--ink); }
+      .dec dt::before { content: none; }
+      .dec dd { font-size: 15.5px; }
+      .decision b, .rej b, .gap b, .next b, .dbl b { font-weight: 700; }
+      .dbl b { font-size: 15.5px; color: var(--ink); }
+      .log, .code ol, .hw code, .outcomes .n, .counts b, .cbox .v { font-family: var(--data); }
+      .log { font-size: 12.8px; }
+      .log .h { font-size: 13.2px; }
+      .counts { font-size: 14px; }
+      .ascii, .log, .win, .code, .company, .how, .tbl, .gap, .cbox, .facts2 div, .outcomes div { border-radius: 8px; }
+      .ascii, .win, .code, .how, .tbl { overflow: hidden; }
+      .ascii .path, .code .path, .win .bar { font-size: 13px; background: var(--panel2); }
+      .ascii pre { color: #2a2a26; }
+      .outcomes div { border-top: 4px solid var(--yel); padding: 18px 18px 20px; }
+      .outcomes .n { font-size: 27px; letter-spacing: -0.02em; }
+      .company .k, .hw .hl, .facts2 dt, .cbox .k { font-size: 13px; font-weight: 500; }
+      th, .proof thead th { font-size: 13.5px; font-weight: 500; }
+      .proof td:first-child b { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+      .proof td:first-child span { font-size: 13px; }
+      .proof a, .dlink { font-size: 14px; font-weight: 500; }
+      .how > summary { font-size: 15px; font-weight: 500; }
+      .how .hp { display: none; }
+      .portrait { background: var(--panel2); border-radius: 8px; max-width: 220px; }
+      .portrait img { filter: none; mix-blend-mode: normal; opacity: 1; display: block; }
+      .portrait::before, .portrait::after { display: none; }
+      .code .s { color: var(--text); }
+      .job .m, footer .wrap, .copy { font-size: 13px; }
+      .more h3 { font-size: 21px; color: var(--ink); }
+      .more a { color: var(--ink); border-bottom: 2px solid var(--yel); }
+      .more li::before { color: var(--yel-deep); }
+      .dlink a, .proof a { border-bottom: 2px solid var(--yel); }
+      .decision { border-left-color: var(--yel); }
+      .svc article.hl { border-color: var(--yel-deep); }
+      .code .k { color: #8a6500; }
+      .hw code { color: #6b4f00; }
+      .log .a { font-weight: 600; }
+      .index a:hover .it { color: var(--ink); box-shadow: inset 0 -2px 0 var(--yel); }
+      .sheet { --acc: #141412; --ink: #141412; --ink2: #3c3c37; --ink3: #6d6d65; --rule: #dcdcd5; }
+      .sheet ul:not(.rs-contact) li::marker { color: var(--yel-deep); }
+      .rs-hl div { border-top-color: var(--yel); }
+      .rs-btn { background: var(--yel); color: var(--ink); font-size: 14px; border-radius: 7px; padding: 10px 16px; border: 1px solid var(--yel-deep); }
+      .rs-btn:hover { background: #ffd34d; }
+      .rs-btn:focus-visible { outline: 2px solid var(--ink); }
+      .sheet { box-shadow: 0 0 0 1px var(--line2), 0 22px 48px -30px rgba(20, 20, 18, 0.35); background: #ffffff; }
+    </style>
+<script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Humoyun Turaev",
+        "alternateName": ["Ray", "후모윤"],
+        "jobTitle": "Senior Lead Developer",
+        "worksFor": { "@type": "Organization", "name": "Seeann Solution" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Incheon",
+          "addressCountry": "KR"
+        },
+        "url": "https://h1turaev.github.io/",
+        "sameAs": ["https://github.com/h1turaev"],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Jeonbuk National University"
+        },
+        "knowsLanguage": ["ko", "en", "ru", "uz"],
+        "knowsAbout": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "NestJS",
+          "MySQL",
+          "Redis",
+          "AWS",
+          "Terraform",
+          "Docker",
+          "DevOps"
+        ]
+      }
+    </script>
+</head>
+<body>
+<div data-l="ko" id="app">
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#top"><b>Humoyun Turaev</b></a>
+<nav aria-label="Sections" class="nav">
+<a href="#proof">Results</a><a href="#about">About</a><a href="#seeann">Seeann</a><a href="#seeann-delivery">DevOps</a><a href="#seeann-office">Office</a><a href="#point2point">Projects</a><a href="#stack">Stack</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+<a href="details.html">Deep dive</a></nav>
+<div aria-label="Language" class="lang" role="group">
+<button aria-pressed="true" data-set="ko" id="btn-ko" type="button">
+              KO</button><button aria-pressed="false" data-set="en" id="btn-en" type="button">
+              EN
+            </button>
+</div>
+</div>
+</header>
+<main id="top">
+<div class="hero">
+
+<div class="wrap">
+<p class="prompt">
+              $ whoami<span aria-hidden="true" class="cur"></span>
+</p>
+<h1>
+              Humoyun Turaev<span class="alt"><span lang="ko">후모윤 · Ray</span><span lang="en">후모윤 (Ray)</span></span>
+</h1>
+<p class="role">
+<span lang="ko">의료 주문 플랫폼 시니어 리드 개발자</span><span lang="en">Senior Lead Developer, Medical Ordering Platform</span>
+</p>
+<p class="org">
+<span lang="ko"><b>시안솔루션 (Seeann Solution)</b> ·
+                <span class="nw">인천 송도</span> ·
+                <span class="nw">풀스택 · DevOps</span></span><span lang="en"><b>Seeann Solution</b> ·
+                <span class="nw">Songdo, Incheon</span> ·
+                <span class="nw">Full-Stack &amp; DevOps</span></span>
+</p>
+<p class="thesis">
+<span lang="ko">의료 주문 플랫폼을 빈 저장소에서부터 설계해, 코드부터 무중단
+                배포와 운영 인프라까지 직접 만들었습니다.</span><span lang="en">I designed a medical ordering platform from an empty repository
+                and built all of it, from the code to zero-downtime releases and
+                the infrastructure that runs it.</span>
+</p>
+<p class="stackline">
+              Next.js · React · TypeScript · NestJS · Node.js · MySQL ·
+              PostgreSQL · Redis · AWS · Terraform · Docker · NGINX · CI/CD · GitHub Actions · AI (RAG, MCP)
+            </p>
+<p class="opento">
+<span lang="ko"><b>찾는 일</b> 원격 프리랜서 · 계약 · 프로젝트, 국내외
+                모두</span><span lang="en"><b>Open to</b> remote freelance, contract and project work, in
+                Korea or abroad</span>
+</p>
+<div class="cta">
+<a class="pri" data-goatcounter-click="click-email" href="mailto:tuhucu97@gmail.com"><span lang="ko">이메일 보내기</span><span lang="en">Email me</span></a><a data-goatcounter-click="click-call" href="tel:+821079371119"><span lang="ko">전화</span><span lang="en">Call</span></a><a data-goatcounter-click="click-github" href="https://github.com/h1turaev" rel="noopener" target="_blank">GitHub</a><a href="#resume"><span lang="ko">이력서</span><span lang="en">Resume</span></a>
+</div>
+<dl class="facts">
+<div>
+<dt>
+<span lang="ko">거주지</span><span lang="en">Base</span>
+</dt>
+<dd>
+<span lang="ko">인천, 대한민국</span><span lang="en">Incheon, Korea</span>
+</dd>
+</div>
+<div>
+<dt><span lang="ko">비자</span><span lang="en">Visa</span></dt>
+<dd>
+<span lang="ko">E-7 취업비자</span><span lang="en">E-7 work visa</span>
+</dd>
+</div>
+<div>
+<dt>
+<span lang="ko">경력</span><span lang="en">Experience</span>
+</dt>
+<dd>
+<span lang="ko">5년 이상</span><span lang="en">5+ years</span>
+</dd>
+</div>
+<div>
+<dt>
+<span lang="ko">언어</span><span lang="en">Languages</span>
+</dt>
+<dd>KO EN RU UZ</dd>
+</div>
+</dl>
+<ul class="index">
+<li>
+<a href="#seeann"><span class="ip">~/seeann</span><span class="it"><span lang="ko">시안솔루션 주문 플랫폼 · 서버 · DB</span><span lang="en">Seeann ordering platform, servers, DBs</span></span><span class="is"><span lang="ko">시니어 리드 개발자</span><span lang="en">Senior Lead Developer</span></span></a>
+</li>
+<li>
+<a href="#seeann-delivery"><span class="ip">~/seeann/delivery</span><span class="it"><span lang="ko">배포 · 인프라를 코드로: 무중단 배포, 자동 복구, 시점
+                      복원</span><span lang="en">Releases and infrastructure as code: zero downtime,
+                      self-healing, point-in-time restore</span></span><span class="is">DevOps</span></a>
+</li>
+<li>
+<a href="#seeann-office"><span class="ip">~/seeann-office</span><span class="it"><span lang="ko">SEEANN OFFICE 사내 오피스 플랫폼</span><span lang="en">SEEANN OFFICE internal platform</span></span><span class="is"><span lang="ko">운영 중</span><span lang="en">In production</span></span></a>
+</li>
+<li>
+<a href="#point2point"><span class="ip">~/point2point</span><span class="it"><span lang="ko">우즈베키스탄 택시 서비스</span><span lang="en">Taxi service for Uzbekistan</span></span><span class="is"><span lang="ko">개인 프로젝트, MVP</span><span lang="en">Personal, MVP</span></span></a>
+</li>
+<li>
+<a href="#milli"><span class="ip">~/milli</span><span class="it"><span lang="ko">우즈베키스탄 국민 메신저</span><span lang="en">National messenger for Uzbekistan</span></span><span class="is"><span lang="ko">개인 프로젝트, 프로토타입</span><span lang="en">Personal, prototype</span></span></a>
+</li>
+<li>
+<a href="#resume"><span class="ip">~/resume</span><span class="it"><span lang="ko">이력서</span><span lang="en">Resume</span></span><span class="is"><span lang="ko">PDF 다운로드</span><span lang="en">PDF download</span></span></a>
+</li>
+</ul>
+</div>
+</div>
+<section id="proof">
+<div class="wrap">
+<p class="sec-path">~/results</p>
+<h2 lang="ko">주요 결과</h2>
+<h2 lang="en">Key results</h2>
+<div class="outcomes">
+<div>
+<p class="n">3 / 4 <s>→</s> 0</p>
+<p lang="ko">
+                  첫 화면 전에 브라우저가 보내던 API 요청. 서버 prefetch와
+                  하이드레이션으로 행이 첫 HTML에 들어 있습니다.
+                </p>
+<p lang="en">
+                  Browser API calls before the first paint. Server prefetch and
+                  hydration put the rows in the first HTML.
+                </p>
+</div>
+<div>
+<p class="n">291 <s>→</s> 966 rps</p>
+<p lang="ko">
+                  목록 API 처리량. 304 응답과 캐시로 서버와 DB 부담을
+                  줄였습니다.
+                </p>
+<p lang="en">
+                  List API throughput. 304 responses and caching took load off
+                  the servers and the DB.
+                </p>
+</div>
+<div><p class="n">100 <s>→</s> 0</p><p lang="ko">주문 코드 충돌. 예전에는 동시 주문 100건이 모두 충돌했고, 지금은 의사 200명이 인스턴스 2개에 동시에 주문해도 2.3초에 서로 다른 코드 200개가 나옵니다.</p><p lang="en">Order-code collisions. All 100 parallel orders used to collide; now 200 doctors ordering at once across 2 instances get 200 distinct codes in 2.3 s.</p></div>
+<div>
+<p class="n">1.68 GiB <s>→</s> 122 MiB</p>
+<p lang="ko">
+                  AI 분할의 메모리 피크. 할당 지점까지 추적해 청크로 나눴고,
+                  결과는 수학적으로 같습니다.
+                </p>
+<p lang="en">
+                  Peak memory of AI segmentation. Traced to one allocation and
+                  chunked; the output is mathematically identical.
+                </p>
+</div>
+</div>
+<div class="proof-wrap">
+<table class="proof">
+<thead>
+<tr>
+<th>
+<span lang="ko">역량</span><span lang="en">Skill</span>
+</th>
+<th>
+<span lang="ko">실제로 쓴 곳</span><span lang="en">Where I used it</span>
+</th>
+<th>
+<span lang="ko">결과 (측정값)</span><span lang="en">Result (measured)</span>
+</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<b><span lang="ko">프런트엔드</span><span lang="en">Frontend</span></b><span>Next.js 16 · React 19 · TypeScript · FSD</span>
+</td>
+<td>
+<span lang="ko">시안 주문 플랫폼, SEEANN OFFICE (Univer, AG Grid)</span><span lang="en">Seeann ordering platform, SEEANN OFFICE (Univer, AG
+                        Grid)</span>
+</td>
+<td>
+<span lang="ko">첫 로드 브라우저 API 호출 3/4 → 0, 재방문 TTFB 82 → 32
+                        ms, 첫 로드 JS 539 → 332 KB, Playwright 130개</span><span lang="en">Cold-load browser API calls 3/4 → 0, repeat-visit TTFB
+                        82 → 32 ms, first-load JS 539 → 332 KB, 130 Playwright
+                        tests</span>
+</td>
+<td>
+<a href="details.html#seeann-first-paint"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<b><span lang="ko">DevOps · 인프라</span><span lang="en">DevOps and infrastructure</span></b><span>AWS · Terraform · Docker · NGINX · PM2 · GitHub Actions · GHCR · SSM · CloudWatch</span>
+</td>
+<td>
+<span lang="ko">시안 주문 플랫폼 운영 구성, 지금은 AWS 서버 5대 이상 + 사내 스토리지 · GPU 서버</span><span lang="en">Seeann platform production setup; more than 5 AWS servers + on-prem storage and GPU servers today</span>
+</td>
+<td>
+<span lang="ko">앱별 blue/green 무중단 배포와 자동 복귀, 10초 watchdog, 장애 시나리오 157건 검증, 경보 36개를 월 약 10달러로, Docker 이미지 약 1 GB → 약 200 MB, 2년 멈춘 프로젝트 1주 만에 재가동</span><span lang="en">Zero-downtime blue/green with automatic rollback, a 10 s watchdog, 157 failure scenarios verified, 36 alarms for about $10 a month, Docker image ~1 GB → ~200 MB, a project idle for 2 years back up in 1 week</span>
+</td>
+<td>
+<a href="#seeann-delivery"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<b><span lang="ko">백엔드</span><span lang="en">Backend</span></b><span>NestJS · Node.js · FastAPI · Socket.IO · SSE</span>
+</td>
+<td>
+<span lang="ko">주문 API · 파일 API, 오피스 API, 두네모 STT · TTS ·
+                        OCR</span><span lang="en">Order and file APIs, office API, NemoAI
+                        STT/TTS/OCR</span>
+</td>
+<td>
+<span lang="ko">부하 테스트에서 의사 200명 동시 주문 2.3초 · 혼선 0건,
+                        API e2e 테스트 220 + 332개</span><span lang="en">Load test: 200 doctors ordering at once in 2.3 s with 0
+                        mix-ups; 220 + 332 API e2e tests</span>
+</td>
+<td>
+<a href="#seeann-orders"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<b><span lang="ko">데이터베이스</span><span lang="en">Databases</span></b><span>MySQL · PostgreSQL · Redis · Prisma · Kysely</span>
+</td>
+<td>
+<span lang="ko">주문 DB, 설계 데이터 DB, 오피스 DB를 함께 운영</span><span lang="en">Order DB, planning-data DB and office DB run side by
+                        side</span>
+</td>
+<td>
+<span lang="ko">체크섬을 가진 추가형 마이그레이션 31개, 5분 binlog로 원하는 시각까지 복원, MySQL 9.7 이전 리허설 58/58 통과</span><span lang="en">31 additive checksummed migrations, restore to any minute from 5-minute binlogs, the move to MySQL 9.7 rehearsed with 58/58 checks</span>
+</td>
+<td>
+<a href="#seeann-db"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<b><span lang="ko">보안</span><span lang="en">Security</span></b><span>audit · tenant boundary · CSP · TLS</span>
+</td>
+<td>
+<span lang="ko">시안 주문 플랫폼, go-live 전 점검</span><span lang="en">Seeann ordering platform, before go-live</span>
+</td>
+<td>
+<span lang="ko">운영 의존성 취약점 78 → 0 (CI 게이트), 파일은 세션 ·
+                        주문 권한 뒤로, 관리회사 경계, CSP 위반 0건, DB 연결 TLS
+                        필수</span><span lang="en">Production dependency vulnerabilities 78 → 0 behind a
+                        CI gate, files behind session and order checks, a
+                        company boundary, 0 CSP violations, TLS-only DB
+                        connections</span>
+</td>
+<td>
+<a href="#seeann-security"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<b><span lang="ko">안정성 · 운영</span><span lang="en">Reliability and operations</span></b><span>root cause · durable tasks · self-healing</span>
+</td>
+<td>
+<span lang="ko">새 플랫폼의 주문 처리, AI 운영 에이전트</span><span lang="en">The new platform’s order flow, AI ops agent</span>
+</td>
+<td>
+<span lang="ko">어느 단계에서 멈춰도 이어서 처리되는 주문 작업, 장애 자동 복구 에이전트 단계적 도입 중</span><span lang="en">Order work that resumes from any step after a crash, self-healing agent rolling out in stages</span>
+</td>
+<td>
+<a href="#seeann-durable"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<b><span lang="ko">확장성 · 성능</span><span lang="en">Scaling and performance</span></b><span>Redis · ETag/304 · load tests · horizontal
+                        scaling</span>
+</td>
+<td>
+<span lang="ko">시안 주문 플랫폼</span><span lang="en">Seeann ordering platform</span>
+</td>
+<td>
+<span lang="ko">목록 API 291 → 966 rps, SSR 처리량 31 → 117 rps, 부하
+                        스크립트 의사 500 + 직원 40명 요청 4,813건 오류
+                        0건</span><span lang="en">List API 291 → 966 rps, SSR throughput 31 → 117 rps,
+                        load script with 500 doctors + 40 staff: 4,813 requests,
+                        0 errors</span>
+</td>
+<td>
+<a href="details.html#request-path"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<b><span lang="ko">AI · 자동화</span><span lang="en">AI and automation</span></b><span>RAG · MCP · LLM tool calling · GPU queue</span>
+</td>
+<td>
+<span lang="ko">두네모 폐쇄망 RAG, AI 분할 파이프라인, 오피스 AI
+                        어시스턴트</span><span lang="en">NemoAI air-gapped RAG, AI segmentation pipeline, office
+                        AI assistant</span>
+</td>
+<td>
+<span lang="ko">AI 메모리 피크 1.68 GiB → 122 MiB, 건당 205 → 145초
+                        (레거시), 동시 GPU 실행 4 → 1, AI 도구 12개</span><span lang="en">AI peak memory 1.68 GiB → 122 MiB, 205 → 145 s per case
+                        (legacy), concurrent GPU runs 4 → 1, 12 AI tools</span>
+</td>
+<td>
+<a href="details.html#seeann-ai"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<b><span lang="ko">모바일 · 실시간</span><span lang="en">Mobile and real-time</span></b><span>React Native · Expo · NestJS · PostgreSQL · ScyllaDB ·
+                        NATS</span>
+</td>
+<td>
+<span lang="ko">Point2Point 택시 서비스, Milli 메신저</span><span lang="en">Point2Point taxi service, Milli messenger</span>
+</td>
+<td>
+<span lang="ko">단위 테스트 119 + 72개, 실제 OSRM 경로 5.5 km · 8분,
+                        기기 3대 × 시드 5개 수렴 e2e</span><span lang="en">119 + 72 unit tests, a real OSRM route of 5.5 km / 8
+                        min, convergence e2e across 3 devices × 5 seeds</span>
+</td>
+<td>
+<a href="#point2point"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="about">
+<div class="wrap">
+<p class="sec-path">~/about</p>
+<h2 lang="ko">소개</h2>
+<h2 lang="en">About</h2>
+<div class="about">
+<figure class="portrait">
+<img alt="Portrait of Humoyun Turaev" height="532" src="img/photo.jpg" width="414"/>
+</figure>
+<div>
+<p class="sec-intro" lang="ko">
+                  후모윤(Ray)입니다. 우즈베키스탄 출신으로 한국에서 10년 가까이
+                  살고 있고, 전북대학교를 졸업했습니다. 대학에 다니면서 원격
+                  프런트엔드 개발자로 일을 시작했고, 이후 프리랜서로 백엔드와
+                  서버 배포까지 맡았으며, 두네모에서는 공공기관용 폐쇄망 LLM/RAG
+                  플랫폼을 만들었습니다. 한국에서 개발해 온 지 5년이 넘었습니다.
+                </p>
+<p class="sec-intro" lang="en">
+                  I’m Humoyun (Ray). I grew up in Uzbekistan, have lived
+                  in Korea for about ten years and graduated from Jeonbuk
+                  National University. I started as a remote frontend developer
+                  while still at university, then freelanced on the backend and
+                  server deployment, and at NemoAI I built an air-gapped LLM/RAG
+                  platform for public-sector clients. I have been developing in
+                  Korea for more than five years.
+                </p>
+<p class="sec-intro" lang="ko">
+                  인천 송도에 있는 시안솔루션(Seeann Solution) Medical Software
+                  R&amp;D팀에서 의료 주문 플랫폼의 시니어 리드 개발자로 일하고
+                  있습니다. 회사 웹 서비스와 그 서버, DB의 개발과 유지보수를
+                  책임지고, AI팀, 설계팀, 의료진과 함께 일합니다. AWS 서버 5대 이상과 사내 스토리지 서버, GPU 서버에서 레거시를 포함해 7개 이상의 서비스를 운영하고 있습니다.
+                </p>
+<p class="sec-intro" lang="en">
+                  At Seeann Solution in Songdo, Incheon, I’m the Senior
+                  Lead Developer for the medical ordering platform in the
+                  Medical Software R&amp;D Team. I’m responsible for
+                  developing and maintaining the company’s web services,
+                  their servers and their databases, working with the AI team,
+                  the design team and the surgeons who use our products. I run more than 7 services, legacy ones included, on more than 5 AWS servers, an on-prem storage server and a GPU server.
+                </p>
+
+
+
+
+<dl class="facts2">
+<div>
+<dt>
+<span lang="ko">역할</span><span lang="en">Role</span>
+</dt>
+<dd>
+<span lang="ko">시니어 리드 개발자 (R&amp;D팀)</span><span lang="en">Senior Lead Developer (R&amp;D)</span>
+</dd>
+</div>
+<div>
+<dt>
+<span lang="ko">서버</span><span lang="en">Servers</span>
+</dt>
+<dd>
+<span lang="ko">AWS 5대 + 사내 GPU 서버</span><span lang="en">AWS ×5 + on-prem GPU server</span>
+</dd>
+</div>
+<div>
+<dt>
+<span lang="ko">서비스</span><span lang="en">Services</span>
+</dt>
+<dd>
+<span lang="ko">운영 7개 이상 (레거시 · 오피스 포함) + 신규 플랫폼</span><span lang="en">7+ in production (incl. legacy and OFFICE) + new platform</span>
+</dd>
+</div>
+
+<div>
+<dt>
+<span lang="ko">테스트</span><span lang="en">Tests</span>
+</dt>
+<dd>
+<span lang="ko">Playwright 130 · API e2e 552</span><span lang="en">Playwright 130, API e2e 552</span>
+</dd>
+</div>
+<div>
+<dt>
+<span lang="ko">배포</span><span lang="en">Releases</span>
+</dt>
+<dd>
+<span lang="ko">blue/green · 자동 복귀 · 시점 복원</span><span lang="en">blue/green · auto rollback · PITR</span>
+</dd>
+</div>
+</dl>
+<div class="code">
+<p class="path">~/about/how-i-work.ts</p>
+<ol>
+<li>
+<span><span class="k">export const</span>
+<span class="p">howIWork = {</span></span>
+</li>
+<li>
+<span>  <span class="k">sourceOfTruth</span><span class="p">: "</span><span class="s"><span lang="ko">DB가 사실을 담고, 소켓과 캐시는 변경 신호만
+                            보낸다</span><span lang="en">the DB holds the facts; sockets and caches only
+                            signal a change</span></span><span class="p">",</span></span>
+</li>
+<li>
+<span>  <span class="k">retries</span><span class="p">: "</span><span class="s"><span lang="ko">반복될 수 있는 쓰기에는 멱등 키를, 꼭 실행돼야 하는
+                            후속 작업에는 outbox를 쓴다</span><span lang="en">writes that can repeat carry an idempotency key;
+                            side effects that must run go through an
+                            outbox</span></span><span class="p">",</span></span>
+</li>
+<li>
+<span>  <span class="k">deletes</span><span class="p">: "</span><span class="s"><span lang="ko">승인된 데이터는 대체본을 확인하기 전에 지우지
+                            않는다</span><span lang="en">approved data is never removed before its
+                            replacement is confirmed</span></span><span class="p">",</span></span>
+</li>
+<li>
+<span>  <span class="k">releases</span><span class="p">: "</span><span class="s"><span lang="ko">모든 배포는 되돌릴 수 있게: 확인을 통과해야
+                            전환하고, 실패하면 자동으로 돌아간다</span><span lang="en">every release can be undone: traffic moves only
+                            after the checks pass, and a failure rolls back on
+                            its own</span></span><span class="p">",</span></span>
+</li>
+<li>
+<span>  <span class="k">decisions</span><span class="p">: "</span><span class="s"><span lang="ko">습관이 아니라 측정한 숫자로 고른다</span><span lang="en">I choose by measured numbers, not by habit</span></span><span class="p">",</span></span>
+</li>
+<li>
+<span>  <span class="k">records</span><span class="p">: "</span><span class="s"><span lang="ko">결정은 기각한 대안까지 커밋에 남기고, 단계마다
+                            테스트 게이트를 두고, 진행 상태는 솔직하게
+                            적는다</span><span lang="en">commits record each decision with its rejected
+                            alternatives; every phase has a test gate; the
+                            status list stays honest</span></span><span class="p">",</span></span>
+</li>
+<li>
+<span><span class="p">}</span></span>
+</li>
+<li>
+<span class="c"><span lang="ko">// 코드 리뷰 때마다 스스로 확인하는 규칙</span><span lang="en">// rules I check in every code review</span></span>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="seeann">
+<div class="wrap">
+<p class="sec-path">~/seeann</p>
+<h2 lang="ko">시안솔루션: 의료 주문 플랫폼과 서버 운영</h2>
+<h2 lang="en">
+              Seeann Solution: the medical ordering platform and its servers
+            </h2>
+<p class="sec-meta">
+<span lang="ko">Medical Software R&amp;D팀 · 의료 주문 플랫폼 시니어 리드
+                개발자 · 설계 · 개발 · 운영</span><span lang="en">Medical Software R&amp;D Team, Senior Lead Developer (medical
+                ordering platform): design, development and operations</span>
+</p>
+<p class="note">
+<span lang="ko">회사 코드를 보호하려고 테이블, 함수, 쿠키, 서비스 이름은 예시
+                이름으로 바꿨습니다. 구조와 수치, 동작은 실제와 같습니다.</span><span lang="en">To protect company code, I replaced table, function, cookie and
+                service names with example names. The structure, numbers and
+                behaviour are real.</span>
+</p>
+<div class="company">
+<p class="k">
+<span lang="ko">회사</span><span lang="en">Company</span>
+</p>
+<p lang="ko">
+                시안솔루션(2019년 설립, 인천 송도)은 CT 영상으로 환자 맞춤형
+                수술 가이드와 임플란트를 설계하고 제작하는 의료기기 기업입니다.
+                병원 의료진이 웹에서 주문하고 CT를 올리면, 사내 설계팀이 AI
+                분할과 3D 설계, 승인을 거쳐 제작까지 진행합니다. 어깨, 무릎,
+                골반, 두개골, 턱 수술 계획에 쓰입니다.
+              </p>
+<p lang="en">
+                Seeann Solution (founded 2019, Songdo, Incheon) is a medical
+                device company that designs and manufactures patient-specific
+                surgical guides and implants from CT scans. Surgeons order and
+                upload CT scans on the web, and the internal design team takes
+                each case through AI segmentation, 3D planning and approval to
+                production. The products are used to plan shoulder, knee,
+                pelvis, skull and jaw surgery.
+              </p>
+</div>
+<div class="wide">
+<figure class="ascii">
+<figcaption class="path">
+<span lang="ko">~/seeann/infrastructure.txt · 제가 운영하는 주요 서버와 서비스 (레거시 포함, 단순화)</span><span lang="en">~/seeann/infrastructure.txt, the main servers and services I run (legacy included, simplified)</span>
+</figcaption>
+<div class="scroll">
+<pre>
+ INTERNET -&gt; DNS -&gt; nginx + TLS (Certbot / win-acme, 15 hostnames)
+
+ AWS
+ +--------------------------------+  +--------------------------------+
+ | EC2 A                          |  | EC2 B                          |
+ | legacy order (Express, PM2)    |  | FlowGen Medi (Docker:          |
+ | SEEANN OFFICE (Compose:        |  |   Fastify, SvelteKit,          |
+ |   nginx + Next.js + NestJS)    |  |   PostgreSQL, Redis)           |
+ | MySQL 5.7: order, product      |  +--------------------------------+
+ | order DB: daily dump, 30 d     |
+ +--------------------------------+  +--------------------------------+
+                                     | EC2 C                          |
+ +--------------------------------+  | viewer-prod, viewer-test       |
+ | S3 (shared bucket)             |  | (legacy 3D viewer)             |
+ | versioning + lifecycle         |  +--------------------------------+
+ | outbox writes (file-app)       |
+ +--------------------------------+
+
+ OFFICE (on-prem)
+ +--------------------------------------------------------------------+
+ | Windows server (GPU) = TLS gateway (nginx + win-acme)              |
+ | PM2: file-app (files, DICOM, Python AI: nnU-Net, landmarks)        |
+ |      file server, teams-app                                        |
+ | AI queue + 45 min watchdog; local disk + S3 mirror (lazy hydrate)  |
+ | next: file-api (platform) as the GPU worker                        |
+ +--------------------------------------------------------------------+
+
+ CI/CD: GitHub Actions: lint, typecheck, build, unit on every PR
+        GHCR images (latest + SHA) -&gt; SSH deploy -&gt; docker compose
+        legacy Node services on PM2 (order: runner + pm2 reload)</pre>
+</div>
+</figure>
+</div>
+<div class="case" id="seeann-architecture">
+<div class="txt">
+<p class="path">~/seeann/platform</p>
+<h3 lang="ko">
+                  레거시 앱 3개를, 빈 저장소에서 설계한 하나의 플랫폼으로
+                </h3>
+<h3 lang="en">
+                  Three legacy apps, rebuilt as one platform I designed from an
+                  empty repository
+                </h3>
+<p class="lead" lang="ko">
+                  아키텍처, 데이터 모델, 패키지 경계, 테스트 전략, 배포와
+                  운영까지 처음부터 제가 설계했습니다.
+                </p>
+<p class="lead" lang="en">
+                  I designed it from the first commit: architecture, data model,
+                  package boundaries, test strategy, deployment and operations.
+                </p>
+<p class="lead" lang="ko">
+                  외부 데스크톱 설계 SW(exe)가 같은 API와 테이블을 씁니다.
+                  그래서 레거시 엔드포인트는 바이트 단위까지 그대로 두고, 동작이
+                  바뀌는 부분은 옆에 새 라우트(/v1 아래)로 추가했습니다.
+                </p>
+<p class="lead" lang="en">
+                  An external desktop planning tool (an exe) uses the same APIs
+                  and tables. So I kept the legacy endpoints byte-identical and
+                  added changed behaviour as new routes next to them, under /v1.
+                </p>
+
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">기본은 하나의 origin</span><span lang="en">One origin by default</span>
+</dt>
+<dd>
+<span lang="ko">Next.js rewrite가 /api/order · /api/file을 웹 origin에
+                        두어 세션 쿠키에 CORS가 필요 없습니다. 운영에서는 대용량
+                        파일 요청을 파일 서버 도메인으로 직접 보낼 수
+                        있습니다(같은 site, CORS 허용 목록).</span><span lang="en">Next.js rewrites put /api/order and /api/file on the
+                        web origin, so the session cookie needs no CORS. In
+                        production, large file traffic can go straight to the
+                        file server domain (same site, CORS allow-list).</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">일이 있는 곳에 서버</span><span lang="en">Servers where the work is</span>
+</dt>
+<dd>
+<span lang="ko">API는 AWS의 ALB 뒤 앱 서버에, 파일과 AI는 사무실 GPU
+                        서버에 두고, 둘 사이는 S3와 outbox로 잇습니다. 배포
+                        코드는 이 배치로 준비돼 있습니다.</span><span lang="en">APIs run on app servers behind an AWS ALB, files and AI
+                        on the office GPU server, joined through S3 and an
+                        outbox. The deployment code is ready in this
+                        layout.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">단일 출처 패키지 7개</span><span lang="en">7 single-source packages</span>
+</dt>
+<dd>
+<span lang="ko">domain(역할 · 상태 · 계약), db-schema(실제 스키마에서
+                        생성한 타입), nest-common, observability, ui,
+                        viewer-core, viewer-react.</span><span lang="en">domain (roles, states, contracts), db-schema (types
+                        generated from the real schema), nest-common,
+                        observability, ui, viewer-core, viewer-react.</span>
+</dd>
+</div>
+
+
+</dl>
+<div class="counts">
+<span><b>5</b>apps</span><span><b>7</b>packages</span><span><b>31</b>migrations</span><span><b>552</b>API e2e</span>
+</div>
+
+<p class="dlink"><a href="details.html#seeann-architecture"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+
+<figure class="win">
+<div class="bar">infra/db node migrate.mjs status</div>
+<img alt="Terminal output of the migration runner listing applied migrations" height="378" loading="lazy" src="img/s-migrate.jpg" width="1100"/>
+<figcaption>
+<span lang="ko">체크섬으로 관리하는 마이그레이션 러너 (로컬 개발
+                      DB)</span><span lang="en">Checksummed migration runner (local dev DB)</span>
+</figcaption>
+</figure>
+</div>
+
+</div>
+<div class="case flip" id="seeann-delivery">
+<div class="txt">
+<p class="path">~/seeann/delivery</p>
+<h3 lang="ko">
+                  배포와 인프라를 코드로: 배포는 언제든 되돌릴 수 있고, 장애는
+                  사람 없이 복구됩니다
+                </h3>
+<h3 lang="en">
+                  Releases and infrastructure as code: every deploy can be
+                  undone, and failures recover without a person
+                </h3>
+<p class="lead" lang="ko">
+                  새 플랫폼의 운영 구성을 빈 상태에서 설계하고 전부 코드로
+                  만들었습니다. AWS는 Terraform, 앱은 컨테이너 이미지, 서버
+                  작업은 셸 스크립트와 systemd, 릴리스는 GitHub Actions입니다.
+                  서버에서 손으로 설정하는 것은 없습니다.
+                </p>
+<p class="lead" lang="en">
+                  I designed the production setup of the new platform from
+                  nothing and wrote all of it as code: Terraform for AWS,
+                  container images for the apps, shell scripts and systemd for
+                  the servers, GitHub Actions for releases. Nothing on a server
+                  is set up by hand.
+                </p>
+
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">앱마다 blue/green, 대기 슬롯은 nginx의 backup</span><span lang="en">Blue/green per app, the standby as nginx’s
+                        backup</span>
+</dt>
+<dd>
+<span lang="ko">새 버전은 대기 슬롯에서 먼저 뜨고, health check를
+                        통과하면 라우트를 바꾼 뒤 프록시를 거쳐 한 번 더
+                        확인합니다. 그다음 이전 슬롯도 새 버전으로 바꿔 두
+                        슬롯이 같아지므로, 다음 장애 전환은 바로 일어납니다.
+                        어느 단계든 실패하면 트래픽은 이전 슬롯으로
+                        돌아갑니다.</span><span lang="en">A new version starts in the standby slot first. Once
+                        its health check passes, the route switches and is
+                        checked again through the proxy. Then the old slot takes
+                        the new version too, so both slots end equal and the
+                        next failover is instant. If any step fails, traffic
+                        goes back to the previous slot.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">바뀐 앱만, 실행 중인 버전과 비교해서</span><span lang="en">Only what changed, compared with what is running</span>
+</dt>
+<dd>
+<span lang="ko">앱마다 실제로 실행 중인 커밋을 SSM에서 읽고, 그 뒤로
+                        바뀐 패키지를 Turborepo에 묻습니다. 건너뛰거나 실패한
+                        배포가 있어도 바뀐 내용이 빠지지 않습니다.</span><span lang="en">For each app the pipeline reads the commit that is
+                        actually running from SSM and asks Turborepo which
+                        packages changed since then, so a skipped or failed
+                        deploy can never hide a change.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">SSH 없음, 오래 사는 키 없음</span><span lang="en">No SSH, no long-lived keys</span>
+</dt>
+<dd>
+<span lang="ko">GitHub Actions는 OIDC로 AWS 역할을 받고 SSM Run
+                        Command로 서버를 한 대씩 배포합니다. 한 대라도 실패하면
+                        멈추고 나머지는 이전 버전을 유지합니다. 비밀 값은 SSM
+                        Parameter Store에 두고, 배포 태그는 40자 커밋 SHA만 받습니다. 서버에 SSH 포트를 열지 않고 장기 키도 두지 않으니 유출될 접속 정보가 없습니다.</span><span lang="en">GitHub Actions takes an AWS role through OIDC and
+                        deploys server by server with SSM Run Command; the first
+                        failure stops the rollout and the rest keep the previous
+                        version. Secrets live in SSM Parameter Store, and a release tag must be a 40-character commit SHA. With no SSH port open and no long-lived keys, there are no access credentials to leak.</span>
+</dd>
+</div>
+
+<div class="d">
+<dt>
+<span lang="ko">원하는 시각으로 DB 복원</span><span lang="en">Restore the DB to any minute</span>
+</dt>
+<dd>
+<span lang="ko">덤프만으로는 장애 때 최대 하루치 데이터를 잃을 수 있어서, binlog를 5분마다 따로 보내 잃을 수 있는 범위를 최대 5분으로 줄였습니다. 매일 03:10(KST) 덤프, 5분마다 닫힌 binlog, 매일 EBS 스냅숏을 남깁니다. restore.sh는 빈 MySQL에만 복원하고
+                        원하는 한국 시각까지 binlog를 재생하며, 중간 binlog가
+                        하나라도 없으면 조용히 데이터를 잃는 대신 복원을
+                        거부합니다.</span><span lang="en">Nightly dumps alone could lose up to a day of data, so binlogs ship separately every 5 minutes and the worst case is about five minutes. A dump at 03:10 KST every night, closed binlogs every 5 minutes and daily EBS snapshots. restore.sh restores
+                        only into an empty MySQL and replays binlogs up to any
+                        Korean time; if one binlog in the chain is missing, it
+                        refuses instead of losing data silently.</span>
+</dd>
+</div>
+
+</dl>
+
+<p class="dlink"><a href="details.html#seeann-delivery"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+<figure class="ascii">
+<figcaption class="path">
+<span lang="ko">~/seeann/release.txt · 릴리스와 운영 타이머</span><span lang="en">~/seeann/release.txt, the release and the ops
+                      timers</span>
+</figcaption>
+<div class="scroll">
+<pre>
+ git push main
+   |
+   v
+ ci, 4 jobs on every push and PR
+   |  1  audit (high+) · lint · typecheck · unit · build
+   |  2  actionlint · shellcheck · terraform validate · trivy IaC
+   |  3  API e2e on an empty MySQL 9.7 + Redis 8
+   |  4  images · trivy scan · local staging smoke (TLS DB, S3, HTTPS)
+   v
+ plan   running commit (SSM) vs HEAD -&gt; turbo --affected
+   |    -&gt; build only the apps that changed (GHCR, last 3 kept)
+   v
+ staging  --------&gt;  approval  --------&gt;  production
+   |
+   +-- AWS app servers    SSM Run Command, one server at a time
+   |     nginx -&gt; app-blue | app-green    (standby = backup upstream)
+   |     standby up -&gt; healthy -&gt; switch -&gt; check through the proxy
+   |     -&gt; old slot takes the new version       any failure -&gt; back
+   |
+   +-- office GPU server   self-hosted runner
+         nginx TLS -&gt; PM2 slot a | slot b
+         SIGUSR2 drain (up to 1 h) -&gt; swap -&gt; healthy -&gt; next slot
+
+ timers  watchdog 10 s · binlog -&gt; S3 every 5 min · dump 03:10 KST
+         status -&gt; CloudWatch every 1 min -&gt; 36 alarms -&gt; Telegram</pre>
+</div>
+</figure>
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[검증]</span><span lang="en">[verified]</span></span><span class="w"><span lang="ko">배포 · 자동 복구 시나리오</span><span lang="en">Deploy and self-healing scenarios</span></span><span class="v"><span class="a">157</span></span><span class="h"><span lang="ko">AWS 61 + 사무실 96, 로컬 Docker 복제 환경</span><span lang="en">AWS 61 + office 96, on a local Docker replica</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">운영 의존성 취약점 (critical + high)</span><span lang="en">Production dependency vulnerabilities (critical +
+                        high)</span></span><span class="v"><span class="b">78</span><span aria-hidden="true" class="arr"> -&gt; </span><span class="a">0</span></span><span class="h"><span lang="ko">CI의 pnpm audit 게이트가 0을 유지</span><span lang="en">held at 0 by a pnpm audit gate in CI</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[검증]</span><span lang="en">[verified]</span></span><span class="w"><span lang="ko">이미지 · IaC 스캔 결과</span><span lang="en">Image and IaC scan findings</span></span><span class="v"><span class="a">0</span></span><span class="h"><span lang="ko">Trivy · actionlint · shellcheck · Terraform
+                        validate</span><span lang="en">Trivy · actionlint · shellcheck · Terraform
+                        validate</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">프록시 뒤 오류 (reload 30회)</span><span lang="en">Errors behind the proxy (30 reloads)</span></span><span class="v"><span class="b">10 / 42,870</span><span aria-hidden="true" class="arr"> -&gt; </span><span class="a">0 / 34,603</span></span><span class="h"><span lang="ko">nginx와 앱 사이 keep-alive를 끈 뒤</span><span lang="en">after turning off keep-alive between nginx and the
+                        apps</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[추정]</span><span lang="en">[estimate]</span></span><span class="w"><span lang="ko">감시 비용</span><span lang="en">Monitoring cost</span></span><span class="v"><span class="a">~$10–11 / mo</span></span><span class="h"><span lang="ko">경보 36개와 대시보드, 감시 서버 없음</span><span lang="en">36 alarms and a dashboard, no monitoring server</span></span>
+</li>
+</ul>
+</div>
+
+</div>
+
+
+<div class="case" id="seeann-orders">
+<div class="txt">
+<p class="path">~/seeann/orders-concurrency</p>
+<h3 lang="ko">
+                  의사 200명이 동시에 주문해도, 인스턴스가 두 개여도
+                </h3>
+<h3 lang="en">
+                  Two hundred doctors ordering at once, across two instances
+                </h3>
+<p class="lead" lang="ko">
+                  원래는 브라우저가 COUNT+1로 주문 코드를 만들어서, 동시 주문
+                  100건이 전부 충돌했습니다. 레거시 앱도 여전히 같은 테이블에
+                  씁니다.
+                </p>
+<p class="lead" lang="en">
+                  The browser used to build order codes with COUNT+1, and all
+                  100 parallel orders collided. The legacy app still writes to
+                  the same table.
+                </p>
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">서버 발급 주문 코드</span><span lang="en">Server-issued order codes</span>
+</dt>
+<dd>
+<span lang="ko">날짜(KST)별 시퀀스 행(파트너사 A 주문은 별도 행)을 FOR
+                        UPDATE로 잠그고, 레거시가 쓴 코드까지 확인해 다음 번호를
+                        정합니다. 주문, 파일, 멱등 키는 한 트랜잭션으로
+                        커밋하고, 롤백되면 폴더 이동도 되돌립니다. 같은 draft를
+                        다시 보내면 같은 코드가 나옵니다.</span><span lang="en">A per-day (KST) sequence row, with a separate one for
+                        Partner A orders, is locked FOR UPDATE, and the next
+                        number accounts for codes the legacy app wrote. Order,
+                        files and the idempotency key commit together; the
+                        folder move is undone on rollback. The same draft again
+                        returns the same code.</span>
+</dd>
+</div>
+
+<div class="d">
+<dt>
+<span lang="ko">상태 변경은 CAS</span><span lang="en">State changes as CAS</span>
+</dt>
+<dd>
+<span lang="ko">화면에 보이던 상태를 from으로 보내고 UPDATE … WHERE
+                        상태 = from을 실행합니다. 0행이면 409와 현재 상태를
+                        돌려줍니다. 여러 단계 결정은 FOR UPDATE를 쓰고 알림은
+                        커밋 후에 보냅니다.</span><span lang="en">The client sends the state the screen showed as from,
+                        and the server runs UPDATE … WHERE state = from. Zero
+                        rows returns 409 with the current state. Multi-step
+                        decisions take FOR UPDATE and notify after commit.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">DB 커넥션 예산</span><span lang="en">DB connection budget</span>
+</dt>
+<dd>
+<span lang="ko">15개 × 서버 3대 = 45 ≪ 151. 커넥션 대기는 5초, 조회는
+                        30초(max_execution_time)까지입니다. 붐비면 /v1은 503 +
+                        Retry-After를 돌려주고, 레거시는 기존 500을
+                        유지합니다.</span><span lang="en">15 per server × 3 = 45, well under 151. Connections
+                        wait at most 5 s and reads stop at 30 s
+                        (max_execution_time). When busy, /v1 returns 503 with
+                        Retry-After, and legacy routes keep their old 500.</span>
+</dd>
+</div>
+
+
+</dl>
+<p class="dlink"><a href="details.html#seeann-orders"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">부하 테스트: 의사 200명 동시 주문 · 인스턴스 2개</span><span lang="en">Load test: 200 doctors at once, 2 instances</span></span><span class="v"><span class="a"><span lang="ko">2.3초, 혼선 0건</span><span lang="en">2.3 s, 0 mix-ups</span></span></span><span class="h"><span lang="ko">고유 코드 200개, 일부러 넣은 버그는 398번 검출</span><span lang="en">200 distinct codes; a deliberately injected bug was
+                        caught 398 times</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">부하 스크립트 (의사 500 + 직원 40)</span><span lang="en">Load script (500 doctors + 40 staff)</span></span><span class="v"><span class="a"><span lang="ko">요청 4,813건, 오류 0건</span><span lang="en">4,813 req, 0 errors</span></span></span><span class="h"><span lang="ko">12.1초, 생성된 주문을 모두 다시 검증</span><span lang="en">12.1 s, every created order verified afterwards</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">DB 포화 시 응답</span><span lang="en">Response when the DB is saturated</span></span><span class="v"><span class="b"><span lang="ko">응답 없음</span><span lang="en">Hang</span></span><span aria-hidden="true" class="arr"> -&gt; </span><span class="a"><span lang="ko">1,028 ms에 503</span><span lang="en">503 in 1,028 ms</span></span></span><span class="h"><span lang="ko">Retry-After: 2, 이후 200 (테스트 풀 대기 1초)</span><span lang="en">Retry-After: 2, then 200 (test pool with a 1 s
+                        wait)</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">상태 race 테스트</span><span lang="en">State race tests</span></span><span class="v"><span class="b"><span lang="ko">8 / 9 실패</span><span lang="en">8 / 9 failed</span></span><span aria-hidden="true" class="arr"> -&gt; </span><span class="a">9 / 9</span></span><span class="h"><span lang="ko">옛 코드에서 먼저 실패를 기록</span><span lang="en">Failures recorded on the old code first</span></span>
+</li>
+</ul>
+</div>
+
+</div>
+<div class="case flip" id="seeann-durable">
+<div class="txt">
+<p class="path">~/seeann/durable-orders</p>
+<h3 lang="ko">
+                  서버가 어느 단계에서 멈춰도 주문은 끝까지 처리됩니다
+                </h3>
+<h3 lang="en">
+                  An order completes even if the server stops at any step
+                </h3>
+<p class="lead" lang="ko">
+                  주문 흐름을 단계별로 따라가며, 바로 그 순간 서버가 멈추거나
+                  연결이 끊기면 어떻게 되는지 확인했습니다. 답마다 수정과
+                  테스트가 생겼고, 새 테스트는 모두 고치기 전 코드에서 먼저
+                  실패했습니다.
+                </p>
+<p class="lead" lang="en">
+                  I walked through the order flow step by step and asked what
+                  happens if the server stops or the connection drops at exactly
+                  that point. Each answer became a fix and a test, and every new
+                  test failed on the old code first.
+                </p>
+
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">커밋 뒤 작업도 DB에</span><span lang="en">Follow-up work lives in the DB</span>
+</dt>
+<dd>
+<span lang="ko">주문과 함께 그 뒤의 작업(폴더 이동, 모델 행, S3 복사,
+                        주문서 파일)을 단계가 있는 작업으로 같은 트랜잭션에
+                        기록합니다. 작업자는 FOR UPDATE SKIP LOCKED와 lease로
+                        작업을 하나씩 잡고, 같은 주문의 앞선 작업이 끝나기
+                        전에는 다음 작업을 잡지 않습니다. 서버가 다시 시작되면
+                        멈춘 단계부터 이어서 하고, 주문 코드 · 날짜 변경과 AI
+                        결과 연결도 같은 방식입니다.</span><span lang="en">The order and the work that follows it (folder move,
+                        model rows, S3 copy, the order sheet file) are written
+                        in the same transaction as a task with steps. Workers
+                        claim one task at a time with FOR UPDATE SKIP LOCKED and
+                        a lease, and never take a task while an earlier one for
+                        the same order is still pending. After a restart the
+                        worker continues from the step that stopped; code and
+                        date changes and AI result linking work the same
+                        way.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">알림은 outbox로</span><span lang="en">Notices go through an outbox</span>
+</dt>
+<dd>
+<span lang="ko">알림톡은 상태 변경과 같은 트랜잭션에서 대기열에 넣고
+                        워커가 보냅니다. 서버가 멈추거나 발송 업체가 잠시
+                        실패해도 사라지지 않고, 알림 실패가 같은 주문의 다음
+                        작업을 막지 않습니다.</span><span lang="en">KakaoTalk notices are queued in the same transaction as
+                        the state change and sent by a worker. A crash or a
+                        provider outage does not lose them, and a failed notice
+                        does not block the order’s next step.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">상태 · 채팅 메시지 · 알림을 한 트랜잭션으로</span><span lang="en">State, chat message and notice in one transaction</span>
+</dt>
+<dd>
+<span lang="ko">상태를 바꾸는 네 경로 모두 상태와 채팅 시스템 메시지,
+                        주문자 알림을 함께 커밋하고, 소켓 신호는 커밋 뒤에
+                        보냅니다. 전에는 그 사이 장애로 상태만 바뀌고 기록이
+                        사라질 수 있었습니다.</span><span lang="en">All four paths that change an order’s state
+                        commit the state, its chat system message and the
+                        owner’s notice together, and the socket signal
+                        goes after the commit. Before, a failure in between
+                        could change the state and lose the record.</span>
+</dd>
+</div>
+
+
+
+</dl>
+<p class="dlink"><a href="details.html#seeann-durable"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">STL 10개 zip 다운로드</span><span lang="en">10 STLs as one zip</span></span><span class="v"><span class="b">34.3 s</span><span aria-hidden="true" class="arr"> -&gt; </span><span class="a">3.3 s</span></span><span class="h"><span lang="ko">변환 없는 STL은 저장된 그대로</span><span lang="en">untouched STLs streamed as stored</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">STL 1개</span><span lang="en">One STL</span></span><span class="v"><span class="b">1 s</span><span aria-hidden="true" class="arr"> -&gt; </span><span class="a">6 ms</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">keep-alive 실험, API 쪽</span><span lang="en">Keep-alive experiment, API side</span></span><span class="v"><span class="b">ECONNRESET</span><span aria-hidden="true" class="arr"> -&gt; </span><span class="a">96 / 96</span></span><span class="h"><span lang="ko">API가 유휴 연결을 먼저 닫지 않음</span><span lang="en">APIs no longer close idle connections first</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[검증]</span><span lang="en">[verified]</span></span><span class="w"><span lang="ko">파일 API e2e (실제 DB)</span><span lang="en">File API e2e (real DB)</span></span><span class="v"><span class="a">332</span></span><span class="h"><span lang="ko">GPU · 대용량 환경 조건 8건 제외</span><span lang="en">8 GPU- or size-dependent tests skipped</span></span>
+</li>
+</ul>
+</div>
+
+</div>
+
+
+<div class="case" id="seeann-db">
+<div class="txt">
+<p class="path">~/seeann/database</p>
+<h3 lang="ko">DB: 다른 시스템이 함께 쓰는 운영 MySQL</h3>
+<h3 lang="en">
+                  The database: one production MySQL that other systems share
+                </h3>
+<p class="lead" lang="ko">
+                  주문 DB는 레거시 앱, 파일/AI 서버, 외부 설계 SW, 사내 오피스가
+                  함께 씁니다. 하나를 잘못 바꾸면 다른 시스템이 멈춥니다. 새
+                  플랫폼의 스키마와 잠금 설계는 지금 이 DB의 개발용 사본에서
+                  돌고 있고, 전환할 때 운영에 반영합니다. 커넥션 예산은 이미
+                  운영에 적용했습니다. 운영 DB는 직접 운영하는 MySQL 9.7 LTS
+                  데이터 서버로 옮기며, 덤프 복원과 마이그레이션 순서를 9.7에서
+                  먼저 시험했습니다.
+                </p>
+<p class="lead" lang="en">
+                  The order DB is shared by the legacy apps, the file and AI
+                  server, the external planning software and the internal
+                  office. One wrong change stops another system. The new
+                  platform’s schema and locking design run on a dev copy
+                  of this DB until cutover. The connection budget is already
+                  live in production. Production moves to a self-managed MySQL
+                  9.7 LTS data server, and the dump restore and migration order
+                  were rehearsed on 9.7 first.
+                </p>
+<div class="dbl">
+<div>
+<b><span lang="ko">문제마다 맞는 동시성 도구</span><span lang="en">The right lock for each problem</span></b><span><span lang="ko">경합 상태는 CAS, 다단계 불변식은 FOR UPDATE, outbox는
+                        버전 정산, 큐는 fencing 토큰을 씁니다.</span><span lang="en">CAS for contended state, FOR UPDATE for multi-step
+                        invariants, versioned settles for outboxes, fencing
+                        tokens for the queue.</span></span>
+</div>
+
+<div>
+<b><span lang="ko">교착을 막는 잠금 순서</span><span lang="en">Lock order against deadlocks</span></b><span><span lang="ko">잠금 순서 slot → draft → job → order를 문서로
+                        정했습니다. 1205와 1213만 재시도하고(주문 생성은
+                        1062도), 나머지 오류는 바로 실패시킵니다.</span><span lang="en">The lock order is documented: slot, draft, job, order.
+                        Only 1205 and 1213 are retried (order create also
+                        retries 1062); other errors fail at once.</span></span>
+</div>
+<div>
+<b><span lang="ko">불변식은 제약으로</span><span lang="en">Invariants as constraints</span></b><span><span lang="ko">UNIQUE(order_no), submit_keys, UNIQUE(chat_id, seq)
+                        같은 제약으로 DB가 직접 지키게 합니다.</span><span lang="en">UNIQUE(order_no), submit_keys, UNIQUE(chat_id, seq) and
+                        others, so the DB itself enforces them.</span></span>
+</div>
+
+
+<div>
+<b><span lang="ko">검토 가능한 마이그레이션</span><span lang="en">Reviewable migrations</span></b><span><span lang="ko">개발 DB 스키마 baseline + 추가형 30건, SHA-256
+                        체크섬(CRLF 정규화), 원격 호스트 거부, 앱 계정은 DML만.
+                        덤프에서 복원한 DB에서는 baseline을 다시 실행하지 못하게
+                        막습니다.</span><span lang="en">A schema baseline plus 30 additive files, SHA-256
+                        checksums (CRLF-normalised), remote hosts refused, app
+                        accounts DML-only, and a guard that never re-runs the
+                        baseline on a DB restored from a dump.</span></span>
+</div>
+
+</div>
+<p class="dlink"><a href="details.html#seeann-db"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">마이그레이션</span><span lang="en">Migrations</span></span><span class="v"><span class="a">31 (0000–0030)</span></span><span class="h"><span lang="ko">추가형, 체크섬 관리</span><span lang="en">Additive, checksummed</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[검증]</span><span lang="en">[verified]</span></span><span class="w"><span lang="ko">MySQL 9.7 리허설</span><span lang="en">MySQL 9.7 rehearsal</span></span><span class="v"><span class="a">58 / 58</span></span><span class="h"><span lang="ko">덤프를 다시 복원한 뒤 마이그레이션까지, 테이블
+                        일치</span><span lang="en">dump re-restored and migrated, every table
+                        matched</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">API e2e (실제 DB)</span><span lang="en">API e2e (real DB)</span></span><span class="v"><span class="a"><span lang="ko">테스트 220 + 332개</span><span lang="en">220 + 332 tests</span></span></span><span class="h"><span lang="ko">core-api + file-api</span><span lang="en">core-api + file-api</span></span>
+</li>
+</ul>
+</div>
+
+</div>
+<div class="case flip" id="seeann-security">
+<div class="txt">
+<p class="path">~/seeann/security</p>
+<h3 lang="ko">
+                  go-live 전 보안 점검: 먼저 감사하고, 의존성 순서대로
+                  고쳤습니다
+                </h3>
+<h3 lang="en">
+                  A security pass before go-live: audit first, then fix in
+                  dependency order
+                </h3>
+<p class="lead" lang="ko">
+                  운영 배포 전에 코드를 바꾸지 않은 상태로 저장소 전체를 다시
+                  감사하고, 플랫폼 코드에서 나온 항목을 의존성 → 저장 파일 보호
+                  → 환경 · 쿠키 → CSRF · 요청 제한 → 나머지 순서로 고쳤습니다.
+                </p>
+<p class="lead" lang="en">
+                  Before the production deploy I audited the whole repository
+                  again with no code changes, then fixed what it found in the
+                  platform’s own code in order: dependencies, stored-file
+                  protection, environment and cookies, CSRF and rate limits,
+                  then the rest.
+                </p>
+
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">의존성 취약점 0건 유지</span><span lang="en">Dependencies held at zero</span>
+</dt>
+<dd>
+<span lang="ko">운영 의존성의 critical 7건 · high 71건을 0건으로
+                        줄였고, CI의 pnpm audit 단계가 다시 생기지 않게
+                        막습니다.</span><span lang="en">Production dependency vulnerabilities went from
+                        critical 7 and high 71 to 0, and a pnpm audit step in CI
+                        keeps it that way.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">파일은 권한 뒤로</span><span lang="en">Files behind authorization</span>
+</dt>
+<dd>
+<span lang="ko">주문 파일, 서명, 템플릿을 정적 파일로 공개하던 방식을
+                        없애고, 세션과 주문 권한을 확인하는 경로로만
+                        제공합니다(S3 복원 포함, 비공개 캐시 · sandbox
+                        응답).</span><span lang="en">Order files, signatures and templates are no longer
+                        public static files; they are served only through a path
+                        that checks the session and the order permission (S3
+                        restores included), as private, sandboxed
+                        responses.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">관리회사 경계</span><span lang="en">A company boundary</span>
+</dt>
+<dd>
+<span lang="ko">직원은 소속 관리회사의 주문만 보고 바꿉니다. 하나의
+                        접근 규칙을 두 API의 상세 · 파일 · 채팅 · 상태 · 결제 ·
+                        수술일 · 뷰어 · AI에 적용하고, 소켓 방도 회사별로
+                        나누며, 알림은 그 주문을 열 수 있는 사람에게만
+                        갑니다.</span><span lang="en">Staff see and change only their own management
+                        company’s orders. One access rule covers detail,
+                        files, chat, state, payment, surgery date, viewer and AI
+                        in both APIs; socket rooms are split per company, and
+                        notices reach only people who can open the order.</span>
+</dd>
+</div>
+
+
+
+</dl>
+<p class="dlink"><a href="details.html#seeann-security"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">운영 의존성 취약점</span><span lang="en">Production dependency vulnerabilities</span></span><span class="v"><span class="b">78</span><span aria-hidden="true" class="arr"> -&gt; </span><span class="a">0</span></span><span class="h"><span lang="ko">critical 7 + high 71, CI 게이트로 유지</span><span lang="en">critical 7 + high 71, held by a CI gate</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">CSP 위반 (Playwright 전체 흐름)</span><span lang="en">CSP violations (full Playwright run)</span></span><span class="v"><span class="a">0</span></span><span class="h"><span lang="ko">report-only 수집</span><span lang="en">collected in report-only mode</span></span>
+</li>
+</ul>
+</div>
+
+</div><div class="more"><p class="path">~/seeann/more</p><h3 lang="ko">더 깊이 다룬 작업</h3><h3 lang="en">More of the work, in depth</h3><ul><li><a href="details.html#seeann-first-paint"><span lang="ko">새로고침해도 서버는 거의 일하지 않고, 화면도 흔들리지 않습니다</span><span lang="en">A reload costs the server almost nothing, and the page does not jump</span></a></li><li><a href="details.html#seeann-frontend"><span lang="ko">규칙과 UX 표준을 사람이 아니라 테스트가 지킵니다</span><span lang="en">Rules and UX standards guarded by tests, not by people</span></a></li><li><a href="details.html#seeann-ai"><span lang="ko">GPU는 한 대, AI 요청은 여러 곳에서</span><span lang="en">One GPU, AI requests from many places</span></a></li><li><a href="details.html#seeann-s3"><span lang="ko">S3는 영구 저장소, 사내 디스크는 버퍼</span><span lang="en">S3 as the permanent store, office disk as a buffer</span></a></li><li><a href="details.html#seeann-selfheal"><span lang="ko">서비스가 쓰러지면, 에이전트가 먼저 일으켜 세웁니다</span><span lang="en">When a service falls over, an agent gets it back up first</span></a></li></ul></div>
+
+
+</div>
+</section>
+<section id="seeann-office">
+<div class="wrap">
+<p class="sec-path">~/seeann-office</p>
+<h2 lang="ko">SEEANN OFFICE: 운영 DB를 지키는 사내 스프레드시트</h2>
+<h2 lang="en">
+              SEEANN OFFICE: an internal spreadsheet that protects the
+              production DB
+            </h2>
+<p class="sec-meta">
+<span lang="ko">사내 플랫폼 · 운영 중</span><span lang="en">Internal platform, in production</span>
+</p>
+<p class="sec-intro" lang="ko">
+              부서마다 NAS에 있는 엑셀 파일을 같이 쓰던 방식을 바꾸려고 만든
+              사내 웹 오피스입니다. 직원들은 운영 주문 DB에서 실시간으로 가져온
+              공유 주문 시트에서 일하고, 자기 스프레드시트를 만들어 가져오기,
+              내보내기, 공유, 버전 복원을 합니다. 팀마다 볼 수 있는 열과 고칠 수
+              있는 열이 다릅니다.
+            </p>
+<p class="sec-intro" lang="en">
+              An internal web office that replaces the Excel files each
+              department shared on a NAS. Staff work in a shared order sheet
+              pulled live from the production order DB. They also create their
+              own spreadsheets and import, export, share and restore versions of
+              them. Each team sees and edits a different set of columns.
+            </p>
+<div class="case" id="office-data">
+<div class="txt">
+<p class="path">~/seeann-office/data-model</p>
+<h3 lang="ko">
+                  공유 시트에는 레이아웃만, 값은 서버가 권한대로
+                </h3>
+<h3 lang="en">
+                  The shared sheet holds layout only; the server fills values by
+                  permission
+                </h3>
+<p class="lead" lang="ko">
+                  공유 워크북은 Univer 스냅샷 하나로 저장됐습니다. 그 안에 주문
+                  데이터의 세 번째 사본이 생겼고, 열 숨기기는 보안이
+                  아니었습니다. 모든 값이 모든 브라우저로 갔기 때문입니다.
+                </p>
+<p class="lead" lang="en">
+                  The shared workbook was saved as one Univer snapshot. That
+                  snapshot held a third copy of the order data, and hiding a
+                  column was not security, because every value still reached
+                  every browser.
+                </p>
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">서버 측 투영</span><span lang="en">Server-side projection</span>
+</dt>
+<dd>
+<span lang="ko">저장, 읽기, 버전 복원 때마다 서버가 주문 값, 수식 결과,
+                        원래 값이 담긴 메모, 필터를 지웁니다. 클라이언트가 이미
+                        지웠다고 해도 서버가 다시 확인합니다.</span><span lang="en">On every save, read and version restore the server
+                        strips order values, cached formula results, notes
+                        holding original values, and filters, even if the client
+                        says it already did.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">운영 DB는 읽기만</span><span lang="en">Production DB is read-only</span>
+</dt>
+<dd>
+<span lang="ko">레거시 주문 DB는 SELECT만 하는 별도 풀로 접근합니다.
+                        동기화만 쓰는 mirror와 사용자 수정을 담는 overlay를
+                        나눠서 서로 덮어쓰지 않습니다.</span><span lang="en">The legacy order DB is used through a SELECT-only pool.
+                        A mirror written only by the sync and an overlay holding
+                        user edits are kept apart, so neither overwrites the
+                        other.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">추가만 되는 감사 이력</span><span lang="en">Append-only audit trail</span>
+</dt>
+<dd>
+<span lang="ko">필드마다 누가, 언제, 이전 → 이후 값을 행 스냅샷과 함께
+                        남깁니다. 같은 주문을 동시에 고치면 FOR UPDATE
+                        트랜잭션으로 순서를 정합니다.</span><span lang="en">Each field change records who, when, and the before and
+                        after values, plus a row snapshot. Concurrent edits to
+                        one order are serialised by a FOR UPDATE
+                        transaction.</span>
+</dd>
+</div>
+
+</dl>
+<p class="dlink"><a href="details.html#office-data"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">운영 투영 보고서</span><span lang="en">Production projection report</span></span><span class="v"><span class="a"><span lang="ko">2,009행</span><span lang="en">2,009 rows</span></span></span><span class="h"><span lang="ko">시트에만 있던 실제 값 20건은 JSON으로 보존, DB 값이
+                        우선</span><span lang="en">20 sheet-only real values kept as JSON; the DB
+                        wins</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">단위 테스트</span><span lang="en">Unit tests</span></span><span class="v"><span class="a">152 + 103</span></span><span class="h"><span lang="ko">프런트 + 백엔드 (Vitest)</span><span lang="en">Frontend + backend (Vitest)</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">E2E (로컬 MySQL, 가짜 데이터)</span><span lang="en">E2E (local MySQL, fake data)</span></span><span class="v"><span class="a">83 + 27 + 102</span></span><span class="h"><span lang="ko">API · 문서 API · 실제 브라우저</span><span lang="en">API, documents API, real browser</span></span>
+</li>
+</ul>
+</div>
+
+</div><div class="more"><p class="path">~/seeann-office/more</p><h3 lang="ko">더 깊이 다룬 작업</h3><h3 lang="en">More of the work, in depth</h3><ul><li><a href="details.html#office-sync"><span lang="ko">접속자가 없으면 운영 DB 동기화 조회 0, 모든 편집 경로는 DB까지</span><span lang="en">Zero sync reads from the production DB when nobody is online; every edit path reaches the DB</span></a></li><li><a href="details.html#office-ops"><span lang="ko">시간대, AI, 배포까지 운영 수준으로</span><span lang="en">Time zones, AI and deploys at production quality</span></a></li></ul></div>
+
+
+</div>
+</section>
+<section id="point2point">
+<div class="wrap">
+<p class="sec-path">~/point2point</p>
+<h2 lang="ko">Point2Point: 우즈베키스탄 택시 서비스</h2>
+<h2 lang="en">Point2Point: a taxi service for Uzbekistan</h2>
+<p class="sec-meta">
+<span lang="ko">개인 프로젝트 · MVP, 아직 배포 전 · 기획 · 설계 · 개발</span><span lang="en">Personal project, MVP, not deployed yet. Planning, design and
+                development</span>
+</p>
+<div aria-label="App screens" class="gallery g5" role="region" tabindex="0">
+<figure class="ph">
+<span class="ph-n">01</span><img alt="Rider app with a real route, fare and promo code" height="744" loading="lazy" src="img/p2p-estimate.jpg" width="346"/>
+<figcaption>
+<span lang="ko"><b>주문</b>실제 경로와 요금, 프로모 코드 적용</span><span lang="en"><b>Order</b>Real route and fare, promo code applied</span>
+</figcaption>
+</figure>
+<figure class="ph">
+<span class="ph-n">02</span><img alt="Rider app searching for a driver in growing rings" height="744" loading="lazy" src="img/p2p-offer-rider.jpg" width="346"/>
+<figcaption>
+<span lang="ko"><b>기사 찾기</b>반경을 1 · 3 · 5 km로 넓혀 가며 탐색</span><span lang="en"><b>Finding a driver</b>The search widens over 1, 3 and 5
+                    km</span>
+</figcaption>
+</figure>
+<figure class="ph">
+<span class="ph-n">03</span><img alt="Driver app with a 15-second offer" height="744" loading="lazy" src="img/p2p-offer-driver.jpg" width="346"/>
+<figcaption>
+<span lang="ko"><b>기사 앱</b>15초 안에 수락 또는 거절</span><span lang="en"><b>Driver app</b>15 seconds to accept or decline</span>
+</figcaption>
+</figure>
+<figure class="ph">
+<span class="ph-n">04</span><img alt="Rider app with the trip completed" height="744" loading="lazy" src="img/p2p-done.jpg" width="346"/>
+<figcaption>
+<span lang="ko"><b>운행 완료</b>14,100숨, 프로모 할인 1,600</span><span lang="en"><b>Trip done</b>14,100 so’m after a 1,600 promo
+                    discount</span>
+</figcaption>
+</figure>
+<figure class="ph">
+<span class="ph-n">05</span><img alt="Driver wallet with a commission debt" height="744" loading="lazy" src="img/p2p-wallet.jpg" width="346"/>
+<figcaption>
+<span lang="ko"><b>기사 지갑</b>현금 운행 수수료 2,115숨이 미수금으로</span><span lang="en"><b>Driver wallet</b>2,115 so’m commission owed after
+                    a cash trip</span>
+</figcaption>
+</figure>
+</div>
+<div class="case" id="p2p-plan">
+<div class="txt">
+<p class="path">~/point2point/spec</p>
+<h3 lang="ko">코드보다 먼저 쓴 것</h3>
+<h3 lang="en">Written before any code</h3>
+<p class="lead" lang="ko">
+                  우즈베키스탄용이며 승객 앱, 기사 앱, 운영 관리자로 구성됩니다.
+                  결제는 대부분 현금이고 금액은 티인 단위로 저장하며, 현금
+                  운행의 15% 수수료는 기사 미수금이 됩니다.
+                </p>
+<p class="lead" lang="en">
+                  Built for Uzbekistan, with a rider app, a driver app and an
+                  ops admin. Most trips are paid in cash and money is stored in
+                  tiyin; on cash trips the 15% commission becomes the
+                  driver’s debt.
+                </p>
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">비기능 요구사항</span><span lang="en">NFRs</span>
+</dt>
+<dd>
+<span lang="ko">초당 운행 500건, 위치 핑 1.5만 건</span><span lang="en">500 trips/s, 15k location pings/s</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">장애 대응표</span><span lang="en">Degradation matrix</span>
+</dt>
+<dd>
+<span lang="ko">각 서비스가 장애일 때 화면별 동작</span><span lang="en">What each screen does when a service fails</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">계획과 기록</span><span lang="en">Plan and records</span>
+</dt>
+<dd>
+<span lang="ko">15단계 계획, ADR 6건, 런북 4건, 아직 실제가 아닌 부분을
+                        적은 로드맵</span><span lang="en">15-phase plan, 6 ADRs, 4 runbooks, a roadmap that lists
+                        what is still fake</span>
+</dd>
+</div>
+
+</dl>
+<p class="dlink"><a href="details.html#p2p-plan"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">실제 경로 (아미르 티무르 → 초르수)</span><span lang="en">Real route (Amir Temur to Chorsu)</span></span><span class="v"><span class="a">5.5 km / 8 min</span></span><span class="h"><span lang="ko">자체 호스팅 OSRM, 실행으로 확인</span><span lang="en">Self-hosted OSRM, verified by running</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">기사가 없을 때 탐색 종료</span><span lang="en">Search ends with no drivers</span></span><span class="v"><span class="a">~31 s</span></span><span class="h"><span lang="ko">NO_DRIVERS_FOUND, 실행으로 확인</span><span lang="en">NO_DRIVERS_FOUND, verified by running</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">단위 테스트</span><span lang="en">Unit tests</span></span><span class="v"><span class="a">119 / 119</span></span><span class="h"><span lang="ko">jest 17 suites</span><span lang="en">Jest, 17 suites</span></span>
+</li>
+</ul>
+</div>
+</div>
+<div class="case flip" id="p2p-logic">
+<div class="txt">
+<p class="path">~/point2point/trip-money</p>
+<h3 lang="ko">운행, 배차, 돈: 모든 일이 동시에 일어날 때</h3>
+<h3 lang="en">
+                  Trip, dispatch and money, when everything happens at once
+                </h3>
+<p class="lead" lang="ko">
+                  취소, 수락, 타임아웃이 같은 순간에 올 수 있고, 첫 버전은
+                  프로세스가 죽으면 이벤트를 잃었습니다.
+                </p>
+<p class="lead" lang="en">
+                  Cancel, accept and timeout can arrive at the same moment, and
+                  the first version lost events on a crash.
+                </p>
+<p class="rej">
+<b><span lang="ko">검토한 선택지</span><span lang="en">Options</span></b><span lang="ko">커밋 후 발행, 2PC, CDC, Transactional Outbox</span><span lang="en">Publish after commit, 2PC, CDC, transactional outbox</span>
+</p>
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">한 트랜잭션</span><span lang="en">One transaction</span>
+</dt>
+<dd>
+<span lang="ko">상태 변경, 타임라인, Outbox 이벤트를 한 트랜잭션에
+                        씁니다. 운행이 기대한 상태일 때만 적용하고(CAS), 진행
+                        중인 운행이 하나뿐이라는 규칙은 부분 유니크 인덱스로
+                        지킵니다.</span><span lang="en">State change, timeline entry and outbox event commit
+                        together, and only if the trip is still in the expected
+                        state (CAS). A partial unique index allows only one
+                        active trip.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">배차 사가</span><span lang="en">Dispatch saga</span>
+</dt>
+<dd>
+<span lang="ko">1 · 3 · 5km 반경 순으로, 기사 한 명에게 15초씩 최대 8번
+                        제안합니다. 타임아웃은 지연 작업이라 프로세스가 죽어도
+                        남습니다.</span><span lang="en">1/3/5 km rings, one driver at a time for 15 s, up to 8
+                        offers. Timeouts are delayed jobs, so they survive a
+                        crash.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">복식부기 원장</span><span lang="en">Double-entry ledger</span>
+</dt>
+<dd>
+<span lang="ko">정수 티인을 쓰고 합이 0이어야 저장됩니다. 고유 refKey로
+                        중복 기록을 막고, 요금은 바뀌지 않는 버전으로
+                        둡니다.</span><span lang="en">Amounts are integer tiyin and every posting must sum to
+                        zero. A unique refKey blocks double posting, and tariffs
+                        are immutable versions.</span>
+</dd>
+</div>
+
+
+</dl>
+<p class="next">
+<b><span lang="ko">다음 단계</span><span lang="en">Next</span></b><span lang="ko">작업 재시도와 멈춘 운행 회수, 통합 테스트와 부하 테스트,
+                    스테이징 배포</span><span lang="en">Job retries and a stuck-trip reaper, integration and load
+                    tests, staging deploy</span>
+</p>
+<p class="dlink"><a href="details.html#p2p-logic"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">현금 운행 후 수수료</span><span lang="en">Commission after a cash trip</span></span><span class="v"><span class="a"><span lang="ko">14,100의 15% = 2,115</span><span lang="en">2,115 = 15% of 14,100</span></span></span><span class="h"><span lang="ko">원장 기록, 실행으로 확인</span><span lang="en">Ledger entry, verified by running</span></span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="milli">
+<div class="wrap">
+<p class="sec-path">~/milli</p>
+<h2 lang="ko">Milli: 우즈베키스탄 국민 메신저</h2>
+<h2 lang="en">Milli: a national messenger for Uzbekistan</h2>
+<p class="sec-meta">
+<span lang="ko">개인 프로젝트 · 1:1 채팅 프로토타입, 아직 배포 전 · 설계 ·
+                개발</span><span lang="en">Personal project, 1:1 chat prototype, not deployed yet. Design
+                and development</span>
+</p>
+<div class="case" id="milli-sync">
+<div class="txt">
+<p class="path">~/milli/sync</p>
+<h3 lang="ko">
+                  설계 목표: 사용자 1,000만, 동시 연결 150만, p95 150ms, RPO 0
+                </h3>
+<h3 lang="en">
+                  Design targets: 10M users, 1.5M connections, p95 150 ms, RPO 0
+                </h3>
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">사용자별 업데이트 로그</span><span lang="en">Per-user update log</span>
+</dt>
+<dd>
+<span lang="ko">"보내고 기대하기" 대신 커서(pts) 하나와 getDifference를
+                        씁니다. 재연결, 두 번째 기기, 장애 복구가 모두 같은
+                        경로를 탑니다. 빈 번호를 허용해서(ADR 0005) 전송마다
+                        합의(Paxos)를 거칠 필요가 없습니다.</span><span lang="en">Instead of "push and hope", one cursor (pts) and
+                        getDifference: reconnect, a second device and crash
+                        recovery share one path. Gaps are allowed (ADR 0005), so
+                        sends need no consensus round (Paxos).</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">재시도해도 안전</span><span lang="en">Retries are no-ops</span>
+</dt>
+<dd>
+<span lang="ko">클라이언트에 로컬 Outbox가 있고 random_id는 한 번만
+                        만듭니다. 서버는 ScyllaDB LWT로 선점하고 원래
+                        message_id를 돌려줍니다.</span><span lang="en">The client keeps a local outbox and creates each
+                        random_id once. The server claims it with a ScyllaDB LWT
+                        and returns the original message ID.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">Redis를 잃어도</span><span lang="en">Losing Redis</span>
+</dt>
+<dd>
+<span lang="ko">pts를 ScyllaDB와 다시 맞추고, 정상일 때 값이 0인 알림을
+                        둡니다.</span><span lang="en">pts is reconciled with ScyllaDB, with an alert whose
+                        normal value is 0.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">화면은 사실만 보여 줌</span><span lang="en">The UI only shows what is true</span>
+</dt>
+<dd>
+<span lang="ko">✓는 서버가 메시지를 확인한 뒤에만 표시되고, 연결이
+                        끊기면 "재연결 중"으로 바뀌며 보내지 못한 메시지는
+                        Outbox에 남아 다시 연결되면 자동으로 전송됩니다.</span><span lang="en">The ✓ appears only after the server confirms a message.
+                        When the connection drops, the app shows "reconnecting",
+                        and unsent messages stay in the outbox and go out
+                        automatically on reconnect.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">배포 때 재연결 폭주 없음</span><span lang="en">No reconnect storm on deploy</span>
+</dt>
+<dd>
+<span lang="ko">drain은 readiness를 내린 뒤 500개씩 닫고, jitter
+                        backoff, distroless 이미지, 불변식 알림을 둡니다.</span><span lang="en">Drain drops readiness and closes 500 connections at a
+                        time, with jittered backoff, a distroless image and
+                        invariant alerts.</span>
+</dd>
+</div>
+</dl>
+<div class="gap">
+<b><span lang="ko">직접 찾은 엣지 케이스</span><span lang="en">An edge case I found</span></b><br/><span lang="ko">중복 선점과 메시지 기록 사이에 프로세스가 죽으면 메시지가
+                    유실될 수 있습니다. 그래서 선점 → 기록 → 전파 상태 기계를
+                    만들고, 바로 그 지점에서 프로세스를 죽이는 장애 주입
+                    테스트를 넣었습니다.</span><span lang="en">If the process dies between the dedupe claim and the write,
+                    a message can be lost. The fix is a state machine (claimed,
+                    written, fanned out) plus a fault-injection test that kills
+                    the process at exactly that point.</span>
+</div>
+<p class="dlink"><a href="details.html#milli-sync"><span lang="ko">설계 결정과 동작 방식 자세히 →</span><span lang="en">Design decisions and how it works →</span></a></p></div>
+<div class="ev">
+
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">E2E (mock 없음)</span><span lang="en">E2E, no mocks</span></span><span class="v"><span class="a"><span lang="ko">시드 5개 × 기기 3대</span><span lang="en">5 seeds × 3 devices</span></span></span><span class="h"><span lang="ko">실제 ScyllaDB, Postgres, Redis, NATS에서 돌린 속성 기반
+                        수렴 테스트</span><span lang="en">Property-based convergence on real ScyllaDB, Postgres,
+                        Redis, NATS</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">단위 테스트</span><span lang="en">Unit tests</span></span><span class="v"><span class="a">72 / 72</span></span><span class="h"><span lang="ko">로컬 실행, 전부 통과</span><span lang="en">Local run, all passing</span></span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="stack">
+<div class="wrap">
+<p class="sec-path">~/stack</p>
+<h2 lang="ko">프로젝트별 기술 스택</h2>
+<h2 lang="en">Tech stack by project</h2>
+<div class="tbl wide stack">
+<table>
+<thead>
+<tr>
+<th>
+<span lang="ko">프로젝트</span><span lang="en">Project</span>
+</th>
+<th>Frontend</th>
+<th>Backend / data</th>
+<th>Infra / tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<span lang="ko">시안 주문 플랫폼</span><span lang="en">Seeann ordering platform</span>
+</td>
+<td>
+                      Next.js 16 (App Router, SSR, Server Functions), React 19,
+                      TanStack Query, Tailwind CSS 4, Radix UI, shadcn/ui,
+                      vtk.js, dcmjs, pdf-lib, socket.io-client, Motion, Sonner
+                    </td>
+<td>
+                      NestJS 10, MySQL 9.7 LTS (mysql2, Kysely), Redis 8
+                      (sessions, rate limit, socket.io adapter), socket.io, AWS
+                      S3 SDK v3, Web Push, zod, prom-client, Python AI (nnU-Net)
+                    </td>
+<td>
+                      pnpm, Turborepo, ESLint (FSD rules), Jest, Vitest,
+                      Playwright, Terraform, Docker (blue/green), nginx, PM2,
+                      GitHub Actions (OIDC), GHCR, AWS SSM, CloudWatch, Lambda,
+                      SES, Trivy, actionlint, shellcheck
+                    </td>
+</tr>
+<tr>
+<td>
+<span lang="ko">SEEANN OFFICE</span><span lang="en">SEEANN OFFICE</span>
+</td>
+<td>
+                      Next.js 15 (Turbopack, standalone), React 19, Univer, AG
+                      Grid, Zustand, SheetJS
+                    </td>
+<td>
+                      NestJS 11, Prisma 6, mysql2, JWT, SSE, Anthropic SDK,
+                      OpenAI SDK, helmet, throttler
+                    </td>
+<td>
+                      Docker (multi-stage), Docker Compose, nginx, GHCR, GitHub
+                      Actions, Vitest, Playwright
+                    </td>
+</tr>
+<tr>
+<td>
+<span lang="ko">레거시 서비스</span><span lang="en">Legacy services</span>
+</td>
+<td>EJS, jQuery</td>
+<td>
+                      Express, MySQL 5.7, Python AI (nnU-Net, landmark models),
+                      PM2
+                    </td>
+<td>
+                      AWS EC2, S3, Windows (on-prem server), NGINX, Certbot,
+                      win-acme, GitHub Actions
+                    </td>
+</tr>
+<tr>
+<td>
+<span lang="ko">FlowGen Medi</span><span lang="en">FlowGen Medi</span>
+</td>
+<td>
+                      SvelteKit, Three.js (own marching cubes in a Web Worker)
+                    </td>
+<td>Fastify, Prisma, PostgreSQL 16, Redis, Keystone</td>
+<td>Docker (6 containers), GHCR, GitHub Actions</td>
+</tr>
+<tr>
+<td>
+<span lang="ko">Point2Point</span><span lang="en">Point2Point</span>
+</td>
+<td>
+                      Expo, React Native, Expo Router, NativeWind, MapLibre,
+                      Next.js 15
+                    </td>
+<td>
+                      NestJS 11 + Fastify, Prisma, PostgreSQL 16, Redis GEO,
+                      BullMQ, Socket.IO, OSRM, zod
+                    </td>
+<td>pnpm, Turborepo, Jest, Docker Compose</td>
+</tr>
+<tr>
+<td>
+<span lang="ko">Milli</span><span lang="en">Milli</span>
+</td>
+<td>Expo, React Native, SQLite, client-core SDK</td>
+<td>
+                      uWebSockets.js, NestJS, NATS JetStream, ScyllaDB,
+                      PostgreSQL (Drizzle), Redis, protobuf (buf)
+                    </td>
+<td>Docker (distroless), Prometheus, Grafana, Turborepo</td>
+</tr>
+<tr>
+<td>
+<span lang="ko">두네모 (NemoAI)</span><span lang="en">NemoAI</span>
+</td>
+<td>OpenWebUI</td>
+<td>RAGFlow, Milvus, Qwen 80B, FastAPI, MCP, n8n</td>
+<td>Docker Compose, GitLab CI/CD</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="resume">
+<div class="wrap">
+<p class="sec-path">~/resume</p>
+<h2 lang="ko">이력서</h2>
+<h2 lang="en">Resume</h2>
+<p class="sec-meta">
+<span lang="ko">경력을 한눈에 볼 수 있게 정리했습니다. 아래 버튼으로 PDF를 받을
+                수 있습니다.</span><span lang="en">My experience at a glance. You can download it as a PDF
+                below.</span>
+</p>
+<div class="rs-actions">
+<a class="rs-btn" data-goatcounter-click="download-resume-ko" download="" href="files/resume-ko.pdf">PDF · 한국어 이력서</a><a class="rs-btn" data-goatcounter-click="download-resume-en" download="" href="files/resume-en.pdf">PDF · English resume</a>
+</div>
+<div class="rs-stage">
+<article class="sheet with-photo" lang="ko">
+<header class="rs-head">
+<img alt="" class="rs-photo" height="532" src="img/photo.jpg" width="414"/>
+<div class="rs-id">
+<h3>후모윤 <small>Humoyun Turaev (Ray)</small></h3>
+<p class="rs-title">
+                      의료 주문 플랫폼 시니어 리드 개발자 · 풀스택 · DevOps
+                    </p>
+<ul class="rs-contact">
+<li><span>전화</span>010-7937-1119</li>
+<li><span>이메일</span>tuhucu97@gmail.com</li>
+<li><span>GitHub</span>github.com/h1turaev</li>
+<li><span>포트폴리오</span>h1turaev.github.io</li>
+<li><span>거주지</span>인천광역시</li>
+<li><span>비자</span>E-7 취업비자 (전문인력)</li>
+</ul>
+</div>
+</header>
+<section>
+<h4>소개</h4>
+<p class="rs-sum">
+                    한국에서 5년 이상 개발해 온 시니어 풀스택 · DevOps
+                    엔지니어입니다. 인천 송도 시안솔루션(Seeann Solution)
+                    Medical Software R&amp;D팀에서 의료 주문 플랫폼의 시니어
+                    리드 개발자로, 회사 웹 서비스와 서버 · DB의 개발과 운영을
+                    책임지고 있습니다. AWS 서버 5대 이상과 사내 스토리지 서버, GPU 서버에서 레거시를 포함한 7개 이상의 서비스를 운영하고, 차세대 주문 플랫폼을
+                    아키텍처부터 코드, CI/CD, 인프라 코드까지 처음부터 설계해
+                    만들었으며(go-live 준비 중), 사내 오피스 플랫폼(운영 중)도
+                    개발했습니다. 서버 확장과 병목 분석, 비용 최적화, AI 기반
+                    업무 · 운영 자동화까지 맡습니다.
+                  </p>
+</section>
+<section>
+<h4>경력</h4>
+<div class="rs-job">
+<div class="rs-jh">
+<div>
+<b>시안솔루션 (Seeann Solution)</b><span>인천 송도</span>
+</div>
+<time>2026 – 재직 중</time>
+</div>
+<p class="rs-role">
+                      Medical Software R&amp;D팀 · 의료 주문 플랫폼 시니어 리드
+                      개발자
+                    </p>
+<ul>
+<li>
+                        차세대 주문 플랫폼을 빈 저장소에서부터 설계하고 끝까지
+                        구축: 레거시 앱 3개를 같은 API 계약 위에서 Next.js 16 ·
+                        NestJS 플랫폼으로 재구축해, 외부 데스크톱 설계 SW는 수정
+                        없이 그대로 동작 (추가형 마이그레이션 31,
+                        go-live 준비 중)
+                      </li>
+<li>
+                        배포 · 인프라를 코드로: Terraform(VPC, ALB, 앱 · DB
+                        서버, S3, SSM, OIDC), 앱별 blue/green 무중단 배포와 자동
+                        복귀, 바뀐 앱만 SSM Run Command로 배포, 10초 watchdog,
+                        5분 binlog 기반 시점 복원, CloudWatch 경보 36개 →
+                        Telegram(월 약 10달러). 장애 시나리오 <b>157건</b> 검증
+                      </li>
+<li>
+                        첫 화면 요청 0개(요청 단위 SSR prefetch + hydration, DOM
+                        스냅숏 복원, 하이드레이션 불일치 없는 상태)와 ETag/304
+                        캐시. 재방문 TTFB <b>82 → 32 ms</b>, 목록 API
+                        <b>291 → 966 rps</b>, 첫 로드 JS <b>539 → 332 KB</b>
+</li>
+<li>
+                        서버 발급 주문 코드: 날짜별 시퀀스 행을 FOR UPDATE로 잠그고 멱등 키와 한 트랜잭션으로 커밋. 부하 테스트(의사 200명 동시 주문, 인스턴스 2개)에서
+                        <b>2.3초, 혼선 0건</b>. 커밋 뒤 작업도 DB에 기록해
+                        서버가 어느 단계에서 멈춰도 주문은 끝까지 처리
+                      </li>
+<li>
+                        GPU 작업 큐(임대 · fencing 토큰). 레거시 AI 파이프라인
+                        메모리 피크 <b>1.68 GiB → 122 MiB</b>, 건당
+                        <b>205 → 145초</b>
+</li><li>S3를 영구 저장소로, outbox와 “증명 후 삭제” 정리. 대용량 파일 뒤 대기 <b>34 → 1.5초</b> (레거시)</li>
+<li>
+                        go-live 전 보안 점검: 운영 의존성 취약점
+                        <b>78 → 0</b>(CI 게이트), 파일은 세션 · 주문 권한 뒤로,
+                        두 API와 소켓에 관리회사 경계, 브라우저 테스트 전체에서
+                        CSP 위반 0건, DB 연결 TLS 필수
+                      </li>
+<li>AI 기반 자가 복구 운영 에이전트 도입 중: PM2 · Docker · NGINX · SSL · DB 커넥션 health check → 규칙과 LLM 진단 → 허용된 runbook 조치 → 재검증. 위험한 조치는 Telegram으로 사람이 승인 (MAPE-K 루프, MTTD · MTTR 기록)</li>
+<li>
+                        SEEANN OFFICE 개발 (Next.js 15, NestJS 11, Prisma): 운영
+                        DB는 읽기 전용, 열 단위 권한, 추가만 되는 감사 이력,
+                        GHCR CI/CD. 운영 중
+                      </li>
+</ul>
+</div>
+<div class="rs-job">
+<div class="rs-jh">
+<div><b>두네모 (NemoAI)</b><span>서울</span></div>
+<time>2025.09 – 2026.03</time>
+</div>
+<p class="rs-role">풀스택 · AI 개발자</p>
+<ul>
+<li>
+                        공공기관용 폐쇄망 RAG 플랫폼 구축: RAGFlow, Milvus, Qwen
+                        80B, MCP를 연결한 OpenWebUI
+                      </li>
+<li>
+                        STT · TTS · OCR API(FastAPI) 개발, LLM 모델 테스트와
+                        성능 검증, Docker Compose 배포와 GitLab CI/CD 구성
+                      </li>
+</ul>
+</div>
+<div class="rs-job">
+<div class="rs-jh">
+<div><b>프리랜서 개발자</b><span>한국 · 원격</span></div>
+<time>2022.08 – 2025.08</time>
+</div>
+<p class="rs-role">백엔드 개발자</p>
+<ul>
+<li>
+                        MERN · TypeScript 웹 앱 설계와 개발: Node.js · Express
+                        REST API와 MongoDB(Mongoose) 모델링, 이 API를 쓰는 React
+                        화면 구현
+                      </li>
+<li>
+                        JWT · Express-Session · bcrypt로 인증 구현: 로그인, 세션
+                        관리, 서버와 클라이언트 양쪽의 보호된 라우트
+                      </li>
+<li>
+                        Linux 서버의 DNS · 방화벽 설정, Docker · NGINX 배포,
+                        GitHub Actions와 PM2로 릴리스 자동화, Grafana로 사이트
+                        모니터링
+                      </li>
+<li>
+                        미국 도서관 정보 서비스용 React 기반 E-CIP 콘텐츠 앱
+                        개발, 미국 시장에 맞춘 제품 수정과 커스터마이징
+                      </li>
+<li>
+                        도서관 업계용 실시간 MARC 솔루션 개발 참여: 입력된 도서
+                        데이터로 MARC 레코드를 만드는 Node.js 백엔드
+                      </li>
+<li>
+                        프런트엔드에서는 Redux · Axios로 도서 데이터를 입력하고
+                        검토하는 React 화면 구현
+                      </li>
+</ul>
+</div>
+<div class="rs-job">
+<div class="rs-jh">
+<div>
+<b>Incode Group</b><span>폴란드 크라쿠프 · 원격</span>
+</div>
+<time>2020.09 – 2022.05</time>
+</div>
+<p class="rs-role">프런트엔드 개발자</p>
+<ul>
+<li>
+                        React · TypeScript로 웹 앱 화면과 재사용 컴포넌트 개발,
+                        Redux로 상태 관리, Axios로 REST API 연동
+                      </li>
+<li>
+                        반응형 레이아웃과 애니메이션(Framer Motion, Anime.js)
+                        구현, React Router로 페이지 구성
+                      </li>
+</ul>
+</div>
+</section>
+<section>
+<h4>프로젝트</h4>
+<div class="rs-proj">
+<div class="rs-jh">
+<div>
+<b>Point2Point</b><span>우즈베키스탄 택시 서비스 · 개인 프로젝트, MVP</span>
+</div>
+</div>
+<p>
+                      승객 · 기사 앱(Expo)과 운영 패널(Next.js), NestJS +
+                      Fastify 모듈러 모놀리스, PostgreSQL · Redis · BullMQ ·
+                      자체 호스팅 OSRM. 상태 변경 · 타임라인 · outbox를 한
+                      트랜잭션에, 15초 제안 배차 사가, 티인 단위 복식부기 원장.
+                      단위 테스트 119개
+                    </p>
+</div>
+<div class="rs-proj">
+<div class="rs-jh">
+<div>
+<b>Milli</b><span>우즈베키스탄 국민 메신저 · 개인 프로젝트,
+                          프로토타입</span>
+</div>
+</div>
+<p>
+                      사용자별 업데이트 로그(pts · getDifference), ScyllaDB
+                      LWT로 멱등 전송, NATS JetStream, uWebSockets.js
+                      게이트웨이, 배포 시 연결 drain
+                    </p>
+</div>
+<div class="rs-proj">
+<div class="rs-jh">
+<div>
+<b>Highland.uz</b><span>부동산 플랫폼 · 사이드 프로젝트</span>
+</div>
+</div>
+<p>Next.js, NestJS GraphQL, MongoDB, VPS에 Docker로 배포</p>
+</div>
+</section>
+<section>
+<h4>기술</h4>
+<dl class="rs-skills">
+<div>
+<dt>Frontend</dt>
+<dd>
+                        Next.js (App Router, SSR, RSC), React, TypeScript,
+                        Tailwind CSS, shadcn/ui, Radix UI, TanStack Query,
+                        TanStack Table, Zustand, Motion, Sonner, Web Push, i18n,
+                        SvelteKit, Univer
+                      </dd>
+</div>
+<div>
+<dt>Backend</dt>
+<dd>
+                        Node.js, NestJS, Express, Fastify, Python (FastAPI),
+                        Socket.IO, SSE, REST, GraphQL, protobuf, zod,
+                        uWebSockets.js
+                      </dd>
+</div>
+<div>
+<dt>Data</dt>
+<dd>
+                        MySQL, PostgreSQL, MongoDB, Redis, ScyllaDB,
+                        primary/replica, Prisma, Kysely, Drizzle, BullMQ, NATS
+                        JetStream, Milvus
+                      </dd>
+</div>
+<div>
+<dt>Infra</dt>
+<dd>
+                        AWS (EC2, S3), Terraform, Docker, NGINX, load balancing,
+                        PM2, GitHub Actions, GitLab CI, Certbot, Prometheus,
+                        Grafana, Linux, Windows
+                      </dd>
+</div>
+<div>
+<dt>Scale · Ops</dt>
+<dd>
+                        load testing, bottleneck analysis, horizontal scaling,
+                        caching, connection budgets, cost optimization,
+                        self-healing ops agents (health checks, runbooks,
+                        Telegram alerts)
+                      </dd>
+</div>
+<div>
+<dt>Tooling</dt>
+<dd>
+                        Turborepo, Turbopack, pnpm workspaces, ESLint (FSD
+                        rules), Jest, Vitest, Playwright
+                      </dd>
+</div>
+<div>
+<dt>3D · AI</dt>
+<dd>
+                        vtk.js, Three.js, WebGL2, Web Workers, DICOM / VTI /
+                        STL, nnU-Net pipelines, NumPy, RAG (RAGFlow, Milvus,
+                        Qwen), LLM tool calling, MCP
+                      </dd>
+</div>
+<div>
+<dt>Mobile</dt>
+<dd>
+                        React Native, Expo, Expo Router, NativeWind, MapLibre,
+                        SQLite
+                      </dd>
+</div>
+</dl>
+</section>
+<section class="rs-two">
+<div>
+<h4>학력</h4>
+<p>
+<b>전북대학교</b> · 학사 졸업 ·
+                      <span class="nw">2017 – 2024</span>
+</p>
+</div>
+<div>
+<h4>언어</h4>
+<p>
+                      한국어(유창) · 영어(유창) · 러시아어(유창) ·
+                      우즈베크어(모국어)
+                    </p>
+</div>
+</section>
+</article>
+<article class="sheet" lang="en"><header class="rs-head"><div class="rs-id"><h3>Humoyun Turaev <small>(Ray) · 후모윤</small></h3><p class="rs-title">Senior Lead Developer, Medical Ordering Platform · Full-Stack &amp; DevOps</p><ul class="rs-contact"><li><span>Phone</span>+82 10-7937-1119</li><li><span>Email</span>tuhucu97@gmail.com</li><li><span>GitHub</span>github.com/h1turaev</li><li><span>Portfolio</span>h1turaev.github.io</li><li><span>Base</span>Incheon, Korea</li><li><span>Visa</span>E-7 work visa</li></ul></div></header><section><h4>Summary</h4><p class="rs-sum">Full-stack and DevOps engineer with 5+ years of experience who takes a system from design to production: the architecture and data model, the code, and the infrastructure and release process that run it. At Seeann Solution I lead the medical ordering platform and am responsible for the company’s web services, servers and databases: more than 7 services on AWS, an on-prem GPU server and a storage server. Core stack: TypeScript, Node.js, NestJS, React, Next.js, MySQL, PostgreSQL, Redis, AWS, Terraform, Docker.</p></section><div class="rs-hl"><div><b>0 duplicates</b><span>200 doctors ordering at once across 2 instances, 2.3 s (load test)</span></div><div><b>291 → 966 rps</b><span>list API throughput after ETag/304 caching</span></div><div><b>1.68 GiB → 122 MiB</b><span>AI pipeline peak memory, with identical output</span></div><div><b>78 → 0</b><span>critical and high dependency vulnerabilities before launch</span></div></div><section><h4>Experience</h4><div class="rs-job"><div class="rs-jh"><div><b>Seeann Solution</b><span>Songdo, Incheon</span></div><time>Apr 2026 – Present</time></div><p class="rs-role">Senior Lead Developer, Medical Ordering Platform · Medical Software R&amp;D Team</p><p class="rs-grp">NEXT-GENERATION ORDERING PLATFORM · GO-LIVE IN PREPARATION</p><ul><li><b class="ld">Architecture.</b> Designed the platform from an empty repository: architecture, data model, package boundaries and test strategy. A TypeScript monorepo (Next.js, NestJS, MySQL, Redis) replaces three legacy apps as a strangler-fig migration: legacy endpoints stay byte-identical, so the external desktop software runs unchanged.</li><li><b class="ld">Data integrity.</b> Order codes come from a per-day sequence row under FOR UPDATE with idempotency keys; state changes use optimistic compare-and-set. Chose MySQL row locks over Redis locks and Snowflake IDs to keep the code format and avoid a new dependency. 200 concurrent orders across 2 instances produced no duplicates.</li><li><b class="ld">Reliability.</b> Transactional outbox for follow-up tasks, notifications and S3 copies, with leased workers, so an order completes even if a server stops at any step. GPU jobs run through a queue with leases and fencing tokens, so a stale worker cannot overwrite a result.</li><li><b class="ld">Infrastructure as code.</b> Terraform for AWS (VPC, ALB, app and database servers, S3, SSM). GitHub Actions deploys through OIDC and SSM, with no SSH port and no long-lived keys. Chose self-managed MySQL 9.7 over RDS to match cost to load.</li><li><b class="ld">Releases.</b> Zero-downtime blue/green per app with a health-checked switch and automatic rollback; only the apps that changed are built and deployed. 157 deploy and failure scenarios rehearsed on a local replica.</li><li><b class="ld">Recovery and monitoring.</b> Point-in-time recovery with an RPO of about 5 minutes (nightly dumps, binlogs to S3 every 5 minutes, EBS snapshots). CloudWatch alarms to Telegram for about $10 a month, with no monitoring server.</li><li><b class="ld">Scalability and performance.</b> Stateless app servers: sessions, rate limits and socket fan-out in Redis. Connection-pool budgets with backpressure (503 with Retry-After) instead of hangs. Server-side prefetch removed browser API calls before first paint; ETag/304 raised list API throughput from 291 to 966 rps.</li><li><b class="ld">Security.</b> Pre-launch audit: dependency vulnerabilities 78 → 0 behind a CI gate, files behind session and permission checks, a tenant boundary across APIs and sockets, TLS-only database connections, non-root containers.</li></ul><p class="rs-grp">IN PRODUCTION</p><ul><li><b class="ld">SEEANN OFFICE.</b> Built and run the internal office platform (Next.js, NestJS, Prisma, Docker). Staff work on live order data through a read-only connection to the production database, with column-level permissions resolved on the server and an append-only audit trail.</li><li><b class="ld">AI pipeline.</b> Traced an out-of-memory failure on the GPU server to a single allocation and chunked it: peak memory 1.68 GiB → 122 MiB with identical output, 205 → 145 s per case.</li><li><b class="ld">Legacy services.</b> Run the legacy order, file and 3D-viewer services on AWS and on-prem, and brought a stalled vendor-built product back into service in one week (Docker, PostgreSQL, Redis, CI/CD).</li></ul></div><div class="rs-job"><div class="rs-jh"><div><b>NemoAI</b><span>Seoul</span></div><time>Sep 2025 – Mar 2026</time></div><p class="rs-role">Full-Stack and AI Developer</p><ul><li>Built an air-gapped RAG platform for public-sector clients with RAGFlow, Milvus, Qwen and OpenWebUI (MCP).</li><li>Built speech-to-text, text-to-speech and OCR APIs in FastAPI and set up Docker Compose deploys with GitLab CI/CD.</li></ul></div><div class="rs-job"><div class="rs-jh"><div><b>Freelance Developer</b><span>Korea, remote</span></div><time>Aug 2022 – Aug 2025</time></div><p class="rs-role">Backend Developer</p><ul><li>Built the Node.js backend of a real-time MARC solution for the library industry, which turns submitted book data into MARC records, and the React screens for entering and reviewing that data.</li><li>Developed E-CIP, a React content app for a US library information service.</li><li>Built REST APIs with Express and MongoDB, with JWT and session authentication, and deployed them on Linux with Docker, NGINX and GitHub Actions.</li></ul></div><div class="rs-job"><div class="rs-jh"><div><b>Incode Group</b><span>Kraków, Poland, remote</span></div><time>Sep 2020 – May 2022</time></div><p class="rs-role">Frontend Developer</p><ul><li>Built web app screens and reusable components in React and TypeScript with Redux and REST APIs.</li></ul></div></section><section><h4>Projects</h4><div class="rs-proj"><div class="rs-jh"><div><b>Point2Point</b><span>Taxi service for Uzbekistan · personal project, MVP</span></div></div><p>Rider and driver apps (React Native) and an operations panel (Next.js) on a NestJS modular monolith with PostgreSQL, Redis and BullMQ. Trip state, timeline and outbox commit in one transaction; a dispatch saga offers one driver at a time; fares go through a double-entry ledger.</p></div><div class="rs-proj"><div class="rs-jh"><div><b>Milli</b><span>National messenger for Uzbekistan · personal project, prototype</span></div></div><p>One-to-one chat that converges across devices: per-user update log, idempotent sends on ScyllaDB, NATS JetStream, a WebSocket gateway that drains connections on deploy.</p></div><div class="rs-proj"><div class="rs-jh"><div><b>Highland.uz</b><span>Property platform · side project</span></div></div><p>Next.js, NestJS GraphQL and MongoDB, deployed with Docker on a VPS.</p></div></section><section><h4>Skills</h4><dl class="rs-skills"><div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL</dd></div><div><dt>Backend</dt><dd>Node.js, NestJS, Express, Fastify, FastAPI, REST, GraphQL, WebSocket (Socket.IO), SSE</dd></div><div><dt>Frontend</dt><dd>React, Next.js (App Router, SSR), TanStack Query, Tailwind CSS, React Native (Expo)</dd></div><div><dt>Data</dt><dd>MySQL, PostgreSQL, Redis, MongoDB, ScyllaDB, Prisma, BullMQ, NATS JetStream</dd></div><div><dt>Cloud · DevOps</dt><dd>AWS (EC2, ALB, S3, SSM, CloudWatch, Lambda), Terraform, Docker, NGINX, PM2, GitHub Actions, GitLab CI, Linux</dd></div><div><dt>Practices</dt><dd>System design, transactional outbox, idempotency, optimistic concurrency, blue/green releases, point-in-time recovery, load testing, e2e testing (Playwright, Jest, Vitest)</dd></div></dl></section><section class="rs-two"><div><h4>Education</h4><p><b>Jeonbuk National University</b> · Bachelor’s degree · <span class="nw">2017 – 2024</span></p></div><div><h4>Languages</h4><p>Korean, English, Russian (fluent) · Uzbek (native)</p></div></section></article>
+</div>
+</div>
+</section>
+<section id="contact">
+<div class="wrap">
+<p class="sec-path">~/contact</p>
+<h2 lang="ko">연락처</h2>
+<h2 lang="en">Contact</h2>
+<div class="contact">
+<div class="cbox">
+<div class="k">
+<span lang="ko">이메일</span><span lang="en">Email</span>
+</div>
+<div class="v">
+<a data-goatcounter-click="click-email" href="mailto:tuhucu97@gmail.com" id="em">tuhucu97@gmail.com</a><button class="copy" data-copy="tuhucu97@gmail.com" type="button">
+                    Copy
+                  </button>
+</div>
+</div>
+<div class="cbox">
+<div class="k">
+<span lang="ko">전화</span><span lang="en">Phone</span>
+</div>
+<div class="v">
+<a data-goatcounter-click="click-call" href="tel:+821079371119">+82 10-7937-1119</a><button class="copy" data-copy="+82 10-7937-1119" type="button">
+                    Copy
+                  </button>
+</div>
+</div>
+<div class="cbox">
+<div class="k">GitHub</div>
+<div class="v">
+<a data-goatcounter-click="click-github" href="https://github.com/h1turaev" rel="noopener" target="_blank">github.com/h1turaev</a>
+</div>
+</div>
+<div class="cbox">
+<div class="k">
+<span lang="ko">거주지 · 비자</span><span lang="en">Base / Visa</span>
+</div>
+<div class="v">
+<span><span lang="ko">인천 · E-7 취업비자</span><span lang="en">Incheon, E-7 work visa</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<span><span lang="ko">화면은 모두 실제 화면이며 테스트 데이터를 사용했습니다.</span><span lang="en">All screens are real, shown with test data.</span></span><span><span lang="ko">방문 통계는 쿠키 없이 방문 수만 집계합니다 (GoatCounter).</span><span lang="en">Visits are counted without cookies (GoatCounter).</span></span>
+</div>
+</footer>
+<a class="totop" href="#top"><span lang="ko">↑ 맨 위로</span><span lang="en">↑ Top</span></a>
+</div>
+<script>
+      (function () {
+        var app = document.getElementById("app");
+        function setLang(l) {
+          app.setAttribute("data-l", l);
+          document.documentElement.lang = l;
+          document
+            .getElementById("btn-ko")
+            .setAttribute("aria-pressed", l === "ko");
+          document
+            .getElementById("btn-en")
+            .setAttribute("aria-pressed", l === "en");
+          try {
+            localStorage.setItem("pf-lang", l);
+          } catch (e) {}
+        }
+        var start = "ko";
+        try {
+          var s = localStorage.getItem("pf-lang");
+          if (s === "ko" || s === "en") start = s;
+          else if (!/^ko/i.test(navigator.language || "")) start = "en";
+        } catch (e) {}
+        if (location.hash === "#en") start = "en";
+        if (location.hash === "#ko") start = "ko";
+        setLang(start);
+        document.querySelectorAll(".lang button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            setLang(b.getAttribute("data-set"));
+          });
+        });
+        document.querySelectorAll(".copy").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var t = b.getAttribute("data-copy");
+            function done() {
+              b.textContent = "Copied";
+              setTimeout(function () {
+                b.textContent = "Copy";
+              }, 1400);
+            }
+            try {
+              navigator.clipboard.writeText(t).then(done, function () {
+                sel(b);
+              });
+            } catch (e) {
+              sel(b);
+            }
+          });
+        });
+        function sel(b) {
+          var r = document.createRange();
+          r.selectNodeContents(b.previousElementSibling);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+        }
+
+        // code rain: the falling text is made of real numbers and terms from the work on this page
+        var cv = document.getElementById("rain");
+        if (!cv) return;
+        var ctx = cv.getContext("2d");
+        var TOKENS = [
+          "2.3s",
+          "398",
+          "0.3s",
+          "4813",
+          "15x3",
+          "151",
+          "406",
+          "2009",
+          "ORDER_NO",
+          "FOR UPDATE",
+          "lease_token",
+          "rev",
+          "409",
+          "SSE",
+          "205s",
+          "145s",
+          "34s",
+          "1.5s",
+          "1.68GiB",
+          "122MiB",
+          "291rps",
+          "966rps",
+          "82ms",
+          "32ms",
+          "1800+",
+          "0",
+          "63/63",
+          "25/25",
+          "16/16",
+          "10/10",
+          "119/119",
+          "72/72",
+          "862K",
+          "144K",
+          "409",
+          "304",
+          "2115",
+          "14100",
+          "5.5km",
+          "31s",
+          "pts",
+          "LWT",
+          "CAS",
+          "seq",
+          "ETag",
+          "outbox",
+          "SKIP LOCKED",
+          "FOR UPDATE",
+          "getDifference",
+          "refKey",
+          "nnU-Net",
+          "DICOM",
+          "STL",
+          "blue/green",
+          "SIGUSR2",
+          "binlog",
+          "PITR",
+          "157",
+          "36",
+          "78->0",
+          "OIDC",
+          "10s",
+          "03:10",
+          "0110",
+          "1001",
+        ];
+        var stream = TOKENS.join(" ").replace(/ /g, "  ");
+        var reduce =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var DPR = Math.min(window.devicePixelRatio || 1, 2),
+          W,
+          H,
+          cols,
+          size = 15,
+          drops = [],
+          idx = [],
+          running = true,
+          last = 0;
+        function resize() {
+          var r = cv.getBoundingClientRect();
+          W = r.width;
+          H = r.height;
+          cv.width = Math.floor(W * DPR);
+          cv.height = Math.floor(H * DPR);
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          size = W < 600 ? 13 : 15;
+          cols = Math.ceil(W / (size * 1.15));
+          drops = [];
+          idx = [];
+          for (var i = 0; i < cols; i++) {
+            drops.push((Math.random() * -H) / size);
+            idx.push(Math.floor(Math.random() * stream.length));
+          }
+          ctx.fillStyle = "#030805";
+          ctx.fillRect(0, 0, W, H);
+          ctx.font =
+            "500 " + size + 'px "IBM Plex Mono", ui-monospace, monospace';
+          still();
+        }
+        function still() {
+          ctx.fillStyle = "#030805";
+          ctx.fillRect(0, 0, W, H);
+          for (var i = 0; i < cols; i++) {
+            var len = 6 + Math.floor(Math.random() * 18),
+              y0 = Math.floor(Math.random() * (H / size));
+            for (var j = 0; j < len; j++) {
+              var ch = stream[(idx[i] + j) % stream.length];
+              var a = (j + 1) / len;
+              ctx.fillStyle =
+                j === len - 1
+                  ? "rgba(220,255,230,.95)"
+                  : "rgba(47,208,109," + (a * 0.7).toFixed(2) + ")";
+              ctx.fillText(ch, i * size * 1.15, (y0 + j) * size);
+            }
+          }
+        }
+        function frame(t) {
+          if (!running) return;
+          requestAnimationFrame(frame);
+          if (t - last < 50) return;
+          last = t;
+          ctx.fillStyle = "rgba(3,8,5,0.12)";
+          ctx.fillRect(0, 0, W, H);
+          for (var i = 0; i < cols; i++) {
+            var y = drops[i] * size;
+            var ch = stream[idx[i] % stream.length];
+            idx[i]++;
+            if (ch !== " ") {
+              ctx.fillStyle = "rgba(225,255,235,.95)";
+              ctx.fillText(ch, i * size * 1.15, y);
+              ctx.fillStyle = "rgba(60,220,120,.55)";
+              ctx.fillText(
+                stream[(idx[i] + 7) % stream.length],
+                i * size * 1.15,
+                y - size,
+              );
+            }
+            if (y > H && Math.random() > 0.975) {
+              drops[i] = 0;
+              idx[i] = Math.floor(Math.random() * stream.length);
+            }
+            drops[i] += 1;
+          }
+        }
+        resize();
+        window.addEventListener("resize", function () {
+          clearTimeout(resize._t);
+          resize._t = setTimeout(resize, 150);
+        });
+        if (!reduce) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              var vis = e.isIntersecting && !document.hidden;
+              if (vis && !running) {
+                running = true;
+                requestAnimationFrame(frame);
+              } else if (!vis) running = false;
+            });
+          });
+          io.observe(cv);
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) running = false;
+            else {
+              running = true;
+              requestAnimationFrame(frame);
+            }
+          });
+          if (document.fonts && document.fonts.ready)
+            document.fonts.ready.then(function () {
+              ctx.font =
+                "500 " + size + 'px "IBM Plex Mono", ui-monospace, monospace';
+            });
+          requestAnimationFrame(frame);
+        }
+      })();
+
+      (function () {
+        var t = document.querySelector(".totop");
+        if (!t) return;
+        function f() {
+          t.classList.toggle("on", window.scrollY > 900);
+        }
+        window.addEventListener("scroll", f, { passive: true });
+        f();
+      })();
+
+      window.addEventListener("beforeprint", function () {
+        document.querySelectorAll("details.how").forEach(function (d) {
+          d.open = true;
+        });
+      });
+    </script>
+<script async="" data-goatcounter="https://h1turaev.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
