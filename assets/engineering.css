@@ -1,0 +1,115 @@
+/* The engineering pages in the landing page's world: the same letter board, set for reading.
+   Loaded after each page's own styles. The felt stays dark and plain under long text; grooves,
+   board letters and each project's own colour carry the section headers. */
+
+@media screen {
+  :root {
+    --void: #191816;
+    --panel: #23221f;
+    --panel2: #1e1d1a;
+    --line: #35332e;
+    --line2: #4d4a42;
+    --ink: #f4efe4;
+    --text: #e2dccf;
+    --dim: #b8b1a2;
+    --faint: #a09989;
+    --yel: #ffd21f;
+    --yel-deep: #ffd21f;
+    --yel-soft: #3a3210;
+    --before: #8d8779;
+    --sans: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+    --board: 'Barlow Condensed', 'Do Hyeon', 'Arial Narrow', sans-serif;
+    --fw: 12px;
+    --pitch: 14px;
+    --grooves: repeating-linear-gradient(to bottom, transparent 0 calc(var(--pitch) - 3px), rgba(255, 255, 255, 0.035) calc(var(--pitch) - 3px) calc(var(--pitch) - 2px), rgba(0, 0, 0, 0.12) calc(var(--pitch) - 2px) var(--pitch));
+    --nap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    color-scheme: dark;
+    scrollbar-color: var(--yel) var(--void);
+  }
+
+  html { scroll-padding-top: 84px; }
+  body {
+    background: var(--void) var(--nap);
+    padding: var(--fw);
+    overflow-x: clip;
+  }
+  ::selection { background: var(--yel); color: #191816; }
+  :focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; }
+
+  /* The oak frame around the whole board. */
+  body::after {
+    content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+    border: var(--fw) solid #c49a5c;
+    border-image: linear-gradient(135deg, #d6ae70, #b98a4c 38%, #cfa666 62%, #a9793f) 1;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45), inset 0 10px 24px -6px rgba(0, 0, 0, 0.45);
+  }
+
+  .top {
+    top: var(--fw);
+    background: color-mix(in srgb, var(--void) 90%, transparent);
+    border-bottom-color: var(--line);
+  }
+  .brand b, .brand { font-family: var(--board); font-size: 1.35rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.035em; }
+  .totop { right: calc(var(--fw) + 14px); bottom: calc(var(--fw) + 14px); }
+
+  /* Board letters. */
+  .hero h1, .band h2, h3, .sec-path {
+    font-family: var(--board);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .hero h1, .band h2 { text-shadow: 0 0.045em 0.05em rgba(0, 0, 0, 0.3); }
+  .ch { display: inline-block; transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); }
+  .w { display: inline-block; white-space: nowrap; }
+
+  /* Opening board. */
+  .hero { background: var(--void) var(--nap), var(--void); background-image: var(--nap), var(--grooves); border-bottom: 0; }
+  .hero h1 { font-weight: 700; font-size: clamp(3rem, 9vw, 6rem); line-height: 0.98; }
+  .hero h1 .alt { font-family: var(--board); }
+  .prompt { display: none; }
+
+  /* A section opens with its own strip of felt, in the project's colour. */
+  section { border-bottom: 0; --b-felt: #2b2a26; --b-ink: #f4efe4; --b-acc: #ffd21f; --b-dim: #bdb6a7; }
+  #seeann { --b-felt: #0f4a57; --b-ink: #e9f7f6; --b-acc: #ffd21f; --b-dim: #a9d3d1; }
+  #seeann-office { --b-felt: #2b2f77; --b-ink: #eef0ff; --b-acc: #ffd21f; --b-dim: #b9bdf0; }
+  #micasa { --b-felt: #52ace9; --b-ink: #06242a; --b-acc: #ffffff; --b-dim: #0f4257; }
+  #medov { --b-felt: #43143a; --b-ink: #fceeff; --b-acc: #f6b955; --b-dim: #d3afd2; }
+  #stabled { --b-felt: #efe3d0; --b-ink: #2d1d15; --b-acc: #a4232a; --b-dim: #66503f; }
+  #point2point { --b-felt: #b5451b; --b-ink: #fff3e8; --b-acc: #ffd21f; --b-dim: #ffd2b8; }
+  #milli { --b-felt: #1f6b47; --b-ink: #effaf1; --b-acc: #ffd21f; --b-dim: #b5dcc4; }
+  #services { --b-felt: #1c3a2d; --b-ink: #f2eee0; --b-acc: #ffd21f; --b-dim: #a9c2b1; }
+  #contact { --b-felt: #ffd21f; --b-ink: #191816; --b-acc: #191816; --b-dim: #5b4b06; }
+
+  section > .wrap { padding-top: 0; }
+  .band {
+    margin-inline: calc(50% - 50vw + var(--fw));
+    padding: clamp(3.5rem, 9vh, 6rem) calc(50vw - 50% - var(--fw)) clamp(2.25rem, 6vh, 3.5rem);
+    margin-bottom: clamp(2rem, 5vh, 3.5rem);
+    background-color: var(--b-felt);
+    background-image: var(--nap), var(--grooves);
+  }
+  .band h2 { color: var(--b-ink); font-weight: 700; font-size: clamp(2.2rem, 6vw, 4.25rem); line-height: 1; max-width: 22ch; text-wrap: balance; }
+  .band .sec-path {
+    display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.6rem; border-radius: 4px;
+    background: var(--b-acc); color: var(--b-felt); font-size: 1rem; font-weight: 600;
+  }
+  #stabled .band .sec-path, #contact .band .sec-path { color: #fff6ea; }
+  #micasa .band .sec-path { color: #06242a; }
+  .band .sec-meta { color: var(--b-dim); font-family: var(--sans); font-size: 1rem; font-weight: 600; margin-top: 1rem; }
+
+  h3 { font-weight: 600; font-size: clamp(1.55rem, 2.6vw, 2rem); line-height: 1.08; letter-spacing: 0.025em; }
+
+  /* Pieces that sit on yellow or on the resume's paper keep dark ink. */
+  .role > span { background: none; padding: 0; margin: 0; color: var(--yel); }
+  .rs-btn, .rs-btn:hover { color: #191816; }
+  .sheet h3 { font-family: inherit; text-transform: none; letter-spacing: -0.01em; }
+
+  /* Links and small controls read on the dark felt. */
+  a { text-underline-offset: 0.2em; }
+  .cta a.pri, .lang button[aria-pressed='true'], .totop { color: #191816; }
+}
+
+@media screen and (max-width: 719px) {
+  :root { --fw: 7px; }
+}
