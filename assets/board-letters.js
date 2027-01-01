@@ -35,6 +35,8 @@
     });
   }
 
+  window.PF_splitLetters = split;
+
   var titles = Array.prototype.slice.call(document.querySelectorAll('.band h2, .hero h1'));
   titles.forEach(function (title) {
     var label = title.textContent.replace(/\s+/g, ' ').trim();

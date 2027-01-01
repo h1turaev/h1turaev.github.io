@@ -9,15 +9,13 @@
   var hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
 
   /* ---------- language ---------- */
-  var LANGS = ['ko', 'en', 'uz'];
+  var LANGS = ['ko', 'en', 'uz', 'ru'];
   function pickLang() {
     var saved = null;
     try { saved = localStorage.getItem('pf-land'); } catch (e) { /* private mode */ }
     if (LANGS.indexOf(saved) !== -1) return saved;
-    var nav = (navigator.language || 'en').toLowerCase();
-    if (nav.indexOf('ko') === 0) return 'ko';
-    if (nav.indexOf('uz') === 0) return 'uz';
-    return 'en';
+    var nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
+    return LANGS.indexOf(nav) !== -1 ? nav : 'en';
   }
   function setLang(lang, replay) {
     body.setAttribute('data-l', lang);
@@ -27,8 +25,8 @@
     });
     try {
       localStorage.setItem('pf-land', lang);
-      // The engineering page speaks Korean and English only.
-      localStorage.setItem('pf-lang', lang === 'ko' ? 'ko' : 'en');
+      // The project and engineering pages open in the same language.
+      localStorage.setItem('pf-lang', lang);
     } catch (e) { /* private mode */ }
     if (replay) placeLetters(document.querySelectorAll('[data-lb]'), true);
     if (hasGsap) window.ScrollTrigger.refresh();
@@ -143,6 +141,57 @@
     row.addEventListener('blur', function () { held = false; });
   });
 
+  /* ---------- "Write to me" ---------- */
+  // A mailto link does nothing on a device with no mail app set up, so the button opens the ways
+  // to reach me instead: copy the address, open Gmail, or use the mail app.
+  var writeBox = document.getElementById('write');
+  if (writeBox && typeof writeBox.showModal === 'function') {
+    document.querySelectorAll('[data-write]').forEach(function (opener) {
+      opener.addEventListener('click', function (event) {
+        event.preventDefault();
+        writeBox.showModal();
+      });
+    });
+    writeBox.addEventListener('click', function (event) {
+      if (event.target === writeBox || event.target.closest('.zoom-close')) writeBox.close();
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      (writeBox && writeBox.open ? writeBox : document.body).appendChild(field);
+      field.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      field.remove();
+      if (ok) resolve(); else reject(new Error('copy refused'));
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var text = button.getAttribute('data-copy');
+      copyText(text).then(function () {
+        button.classList.add('done');
+        var status = document.getElementById('copy-status');
+        if (status) status.textContent = text;
+        window.setTimeout(function () { button.classList.remove('done'); }, 1800);
+      }).catch(function () {
+        // Copying was refused: select the text so it can be copied by hand.
+        var value = button.closest('.write-row').querySelector('.write-value');
+        var range = document.createRange();
+        range.selectNodeContents(value);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      });
+    });
+  });
+
   /* ---------- start ---------- */
   splitAll();
   setLang(pickLang(), false);
@@ -182,7 +231,9 @@
     })
     .from('.lede, .cta', { y: 22, opacity: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.55')
     .from('#menu li', { y: 18, opacity: 0, duration: 0.7, stagger: 0.09, clearProps: 'transform,opacity' }, '-=0.55')
-    .add(function () { show(0); startCycle(); }, '-=0.2');
+    .add(function () { startCycle(); }, '-=0.2')
+    // The first site is hung while the title is still being lettered: the right half is never bare.
+    .add(function () { show(0); }, 0.35);
 
   // Each section re-felts the board in its own colour while it holds the middle of the screen.
   document.querySelectorAll('[data-world]').forEach(function (section) {
@@ -213,13 +264,7 @@
 
   var mm = gsap.matchMedia();
 
-  // The phone browses its own page as the visitor scrolls past.
-  document.querySelectorAll('.phone[data-scrub] img').forEach(function (img) {
-    gsap.fromTo(img, { objectPosition: '50% 0%' }, {
-      objectPosition: '50% 100%', ease: 'none',
-      scrollTrigger: { trigger: img.closest('.pin'), start: 'top 70%', end: 'bottom 10%', scrub: 0.5 },
-    });
-  });
+  // Each screenshot scrolls inside its own frame with the page: see screens.js.
 
   mm.add('(min-width: 1000px)', function () {
     document.querySelectorAll('.world').forEach(function (world) {
@@ -254,6 +299,24 @@
         yPercent: 22, rotation: 5, ease: 'none',
         scrollTrigger: { trigger: showEl, start: 'top 95%', end: 'top 40%', scrub: 0.5 },
       });
+    });
+  });
+
+  // The portrait is pinned to the board as it comes into view.
+  gsap.from('.print', {
+    y: 70, rotation: -14, opacity: 0, duration: 1.1, ease: 'expo.out',
+    scrollTrigger: { trigger: '.me', start: 'top 72%', once: true }, clearProps: 'transform,opacity',
+  });
+  gsap.from('.me-say .pitch, .me-say .cta', {
+    y: 24, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08,
+    scrollTrigger: { trigger: '.me', start: 'top 62%', once: true },
+  });
+
+  // Desktop windows are hung on the board one after another.
+  document.querySelectorAll('.desks').forEach(function (grid) {
+    gsap.from(grid.querySelectorAll('.desk'), {
+      y: 56, opacity: 0, rotation: function (i) { return i % 2 ? 2 : -2; }, duration: 0.9, ease: 'expo.out', stagger: 0.1,
+      scrollTrigger: { trigger: grid, start: 'top 78%', once: true },
     });
   });
 

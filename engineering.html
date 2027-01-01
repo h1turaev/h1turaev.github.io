@@ -7,13 +7,13 @@
 <meta content="#f3f5f4" name="theme-color"/>
 <meta content="website" property="og:type"/>
 <meta content="https://h1turaev.github.io/engineering.html" property="og:url"/>
-<meta content="Humoyun Turaev (Ray) | Senior Lead Developer, Seeann Solution" property="og:title"/>
+<meta content="Humoyun Turaev (Ray) | Senior Web Developer, Seeann Solution" property="og:title"/>
 <meta content="https://h1turaev.github.io/img/og.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="https://h1turaev.github.io/" rel="canonical"/>
-<meta content="시안솔루션(인천 송도) 의료 주문 플랫폼 시니어 리드 개발자. 플랫폼을 빈 저장소에서 설계해 코드부터 무중단 배포 · 인프라까지 구축. 풀스택 · DevOps, Next.js, NestJS, MySQL, AWS, Terraform. Senior Lead Developer for the medical ordering platform at Seeann Solution, Incheon: designed it from scratch, from the code to zero-downtime releases and infrastructure." property="og:description"/>
+<meta content="시안솔루션(인천 송도) 시니어 웹 개발자. 플랫폼을 빈 저장소에서 설계해 코드부터 무중단 배포 · 인프라까지 구축. 풀스택 · DevOps, Next.js, NestJS, MySQL, AWS, Terraform. Senior Web Developer for the medical ordering platform at Seeann Solution, Incheon: designed it from scratch, from the code to zero-downtime releases and infrastructure." property="og:description"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141412'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%23ffc71f'%3E%3E_%3C/text%3E%3C/svg%3E" rel="icon"/>
 <title>
       Humoyun Turaev (Ray) · Senior Full-Stack &amp; DevOps Engineer
@@ -1801,9 +1801,10 @@
       .rs-btn:focus-visible { outline: 2px solid var(--ink); }
       .sheet { box-shadow: 0 0 0 1px var(--line2), 0 22px 48px -30px rgba(20, 20, 18, 0.35); background: #ffffff; }
     </style>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Do+Hyeon&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Do+Hyeon&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
 <link href="assets/engineering.css" rel="stylesheet"/>
+<link href="assets/engineering-sections.css" rel="stylesheet"/>
 
 <script type="application/ld+json">
       {
@@ -1811,7 +1812,7 @@
         "@type": "Person",
         "name": "Humoyun Turaev",
         "alternateName": ["Ray", "후모윤"],
-        "jobTitle": "Senior Lead Developer",
+        "jobTitle": "Senior Web Developer",
         "worksFor": { "@type": "Organization", "name": "Seeann Solution" },
         "address": {
           "@type": "PostalAddress",
@@ -1844,21 +1845,20 @@
 <div data-l="ko" id="app">
 <header class="top">
 <div class="wrap">
+<a class="back" href="./"><svg aria-hidden="true" height="16" viewBox="0 0 24 24" width="16"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span lang="ko">포트폴리오</span><span lang="en">Portfolio</span></a>
 <a class="brand" href="#top"><b>Humoyun Turaev</b></a>
 <nav aria-label="Sections" class="nav">
-<a href="./">Showcase</a><a href="#proof">Results</a><a href="#about">About</a><a href="#seeann">Seeann</a><a href="#seeann-delivery">DevOps</a><a href="#seeann-office">Office</a><a href="#micasa">Projects</a><a href="#stack">Stack</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+<a href="#proof">Results</a><a href="#about">About</a><a href="#seeann">Seeann</a><a href="#seeann-delivery">DevOps</a><a href="#seeann-office">Office</a><a href="#point2point">Projects</a><a href="#stack">Stack</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
 <a href="details.html">Deep dive</a></nav>
 <div aria-label="Language" class="lang" role="group">
-<button aria-pressed="true" data-set="ko" id="btn-ko" type="button">
-              KO</button><button aria-pressed="false" data-set="en" id="btn-en" type="button">
-              EN
-            </button>
+<button aria-pressed="false" data-set="ko" id="btn-ko" type="button">KO</button><button aria-pressed="true" data-set="en" id="btn-en" type="button">EN</button><button aria-pressed="false" data-set="uz" id="btn-uz" type="button">UZ</button><button aria-pressed="false" data-set="ru" id="btn-ru" type="button">RU</button>
 </div>
 </div>
 </header>
 <main id="top">
 <div class="hero">
-
+<div class="cover"><img alt="" height="640" src="img/cover.svg" width="3200"/></div>
+<div class="wrap cover-row"><img alt="Humoyun Turaev (Ray)" class="avatar" height="720" src="img/ray-crop.jpg" width="600"/></div>
 <div class="wrap">
 <p class="prompt">
               $ whoami<span aria-hidden="true" class="cur"></span>
@@ -1867,20 +1867,21 @@
               Humoyun Turaev<span class="alt"><span lang="ko">후모윤 · Ray</span><span lang="en">후모윤 (Ray)</span></span>
 </h1>
 <p class="role">
-<span lang="ko">의료 주문 플랫폼 시니어 리드 개발자</span><span lang="en">Senior Lead Developer, Medical Ordering Platform</span>
+<span lang="ko">시니어 웹 개발자</span><span lang="en">Senior Web Developer</span>
 </p>
-<p class="org">
-<span lang="ko"><b>시안솔루션 (Seeann Solution)</b> ·
-                <span class="nw">인천 송도</span> ·
-                <span class="nw">풀스택 · DevOps</span></span><span lang="en"><b>Seeann Solution</b> ·
-                <span class="nw">Songdo, Incheon</span> ·
-                <span class="nw">Full-Stack &amp; DevOps</span></span>
-</p>
+<dl class="org-list">
+<div><dt><span lang="ko">회사</span><span lang="en">Company</span></dt><dd><span lang="ko">시안솔루션 (Seeann Solution)</span><span lang="en">Seeann Solution</span></dd></div>
+<div><dt><span lang="ko">위치</span><span lang="en">Location</span></dt><dd><span lang="ko">인천 송도</span><span lang="en">Songdo, Incheon, Korea</span></dd></div>
+<div><dt><span lang="ko">분야</span><span lang="en">Field</span></dt><dd><span lang="ko">풀스택 · DevOps</span><span lang="en">Full-Stack &amp; DevOps</span></dd></div>
+</dl>
 <p class="thesis">
-<span lang="ko">의료 주문 플랫폼을 빈 저장소에서부터 설계해, 코드부터 무중단
-                배포와 운영 인프라까지 직접 만들었습니다.</span><span lang="en">I designed a medical ordering platform from an empty repository
-                and built all of it, from the code to zero-downtime releases and
-                the infrastructure that runs it.</span>
+<span lang="ko">시안솔루션에서 웹 개발을 이끌고 있으며 해당 부서의 책임자입니다. 빈 저장소에서 운영까지
+                웹 제품을 직접 설계하고 만듭니다. 회사의 의료 주문 플랫폼과 사내 오피스 플랫폼, 그리고 개인
+                프로젝트로 온라인 쇼핑몰과 카페 주문 사이트를, 그 뒤의 서버 · 데이터베이스 · 배포까지 함께
+                만듭니다.</span><span lang="en">I lead web development at Seeann Solution and head that department. I design
+                and build web products from an empty repository to production: the company’s medical
+                ordering platform and internal office platform, and, as my own projects, online shops
+                and café ordering sites, with the servers, databases and releases behind them.</span>
 </p>
 <p class="stackline">
               Next.js · React · TypeScript · NestJS · Node.js · MySQL ·
@@ -1926,7 +1927,7 @@
 </dl>
 <ul class="index">
 <li>
-<a href="#seeann"><span class="ip">~/seeann</span><span class="it"><span lang="ko">시안솔루션 주문 플랫폼 · 서버 · DB</span><span lang="en">Seeann ordering platform, servers, DBs</span></span><span class="is"><span lang="ko">시니어 리드 개발자</span><span lang="en">Senior Lead Developer</span></span></a>
+<a href="#seeann"><span class="ip">~/seeann</span><span class="it"><span lang="ko">시안솔루션 주문 플랫폼 · 서버 · DB</span><span lang="en">Seeann ordering platform, servers, DBs</span></span><span class="is"><span lang="ko">시니어 웹 개발자</span><span lang="en">Senior Web Developer</span></span></a>
 </li>
 <li>
 <a href="#seeann-delivery"><span class="ip">~/seeann/delivery</span><span class="it"><span lang="ko">배포 · 인프라를 코드로: 무중단 배포, 자동 복구, 시점
@@ -1937,19 +1938,19 @@
 <a href="#seeann-office"><span class="ip">~/seeann-office</span><span class="it"><span lang="ko">SEEANN OFFICE 사내 오피스 플랫폼</span><span lang="en">SEEANN OFFICE internal platform</span></span><span class="is"><span lang="ko">운영 중</span><span lang="en">In production</span></span></a>
 </li>
 <li>
-<a href="#micasa"><span class="ip">~/micasa</span><span class="it"><span lang="ko">온라인 화장품 쇼핑몰 · 백오피스 · API</span><span lang="en">Online cosmetics shop, back office and API</span></span><span class="is"><span lang="ko">온라인 쇼핑몰</span><span lang="en">Online shop</span></span></a>
+<a href="micasa.html"><span class="ip">~/micasa</span><span class="it"><span lang="ko">온라인 화장품 쇼핑몰 · 백오피스 · API</span><span lang="en">Online cosmetics shop, back office and API</span></span><span class="is"><span lang="ko">온라인 쇼핑몰</span><span lang="en">Online shop</span></span></a>
 </li>
 <li>
-<a href="#medov"><span class="ip">~/medov</span><span class="it"><span lang="ko">디저트 카페 픽업 주문 플랫폼</span><span lang="en">Pickup ordering for a dessert café</span></span><span class="is"><span lang="ko">카페 주문</span><span lang="en">Café ordering</span></span></a>
+<a href="medov.html"><span class="ip">~/medov</span><span class="it"><span lang="ko">디저트 카페 픽업 주문 플랫폼</span><span lang="en">Pickup ordering for a dessert café</span></span><span class="is"><span lang="ko">카페 주문</span><span lang="en">Café ordering</span></span></a>
 </li>
 <li>
-<a href="#stabled"><span class="ip">~/stable-d</span><span class="it"><span lang="ko">에스프레소 바를 위한 한국어 우선 사이트</span><span lang="en">Korean-first site for an espresso bar</span></span><span class="is"><span lang="ko">브랜드 사이트</span><span lang="en">Brand site</span></span></a>
+<a href="stabled.html"><span class="ip">~/stable-d</span><span class="it"><span lang="ko">에스프레소 바를 위한 한국어 우선 사이트</span><span lang="en">Korean-first site for an espresso bar</span></span><span class="is"><span lang="ko">브랜드 사이트</span><span lang="en">Brand site</span></span></a>
 </li>
 <li>
-<a href="#point2point"><span class="ip">~/point2point</span><span class="it"><span lang="ko">우즈베키스탄 택시 서비스</span><span lang="en">Taxi service for Uzbekistan</span></span><span class="is"><span lang="ko">개인 프로젝트, MVP</span><span lang="en">Personal, MVP</span></span></a>
+<a href="#point2point"><span class="ip">~/point2point</span><span class="it"><span lang="ko">우즈베키스탄 택시 서비스</span><span lang="en">Taxi service for Uzbekistan</span></span><span class="is"><span lang="ko">개인 프로젝트</span><span lang="en">Personal project</span></span></a>
 </li>
 <li>
-<a href="#milli"><span class="ip">~/milli</span><span class="it"><span lang="ko">우즈베키스탄 국민 메신저</span><span lang="en">National messenger for Uzbekistan</span></span><span class="is"><span lang="ko">개인 프로젝트, 프로토타입</span><span lang="en">Personal, prototype</span></span></a>
+<a href="#milli"><span class="ip">~/milli</span><span class="it"><span lang="ko">우즈베키스탄 국민 메신저</span><span lang="en">National messenger for Uzbekistan</span></span><span class="is"><span lang="ko">개인 프로젝트</span><span lang="en">Personal project</span></span></a>
 </li>
 <li>
 <a href="#resume"><span class="ip">~/resume</span><span class="it"><span lang="ko">이력서</span><span lang="en">Resume</span></span><span class="is"><span lang="ko">PDF 다운로드</span><span lang="en">PDF download</span></span></a>
@@ -2179,7 +2180,7 @@
 <h2 lang="en">About</h2>
 </div><div class="about">
 <figure class="portrait">
-<img alt="Portrait of Humoyun Turaev" height="532" src="img/photo.jpg" width="414"/>
+<img alt="Humoyun Turaev (Ray) on a street in Korea in autumn" height="640" src="img/ray.jpg" width="640"/>
 </figure>
 <div>
 <p class="sec-intro" lang="ko">
@@ -2200,13 +2201,13 @@
                 </p>
 <p class="sec-intro" lang="ko">
                   인천 송도에 있는 시안솔루션(Seeann Solution) Medical Software
-                  R&amp;D팀에서 의료 주문 플랫폼의 시니어 리드 개발자로 일하고
+                  R&amp;D팀에서 의료 주문 플랫폼의 시니어 웹 개발자로 일하고
                   있습니다. 회사 웹 서비스와 그 서버, DB의 개발과 유지보수를
                   책임지고, AI팀, 설계팀, 의료진과 함께 일합니다. AWS 서버 5대 이상과 사내 스토리지 서버, GPU 서버에서 레거시를 포함해 7개 이상의 서비스를 운영하고 있습니다.
                 </p>
 <p class="sec-intro" lang="en">
                   At Seeann Solution in Songdo, Incheon, I’m the Senior
-                  Lead Developer for the medical ordering platform in the
+                  Web Developer for the medical ordering platform in the
                   Medical Software R&amp;D Team. I’m responsible for
                   developing and maintaining the company’s web services,
                   their servers and their databases, working with the AI team,
@@ -2222,7 +2223,7 @@
 <span lang="ko">역할</span><span lang="en">Role</span>
 </dt>
 <dd>
-<span lang="ko">시니어 리드 개발자 (R&amp;D팀)</span><span lang="en">Senior Lead Developer (R&amp;D)</span>
+<span lang="ko">시니어 웹 개발자 (R&amp;D팀)</span><span lang="en">Senior Web Developer (R&amp;D)</span>
 </dd>
 </div>
 <div>
@@ -2320,7 +2321,7 @@
             </h2>
 <p class="sec-meta">
 <span lang="ko">Medical Software R&amp;D팀 · 의료 주문 플랫폼 시니어 리드
-                개발자 · 설계 · 개발 · 운영</span><span lang="en">Medical Software R&amp;D Team, Senior Lead Developer (medical
+                개발자 · 설계 · 개발 · 운영</span><span lang="en">Medical Software R&amp;D Team, Senior Web Developer (medical
                 ordering platform): design, development and operations</span>
 </p></div>
 <p class="note">
@@ -3102,453 +3103,13 @@
 
 </div>
 </section>
-<section id="micasa">
-<div class="wrap">
-<div class="band"><p class="sec-path">~/micasa</p>
-<h2 lang="ko">micasa: 온라인 화장품 쇼핑몰 · 백오피스 · API</h2>
-<h2 lang="en">micasa: an online cosmetics shop, its back office and its API</h2>
-<p class="sec-meta">
-<span lang="ko">온라인 화장품 쇼핑몰의 주문 사이트 · 기획 · 설계 · 개발 · 배포</span><span lang="en">Online ordering site for a cosmetics shop. Planning, design, development and
-                deployment</span>
-</p></div>
-<div aria-label="Shop and back office screens" class="gallery g5" role="region" tabindex="0">
-<figure class="ph">
-<span class="ph-n">01</span><img alt="Storefront home on a phone with a live event and products by skin type" height="749" loading="lazy" src="img/mc-home.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>홈</b>직원이 올린 이벤트, 피부 타입별 상품</span><span lang="en"><b>Home</b>An event staff published, products by skin type</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">02</span><img alt="Cart with an event discount taken off the subtotal" height="749" loading="lazy" src="img/mc-cart.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>장바구니</b>이벤트 할인 15%를 API가 적용</span><span lang="en"><b>Cart</b>The 15% event discount, applied by the API</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">03</span><img alt="Checkout with pay on delivery, Payme and Click" height="749" loading="lazy" src="img/mc-checkout.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>결제</b>착불, Payme, Click 중 선택</span><span lang="en"><b>Checkout</b>Pay on delivery, Payme or Click</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">04</span><img alt="Back office dashboard on a phone" height="749" loading="lazy" src="img/mc-admin.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>백오피스</b>할 일 먼저, 그다음 매장 현황</span><span lang="en"><b>Back office</b>What needs doing first, then the numbers</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">05</span><img alt="Finance screen with net sales, cost of goods and profit" height="749" loading="lazy" src="img/mc-finance.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>장부</b>순매출, 매출원가, 이익</span><span lang="en"><b>Books</b>Net sales, cost of goods and profit</span>
-</figcaption>
-</figure>
-</div>
-<div class="case" id="micasa-platform">
-<div class="txt">
-<p class="path">~/micasa/platform</p>
-<h3 lang="ko">하나의 워크스페이스, 하나의 UI, 서버가 지키는 규칙</h3>
-<h3 lang="en">One workspace, one interface, rules the server owns</h3>
-<p class="lead" lang="ko">
-                  pnpm + Turborepo 워크스페이스에 NestJS API, Next.js 쇼핑몰,
-                  Next.js 백오피스가 있고, 스키마 · UI · 언어 · 서버 헬퍼는
-                  공유 패키지입니다. 브라우저는 API를 직접 호출하지 않습니다.
-                  Next 서버 코드가 호출하고 토큰은 httpOnly 쿠키에만 둡니다.
-                </p>
-<p class="lead" lang="en">
-                  A pnpm + Turborepo workspace with a NestJS API, a Next.js
-                  storefront and a Next.js back office, and shared packages for
-                  schemas, UI, languages and server helpers. The browser never
-                  calls the API: Next server code does, and tokens stay in
-                  httpOnly cookies.
-                </p>
-<dl class="dec">
-<div class="d">
-<dt>
-<span lang="ko">기본은 거부</span><span lang="en">Deny by default</span>
-</dt>
-<dd>
-<span lang="ko">모든 API 경로는 정책이 있어야 열리고, 공개 경로가
-                        예외입니다. 모든 입력은 양쪽에서 같은 zod 스키마로
-                        검증합니다.</span><span lang="en">Every API route needs a policy to open; a public route is
-                        the exception. Every input is validated with the same
-                        zod schemas on both sides of the wire.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">UI 패키지 하나</span><span lang="en">One UI package</span>
-</dt>
-<dd>
-<span lang="ko">토큰과 컴포넌트 모듈 37개가 한 패키지에 있습니다. 앱은
-                        조합만 하고 스타일을 다시 입히지 않아, 버튼 하나를
-                        바꾸면 모든 화면에 반영됩니다.</span><span lang="en">Tokens and 37 component modules live in one package. Apps
-                        compose them and never restyle, so a change to the
-                        button reaches every page.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">4개 언어</span><span lang="en">Four languages</span>
-</dt>
-<dd>
-<span lang="ko">영어 · 우즈베크어 · 러시아어 · 한국어를 기기 언어로
-                        고릅니다. 전환 버튼도, 주소 속 언어도 없습니다. 사전의
-                        모양은 타입 검사와 테스트가 지킵니다.</span><span lang="en">English, Uzbek, Russian and Korean, chosen from the
-                        device’s language with no switcher and no language in
-                        the address. The type-checker and tests keep the
-                        dictionaries in shape.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">폰에서는 앱처럼</span><span lang="en">An app on a phone</span>
-</dt>
-<dd>
-<span lang="ko">좁은 화면에서는 상단 바, 하단 탭, 아래에서 올라오는
-                        시트, 옆으로 미는 상품 줄로 된 앱 셸이 됩니다.</span><span lang="en">On a narrow screen the shop becomes an app shell: a top
-                        bar, bottom tabs, sheets from the bottom and product
-                        rows that slide sideways.</span>
-</dd>
-</div>
-</dl>
-</div>
-<div class="ev">
-<ul class="log">
-<li>
-<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">단위 테스트</span><span lang="en">Unit tests</span></span><span class="v"><span class="a">125 / 125</span></span><span class="h"><span lang="ko">Vitest, 4개 패키지</span><span lang="en">Vitest, 4 packages</span></span>
-</li>
-<li>
-<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">언어</span><span lang="en">Languages</span></span><span class="v"><span class="a">4</span></span><span class="h"><span lang="ko">EN · UZ · RU · KO, 사전 테스트 35개</span><span lang="en">EN, UZ, RU, KO; 35 dictionary tests</span></span>
-</li>
-<li>
-<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">DB 마이그레이션</span><span lang="en">DB migrations</span></span><span class="v"><span class="a">8</span></span><span class="h"><span lang="ko">Drizzle, MySQL</span><span lang="en">Drizzle, MySQL</span></span>
-</li>
-</ul>
-</div>
-</div>
-<div class="case flip" id="micasa-money">
-<div class="txt">
-<p class="path">~/micasa/orders-money</p>
-<h3 lang="ko">가격, 할인, 결제는 API가 정합니다</h3>
-<h3 lang="en">Prices, discounts and payments are decided by the API</h3>
-<p class="lead" lang="ko">
-                  폼은 가격도, 합계도, 재고도 정하지 못합니다. API가
-                  장바구니 값을 매기고, 진행 중인 이벤트 할인 중 가장 큰
-                  하나를 적용하며, 주문이 결제 완료가 되는 곳도 한 군데뿐입니다.
-                </p>
-<p class="lead" lang="en">
-                  A form never decides a price, a total or stock. The API prices
-                  the cart, applies the best live event discount, and is the
-                  one place where an order becomes paid.
-                </p>
-<dl class="dec">
-<div class="d">
-<dt>
-<span lang="ko">이벤트 할인</span><span lang="en">Event discounts</span>
-</dt>
-<dd>
-<span lang="ko">직원이 이벤트에 할인율과 선택 조건(상한, 최소 주문액,
-                        카테고리)을 줍니다. 기간 안에서는 API가 조건에 맞는
-                        주문에 가장 큰 하나만 적용하고, 주문은 그 사본을
-                        보관합니다.</span><span lang="en">Staff give an event a percent with an optional cap,
-                        minimum order and category. While its dates are live the
-                        API takes the best one off each order that qualifies,
-                        never two, and the order keeps its own copy.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">온라인 결제</span><span lang="en">Online payments</span>
-</dt>
-<dd>
-<span lang="ko">Payme와 Click은 각자 폴더에 있고 모두 하나의 결제
-                        원장을 거쳐 기록합니다. API가 결제사의 키나 서명을
-                        확인하고 금액을 주문과 비교합니다.</span><span lang="en">Payme and Click each live in their own folder and all
-                        write through one payment ledger. The API checks the
-                        provider’s key or signature and compares the amount
-                        with the order.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">장부</span><span lang="en">The books</span>
-</dt>
-<dd>
-<span lang="ko">매출은 매번 주문에서 다시 합산하고, 주문에 없는 수입과
-                        지출은 손으로 적는 장부에 둡니다. 이익은 주문 시점에
-                        복사해 둔 원가로 계산하며, 원가는 쇼핑몰 쪽 API로
-                        나가지 않습니다.</span><span lang="en">Sales are added up from the orders every time; what no
-                        order accounts for goes in a hand-kept ledger. Profit
-                        uses the unit cost an order line copied at checkout,
-                        which no storefront endpoint returns.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">반품</span><span lang="en">Returns</span>
-</dt>
-<dd>
-<span lang="ko">회원이 요청하고 직원이 결정하며, 보고서는 그 결과를
-                        따라갑니다.</span><span lang="en">A member asks, staff decide, and the report follows the
-                        decision.</span>
-</dd>
-</div>
-</dl>
-</div>
-<div class="ev">
-<ul class="log">
-<li>
-<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">이벤트 진행 중 장바구니</span><span lang="en">Cart during a live event</span></span><span class="v"><span class="a">$68.00 − 15% = $57.80</span></span><span class="h"><span lang="ko">API가 적용, 장바구니 · 주문 · 장부에서 같은 값</span><span lang="en">Applied by the API; the same figure in cart, order and books</span></span>
-</li>
-<li>
-<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">그 주문의 장부</span><span lang="en">The books for that order</span></span><span class="v"><span class="a"><span lang="ko">순매출 $57.80 − 원가 $28.50 = $29.30</span><span lang="en">$57.80 net − $28.50 cost = $29.30</span></span></span><span class="h"><span lang="ko">백오피스 재무 화면, 실행으로 확인</span><span lang="en">Back office finance screen, verified by running</span></span>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-<section id="medov">
-<div class="wrap">
-<div class="band"><p class="sec-path">~/medov</p>
-<h2 lang="ko">MEDOV: 디저트 카페 픽업 주문 플랫폼</h2>
-<h2 lang="en">MEDOV: pickup ordering for a dessert café</h2>
-<p class="sec-meta">
-<span lang="ko">인천의 디저트 카페 · 설계 · 개발</span><span lang="en">A dessert café in Incheon. Design and development</span>
-</p></div>
-<div aria-label="Café ordering screens" class="gallery g5" role="region" tabindex="0">
-<figure class="ph">
-<span class="ph-n">01</span><img alt="Café home on a phone with an order for pickup button and opening status" height="749" loading="lazy" src="img/md-home.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>홈</b>픽업 주문과 지금 영업 여부</span><span lang="en"><b>Home</b>Order for pickup, and whether the café is open now</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">02</span><img alt="Menu as rows with Korean names and an add button" height="749" loading="lazy" src="img/md-menu.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>메뉴</b>한국어 이름이 함께 있는 줄, 한 번에 담기</span><span lang="en"><b>Menu</b>Rows with the Korean name, added in one tap</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">03</span><img alt="Events and news list" height="749" loading="lazy" src="img/md-events.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>이벤트 · 소식</b>날짜에 따라 스스로 열리고 닫힘</span><span lang="en"><b>Events and news</b>Opened and closed by their dates</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">04</span><img alt="Back office dashboard with today's pickups" height="749" loading="lazy" src="img/md-admin.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>백오피스</b>오늘 픽업과 기다리는 일</span><span lang="en"><b>Back office</b>Today’s pickups and what is waiting</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">05</span><img alt="Finance screen in won" height="749" loading="lazy" src="img/md-finance.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>장부</b>온라인 주문과 손으로 적는 장부</span><span lang="en"><b>Books</b>Online orders plus a hand-kept ledger</span>
-</figcaption>
-</figure>
-</div>
-<div class="case" id="medov-fit">
-<div class="txt">
-<p class="path">~/medov/fit</p>
-<h3 lang="ko">같은 플랫폼을 카페에 맞게 고치기</h3>
-<h3 lang="en">The same platform, refitted to a café</h3>
-<p class="lead" lang="ko">
-                  micasa에서 갈라져 나와, 업종이 다른 곳만 바꿨습니다. 배송이
-                  없고, 온라인 결제가 없고, 원화에는 소수점이 없으며, 모든
-                  시간은 매장 시계를 따릅니다.
-                </p>
-<p class="lead" lang="en">
-                  Forked from micasa and changed only where the business
-                  differs: no delivery, no online payment, won without decimals,
-                  and every time on the shop’s own clock.
-                </p>
-<dl class="dec">
-<div class="d">
-<dt>
-<span lang="ko">픽업 전용</span><span lang="en">Pickup only</span>
-</dt>
-<dd>
-<span lang="ko">포장 또는 매장 식사, 영업시간 안의 픽업 날짜와
-                        시간을 고릅니다.</span><span lang="en">Takeout or eat-in, with a pickup day and time inside
-                        opening hours.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">카운터 결제</span><span lang="en">Paid at the counter</span>
-</dt>
-<dd>
-<span lang="ko">카운터나 계좌이체로 결제하고, 직원이 결제 완료로
-                        표시합니다.</span><span lang="en">At the counter or by bank transfer; staff mark the order
-                        paid.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">직원이 운영</span><span lang="en">Run by staff</span>
-</dt>
-<dd>
-<span lang="ko">이벤트, 영업시간, 메뉴는 코드가 아니라 백오피스에서
-                        바꿉니다. 이벤트 할인은 결제 단계에서 가장 큰 하나만
-                        적용됩니다.</span><span lang="en">Events, hours and the menu change in the back office, not
-                        in code. An event’s discount is applied at checkout,
-                        the largest single one.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">옮길 수 있는 데이터</span><span lang="en">Data that can move</span>
-</dt>
-<dd>
-<span lang="ko">명령 하나로 행과 사진을 스냅숏으로 내보내고 다른
-                        서버에서 복원합니다. 비밀번호, 세션, 감사 기록은
-                        내보내지 않습니다.</span><span lang="en">One command exports rows and pictures as a snapshot and
-                        another restores it elsewhere. Passwords, sessions and
-                        the audit trail are never exported.</span>
-</dd>
-</div>
-</dl>
-</div>
-<div class="ev">
-<ul class="log">
-<li>
-<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">단위 테스트</span><span lang="en">Unit tests</span></span><span class="v"><span class="a">168 / 168</span></span><span class="h"><span lang="ko">Vitest, 4개 패키지</span><span lang="en">Vitest, 4 packages</span></span>
-</li>
-<li>
-<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">메뉴</span><span lang="en">Menu</span></span><span class="v"><span class="a">25</span></span><span class="h"><span lang="ko">원화, 한국어 · 영어 이름</span><span lang="en">Items, priced in won, named in Korean and English</span></span>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-<section id="stabled">
-<div class="wrap">
-<div class="band"><p class="sec-path">~/stable-d</p>
-<h2 lang="ko">STABLE-D: 에스프레소 바를 위한 한국어 우선 사이트</h2>
-<h2 lang="en">STABLE-D: a Korean-first site for an espresso bar</h2>
-<p class="sec-meta">
-<span lang="ko">송도의 에스프레소 바 · 설계 · 개발</span><span lang="en">An espresso bar in Songdo. Design and development</span>
-</p></div>
-<div aria-label="Espresso bar site screens" class="gallery g5" role="region" tabindex="0">
-<figure class="ph">
-<span class="ph-n">01</span><img alt="Home as today's board with the date and opening hours in Korean" height="749" loading="lazy" src="img/sd-home.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>오늘의 보드</b>날짜, 영업시간, 오늘 카운터</span><span lang="en"><b>Today’s board</b>The date, opening hours and today’s counter</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">02</span><img alt="Menu as a grid of pictures, in Korean with prices in won" height="749" loading="lazy" src="img/sd-menu.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>메뉴 1안</b>사진형: 큰 사진이 있는 격자</span><span lang="en"><b>Menu, variant 1</b>With pictures: a grid of large photos</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">03</span><img alt="Menu as a board of rows, in Korean with prices in won" height="749" loading="lazy" src="img/sd-menu-board.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>메뉴 2안</b>보드형: 이름과 가격이 한 줄씩</span><span lang="en"><b>Menu, variant 2</b>As a board: a row per item with its price</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">04</span><img alt="News written as letters from the café" height="749" loading="lazy" src="img/sd-letters.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>편지</b>계절 메뉴와 매장 소식</span><span lang="en"><b>Letters</b>Seasonal menu and shop news</span>
-</figcaption>
-</figure>
-<figure class="ph">
-<span class="ph-n">05</span><img alt="Back office dashboard in Korean" height="749" loading="lazy" src="img/sd-admin.jpg" width="346"/>
-<figcaption>
-<span lang="ko"><b>백오피스</b>한국어로 된 운영 화면</span><span lang="en"><b>Back office</b>Run in Korean</span>
-</figcaption>
-</figure>
-</div>
-<div class="case" id="stabled-own">
-<div class="txt">
-<p class="path">~/stable-d/own-look</p>
-<h3 lang="ko">같은 코어, 전혀 다른 얼굴</h3>
-<h3 lang="en">Its own look on a shared core</h3>
-<p class="lead" lang="ko">
-                  같은 코어 위의 세 번째 사이트이지만 겉모습은 하나도 공유하지
-                  않습니다. 기본 언어는 한국어이고, 디자인은 매장 공간에서
-                  가져왔으며, 두 가지 홈 레이아웃을 나란히 두어 비교할 수
-                  있습니다.
-                </p>
-<p class="lead" lang="en">
-                  The third site on the same core, with nothing visual shared:
-                  Korean is the default language, the design comes from the
-                  café’s own room, and two home layouts are kept side by side
-                  to compare.
-                </p>
-<dl class="dec">
-<div class="d">
-<dt>
-<span lang="ko">한국어 우선</span><span lang="en">Korean first</span>
-</dt>
-<dd>
-<span lang="ko">콘텐츠와 기본 언어가 한국어이고, 메뉴 이름은 한국어,
-                        영어는 부제입니다. 백오피스도 한국어입니다.</span><span lang="en">Content and the default language are Korean; item names
-                        are Korean with English as the tagline. The back office
-                        is Korean too.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">두 가지 레이아웃</span><span lang="en">Two layouts</span>
-</dt>
-<dd>
-<span lang="ko">사진형(클래식)과 보드형(‘오늘의 보드’) 레이아웃을 설정
-                        하나로 바꿔 같은 데이터로 나란히 실행합니다. 메뉴도 두
-                        가지로 보입니다.</span><span lang="en">A layout with pictures (classic) and one as a board
-                        (“today’s board”) switch with one setting and run side by
-                        side on the same data, so the menu exists in both
-                        variants.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">사이트 안의 방문 후기</span><span lang="en">Visits inside the site</span>
-</dt>
-<dd>
-<span lang="ko">키워드, 사진 8장, 짧은 영상이 있는 방문 후기와 집계,
-                        사진 갤러리를 외부 서비스 없이 사이트 안에 둡니다.</span><span lang="en">A visit post with keywords, up to 8 pictures and a short
-                        film, a tally and a photo gallery, all inside the site
-                        with no outside service.</span>
-</dd>
-</div>
-<div class="d">
-<dt>
-<span lang="ko">전문 카메라 사진</span><span lang="en">Pictures from pro cameras</span>
-</dt>
-<dd>
-<span lang="ko">TIFF, HEIC, RAW 파일을 받아 2560px WebP로 저장하고,
-                        영상은 서버에서 ffmpeg로 다시 인코딩합니다.</span><span lang="en">TIFF, HEIC and raw files are accepted and stored as
-                        2560 px WebP; films are re-encoded on the server with
-                        ffmpeg.</span>
-</dd>
-</div>
-</dl>
-</div>
-<div class="ev">
-<ul class="log">
-<li>
-<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">단위 테스트</span><span lang="en">Unit tests</span></span><span class="v"><span class="a">161 / 161</span></span><span class="h"><span lang="ko">Vitest, 4개 패키지</span><span lang="en">Vitest, 4 packages</span></span>
-</li>
-<li>
-<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">판매 중인 메뉴</span><span lang="en">Items on sale</span></span><span class="v"><span class="a">37</span></span><span class="h"><span lang="ko">원화, 한국어 우선</span><span lang="en">Priced in won, Korean first</span></span>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
 <section id="point2point">
 <div class="wrap">
 <div class="band"><p class="sec-path">~/point2point</p>
 <h2 lang="ko">Point2Point: 우즈베키스탄 택시 서비스</h2>
 <h2 lang="en">Point2Point: a taxi service for Uzbekistan</h2>
 <p class="sec-meta">
-<span lang="ko">개인 프로젝트 · MVP · 기획 · 설계 · 개발</span><span lang="en">Personal project, MVP. Planning, design and
+<span lang="ko">개인 프로젝트 · 기획 · 설계 · 개발</span><span lang="en">Personal project. Planning, design and
                 development</span>
 </p></div>
 <div aria-label="App screens" class="gallery g5" role="region" tabindex="0">
@@ -3730,8 +3291,8 @@
 <h2 lang="ko">Milli: 우즈베키스탄 국민 메신저</h2>
 <h2 lang="en">Milli: a national messenger for Uzbekistan</h2>
 <p class="sec-meta">
-<span lang="ko">개인 프로젝트 · 1:1 채팅 프로토타입 · 설계 ·
-                개발</span><span lang="en">Personal project, 1:1 chat prototype. Design
+<span lang="ko">개인 프로젝트 · 1:1 채팅 · 설계 ·
+                개발</span><span lang="en">Personal project, 1:1 chat. Design
                 and development</span>
 </p></div>
 <div class="case" id="milli-sync">
@@ -3983,7 +3544,7 @@
 <div class="rs-id">
 <h3>후모윤 <small>Humoyun Turaev (Ray)</small></h3>
 <p class="rs-title">
-                      의료 주문 플랫폼 시니어 리드 개발자 · 풀스택 · DevOps
+                      시니어 웹 개발자 · 풀스택 · DevOps
                     </p>
 <ul class="rs-contact">
 <li><span>전화</span>010-7937-1119</li>
@@ -4001,7 +3562,7 @@
                     한국에서 5년 이상 개발해 온 시니어 풀스택 · DevOps
                     엔지니어입니다. 인천 송도 시안솔루션(Seeann Solution)
                     Medical Software R&amp;D팀에서 의료 주문 플랫폼의 시니어
-                    리드 개발자로, 회사 웹 서비스와 서버 · DB의 개발과 운영을
+                    웹 개발자로, 회사 웹 서비스와 서버 · DB의 개발과 운영을
                     책임지고 있습니다. AWS 서버 5대 이상과 사내 스토리지 서버, GPU 서버에서 레거시를 포함한 7개 이상의 서비스를 운영하고, 차세대 주문 플랫폼을
                     아키텍처부터 코드, CI/CD, 인프라 코드까지 처음부터 설계해
                     만들었으며(go-live 준비 중), 사내 오피스 플랫폼(운영 중)도
@@ -4144,7 +3705,7 @@
 <div class="rs-proj">
 <div class="rs-jh">
 <div>
-<b>Point2Point</b><span>우즈베키스탄 택시 서비스 · 개인 프로젝트, MVP</span>
+<b>Point2Point</b><span>우즈베키스탄 택시 서비스 · 개인 프로젝트</span>
 </div>
 </div>
 <p>
@@ -4158,8 +3719,7 @@
 <div class="rs-proj">
 <div class="rs-jh">
 <div>
-<b>Milli</b><span>우즈베키스탄 국민 메신저 · 개인 프로젝트,
-                          프로토타입</span>
+<b>Milli</b><span>우즈베키스탄 국민 메신저 · 개인 프로젝트</span>
 </div>
 </div>
 <p>
@@ -4263,7 +3823,7 @@
 </div>
 </section>
 </article>
-<article class="sheet" lang="en"><header class="rs-head"><div class="rs-id"><h3>Humoyun Turaev <small>(Ray) · 후모윤</small></h3><p class="rs-title">Senior Lead Developer, Medical Ordering Platform · Full-Stack &amp; DevOps</p><ul class="rs-contact"><li><span>Phone</span>+82 10-7937-1119</li><li><span>Email</span>tuhucu97@gmail.com</li><li><span>GitHub</span>github.com/h1turaev</li><li><span>Portfolio</span>h1turaev.github.io</li><li><span>Base</span>Incheon, Korea</li><li><span>Visa</span>E-7 work visa</li></ul></div></header><section><h4>Summary</h4><p class="rs-sum">Full-stack and DevOps engineer with 5+ years of experience who takes a system from design to production: the architecture and data model, the code, and the infrastructure and release process that run it. At Seeann Solution I lead the medical ordering platform and am responsible for the company’s web services, servers and databases: more than 7 services on AWS, an on-prem GPU server and a storage server. Core stack: TypeScript, Node.js, NestJS, React, Next.js, MySQL, PostgreSQL, Redis, AWS, Terraform, Docker.</p></section><div class="rs-hl"><div><b>0 duplicates</b><span>200 doctors ordering at once across 2 instances, 2.3 s (load test)</span></div><div><b>291 → 966 rps</b><span>list API throughput after ETag/304 caching</span></div><div><b>1.68 GiB → 122 MiB</b><span>AI pipeline peak memory, with identical output</span></div><div><b>78 → 0</b><span>critical and high dependency vulnerabilities before launch</span></div></div><section><h4>Experience</h4><div class="rs-job"><div class="rs-jh"><div><b>Seeann Solution</b><span>Songdo, Incheon</span></div><time>Apr 2026 – Present</time></div><p class="rs-role">Senior Lead Developer, Medical Ordering Platform · Medical Software R&amp;D Team</p><p class="rs-grp">NEXT-GENERATION ORDERING PLATFORM · GO-LIVE IN PREPARATION</p><ul><li><b class="ld">Architecture.</b> Designed the platform from an empty repository: architecture, data model, package boundaries and test strategy. A TypeScript monorepo (Next.js, NestJS, MySQL, Redis) replaces three legacy apps as a strangler-fig migration: legacy endpoints stay byte-identical, so the external desktop software runs unchanged.</li><li><b class="ld">Data integrity.</b> Order codes come from a per-day sequence row under FOR UPDATE with idempotency keys; state changes use optimistic compare-and-set. Chose MySQL row locks over Redis locks and Snowflake IDs to keep the code format and avoid a new dependency. 200 concurrent orders across 2 instances produced no duplicates.</li><li><b class="ld">Reliability.</b> Transactional outbox for follow-up tasks, notifications and S3 copies, with leased workers, so an order completes even if a server stops at any step. GPU jobs run through a queue with leases and fencing tokens, so a stale worker cannot overwrite a result.</li><li><b class="ld">Infrastructure as code.</b> Terraform for AWS (VPC, ALB, app and database servers, S3, SSM). GitHub Actions deploys through OIDC and SSM, with no SSH port and no long-lived keys. Chose self-managed MySQL 9.7 over RDS to match cost to load.</li><li><b class="ld">Releases.</b> Zero-downtime blue/green per app with a health-checked switch and automatic rollback; only the apps that changed are built and deployed. 157 deploy and failure scenarios rehearsed on a local replica.</li><li><b class="ld">Recovery and monitoring.</b> Point-in-time recovery with an RPO of about 5 minutes (nightly dumps, binlogs to S3 every 5 minutes, EBS snapshots). CloudWatch alarms to Telegram for about $10 a month, with no monitoring server.</li><li><b class="ld">Scalability and performance.</b> Stateless app servers: sessions, rate limits and socket fan-out in Redis. Connection-pool budgets with backpressure (503 with Retry-After) instead of hangs. Server-side prefetch removed browser API calls before first paint; ETag/304 raised list API throughput from 291 to 966 rps.</li><li><b class="ld">Security.</b> Pre-launch audit: dependency vulnerabilities 78 → 0 behind a CI gate, files behind session and permission checks, a tenant boundary across APIs and sockets, TLS-only database connections, non-root containers.</li></ul><p class="rs-grp">IN PRODUCTION</p><ul><li><b class="ld">SEEANN OFFICE.</b> Built and run the internal office platform (Next.js, NestJS, Prisma, Docker). Staff work on live order data through a read-only connection to the production database, with column-level permissions resolved on the server and an append-only audit trail.</li><li><b class="ld">AI pipeline.</b> Traced an out-of-memory failure on the GPU server to a single allocation and chunked it: peak memory 1.68 GiB → 122 MiB with identical output, 205 → 145 s per case.</li><li><b class="ld">Legacy services.</b> Run the legacy order, file and 3D-viewer services on AWS and on-prem, and brought a stalled vendor-built product back into service in one week (Docker, PostgreSQL, Redis, CI/CD).</li></ul></div><div class="rs-job"><div class="rs-jh"><div><b>NemoAI</b><span>Seoul</span></div><time>Sep 2025 – Mar 2026</time></div><p class="rs-role">Full-Stack and AI Developer</p><ul><li>Built an air-gapped RAG platform for public-sector clients with RAGFlow, Milvus, Qwen and OpenWebUI (MCP).</li><li>Built speech-to-text, text-to-speech and OCR APIs in FastAPI and set up Docker Compose deploys with GitLab CI/CD.</li></ul></div><div class="rs-job"><div class="rs-jh"><div><b>Freelance Developer</b><span>Korea, remote</span></div><time>Aug 2022 – Aug 2025</time></div><p class="rs-role">Backend Developer</p><ul><li>Built the Node.js backend of a real-time MARC solution for the library industry, which turns submitted book data into MARC records, and the React screens for entering and reviewing that data.</li><li>Developed E-CIP, a React content app for a US library information service.</li><li>Built REST APIs with Express and MongoDB, with JWT and session authentication, and deployed them on Linux with Docker, NGINX and GitHub Actions.</li></ul></div><div class="rs-job"><div class="rs-jh"><div><b>Incode Group</b><span>Kraków, Poland, remote</span></div><time>Sep 2020 – May 2022</time></div><p class="rs-role">Frontend Developer</p><ul><li>Built web app screens and reusable components in React and TypeScript with Redux and REST APIs.</li></ul></div></section><section><h4>Projects</h4><div class="rs-proj"><div class="rs-jh"><div><b>Point2Point</b><span>Taxi service for Uzbekistan · personal project, MVP</span></div></div><p>Rider and driver apps (React Native) and an operations panel (Next.js) on a NestJS modular monolith with PostgreSQL, Redis and BullMQ. Trip state, timeline and outbox commit in one transaction; a dispatch saga offers one driver at a time; fares go through a double-entry ledger.</p></div><div class="rs-proj"><div class="rs-jh"><div><b>Milli</b><span>National messenger for Uzbekistan · personal project, prototype</span></div></div><p>One-to-one chat that converges across devices: per-user update log, idempotent sends on ScyllaDB, NATS JetStream, a WebSocket gateway that drains connections on deploy.</p></div><div class="rs-proj"><div class="rs-jh"><div><b>Highland.uz</b><span>Property platform · side project</span></div></div><p>Next.js, NestJS GraphQL and MongoDB, deployed with Docker on a VPS.</p></div></section><section><h4>Skills</h4><dl class="rs-skills"><div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL</dd></div><div><dt>Backend</dt><dd>Node.js, NestJS, Express, Fastify, FastAPI, REST, GraphQL, WebSocket (Socket.IO), SSE</dd></div><div><dt>Frontend</dt><dd>React, Next.js (App Router, SSR), TanStack Query, Tailwind CSS, React Native (Expo)</dd></div><div><dt>Data</dt><dd>MySQL, PostgreSQL, Redis, MongoDB, ScyllaDB, Prisma, BullMQ, NATS JetStream</dd></div><div><dt>Cloud · DevOps</dt><dd>AWS (EC2, ALB, S3, SSM, CloudWatch, Lambda), Terraform, Docker, NGINX, PM2, GitHub Actions, GitLab CI, Linux</dd></div><div><dt>Practices</dt><dd>System design, transactional outbox, idempotency, optimistic concurrency, blue/green releases, point-in-time recovery, load testing, e2e testing (Playwright, Jest, Vitest)</dd></div></dl></section><section class="rs-two"><div><h4>Education</h4><p><b>Jeonbuk National University</b> · Bachelor’s degree · <span class="nw">2017 – 2024</span></p></div><div><h4>Languages</h4><p>Korean, English, Russian (fluent) · Uzbek (native)</p></div></section></article>
+<article class="sheet" lang="en"><header class="rs-head"><div class="rs-id"><h3>Humoyun Turaev <small>(Ray) · 후모윤</small></h3><p class="rs-title">Senior Web Developer · Full-Stack &amp; DevOps</p><ul class="rs-contact"><li><span>Phone</span>+82 10-7937-1119</li><li><span>Email</span>tuhucu97@gmail.com</li><li><span>GitHub</span>github.com/h1turaev</li><li><span>Portfolio</span>h1turaev.github.io</li><li><span>Base</span>Incheon, Korea</li><li><span>Visa</span>E-7 work visa</li></ul></div></header><section><h4>Summary</h4><p class="rs-sum">Full-stack and DevOps engineer with 5+ years of experience who takes a system from design to production: the architecture and data model, the code, and the infrastructure and release process that run it. At Seeann Solution I lead the medical ordering platform and am responsible for the company’s web services, servers and databases: more than 7 services on AWS, an on-prem GPU server and a storage server. Core stack: TypeScript, Node.js, NestJS, React, Next.js, MySQL, PostgreSQL, Redis, AWS, Terraform, Docker.</p></section><div class="rs-hl"><div><b>0 duplicates</b><span>200 doctors ordering at once across 2 instances, 2.3 s (load test)</span></div><div><b>291 → 966 rps</b><span>list API throughput after ETag/304 caching</span></div><div><b>1.68 GiB → 122 MiB</b><span>AI pipeline peak memory, with identical output</span></div><div><b>78 → 0</b><span>critical and high dependency vulnerabilities before launch</span></div></div><section><h4>Experience</h4><div class="rs-job"><div class="rs-jh"><div><b>Seeann Solution</b><span>Songdo, Incheon</span></div><time>Apr 2026 – Present</time></div><p class="rs-role">Senior Web Developer · Medical Software R&amp;D Team</p><p class="rs-grp">NEXT-GENERATION ORDERING PLATFORM · GO-LIVE IN PREPARATION</p><ul><li><b class="ld">Architecture.</b> Designed the platform from an empty repository: architecture, data model, package boundaries and test strategy. A TypeScript monorepo (Next.js, NestJS, MySQL, Redis) replaces three legacy apps as a strangler-fig migration: legacy endpoints stay byte-identical, so the external desktop software runs unchanged.</li><li><b class="ld">Data integrity.</b> Order codes come from a per-day sequence row under FOR UPDATE with idempotency keys; state changes use optimistic compare-and-set. Chose MySQL row locks over Redis locks and Snowflake IDs to keep the code format and avoid a new dependency. 200 concurrent orders across 2 instances produced no duplicates.</li><li><b class="ld">Reliability.</b> Transactional outbox for follow-up tasks, notifications and S3 copies, with leased workers, so an order completes even if a server stops at any step. GPU jobs run through a queue with leases and fencing tokens, so a stale worker cannot overwrite a result.</li><li><b class="ld">Infrastructure as code.</b> Terraform for AWS (VPC, ALB, app and database servers, S3, SSM). GitHub Actions deploys through OIDC and SSM, with no SSH port and no long-lived keys. Chose self-managed MySQL 9.7 over RDS to match cost to load.</li><li><b class="ld">Releases.</b> Zero-downtime blue/green per app with a health-checked switch and automatic rollback; only the apps that changed are built and deployed. 157 deploy and failure scenarios rehearsed on a local replica.</li><li><b class="ld">Recovery and monitoring.</b> Point-in-time recovery with an RPO of about 5 minutes (nightly dumps, binlogs to S3 every 5 minutes, EBS snapshots). CloudWatch alarms to Telegram for about $10 a month, with no monitoring server.</li><li><b class="ld">Scalability and performance.</b> Stateless app servers: sessions, rate limits and socket fan-out in Redis. Connection-pool budgets with backpressure (503 with Retry-After) instead of hangs. Server-side prefetch removed browser API calls before first paint; ETag/304 raised list API throughput from 291 to 966 rps.</li><li><b class="ld">Security.</b> Pre-launch audit: dependency vulnerabilities 78 → 0 behind a CI gate, files behind session and permission checks, a tenant boundary across APIs and sockets, TLS-only database connections, non-root containers.</li></ul><p class="rs-grp">IN PRODUCTION</p><ul><li><b class="ld">SEEANN OFFICE.</b> Built and run the internal office platform (Next.js, NestJS, Prisma, Docker). Staff work on live order data through a read-only connection to the production database, with column-level permissions resolved on the server and an append-only audit trail.</li><li><b class="ld">AI pipeline.</b> Traced an out-of-memory failure on the GPU server to a single allocation and chunked it: peak memory 1.68 GiB → 122 MiB with identical output, 205 → 145 s per case.</li><li><b class="ld">Legacy services.</b> Run the legacy order, file and 3D-viewer services on AWS and on-prem, and brought a stalled vendor-built product back into service in one week (Docker, PostgreSQL, Redis, CI/CD).</li></ul></div><div class="rs-job"><div class="rs-jh"><div><b>NemoAI</b><span>Seoul</span></div><time>Sep 2025 – Mar 2026</time></div><p class="rs-role">Full-Stack and AI Developer</p><ul><li>Built an air-gapped RAG platform for public-sector clients with RAGFlow, Milvus, Qwen and OpenWebUI (MCP).</li><li>Built speech-to-text, text-to-speech and OCR APIs in FastAPI and set up Docker Compose deploys with GitLab CI/CD.</li></ul></div><div class="rs-job"><div class="rs-jh"><div><b>Freelance Developer</b><span>Korea, remote</span></div><time>Aug 2022 – Aug 2025</time></div><p class="rs-role">Backend Developer</p><ul><li>Built the Node.js backend of a real-time MARC solution for the library industry, which turns submitted book data into MARC records, and the React screens for entering and reviewing that data.</li><li>Developed E-CIP, a React content app for a US library information service.</li><li>Built REST APIs with Express and MongoDB, with JWT and session authentication, and deployed them on Linux with Docker, NGINX and GitHub Actions.</li></ul></div><div class="rs-job"><div class="rs-jh"><div><b>Incode Group</b><span>Kraków, Poland, remote</span></div><time>Sep 2020 – May 2022</time></div><p class="rs-role">Frontend Developer</p><ul><li>Built web app screens and reusable components in React and TypeScript with Redux and REST APIs.</li></ul></div></section><section><h4>Projects</h4><div class="rs-proj"><div class="rs-jh"><div><b>Point2Point</b><span>Taxi service for Uzbekistan · personal project</span></div></div><p>Rider and driver apps (React Native) and an operations panel (Next.js) on a NestJS modular monolith with PostgreSQL, Redis and BullMQ. Trip state, timeline and outbox commit in one transaction; a dispatch saga offers one driver at a time; fares go through a double-entry ledger.</p></div><div class="rs-proj"><div class="rs-jh"><div><b>Milli</b><span>National messenger for Uzbekistan · personal project</span></div></div><p>One-to-one chat that converges across devices: per-user update log, idempotent sends on ScyllaDB, NATS JetStream, a WebSocket gateway that drains connections on deploy.</p></div><div class="rs-proj"><div class="rs-jh"><div><b>Highland.uz</b><span>Property platform · side project</span></div></div><p>Next.js, NestJS GraphQL and MongoDB, deployed with Docker on a VPS.</p></div></section><section><h4>Skills</h4><dl class="rs-skills"><div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL</dd></div><div><dt>Backend</dt><dd>Node.js, NestJS, Express, Fastify, FastAPI, REST, GraphQL, WebSocket (Socket.IO), SSE</dd></div><div><dt>Frontend</dt><dd>React, Next.js (App Router, SSR), TanStack Query, Tailwind CSS, React Native (Expo)</dd></div><div><dt>Data</dt><dd>MySQL, PostgreSQL, Redis, MongoDB, ScyllaDB, Prisma, BullMQ, NATS JetStream</dd></div><div><dt>Cloud · DevOps</dt><dd>AWS (EC2, ALB, S3, SSM, CloudWatch, Lambda), Terraform, Docker, NGINX, PM2, GitHub Actions, GitLab CI, Linux</dd></div><div><dt>Practices</dt><dd>System design, transactional outbox, idempotency, optimistic concurrency, blue/green releases, point-in-time recovery, load testing, e2e testing (Playwright, Jest, Vitest)</dd></div></dl></section><section class="rs-two"><div><h4>Education</h4><p><b>Jeonbuk National University</b> · Bachelor’s degree · <span class="nw">2017 – 2024</span></p></div><div><h4>Languages</h4><p>Korean, English, Russian (fluent) · Uzbek (native)</p></div></section></article>
 </div>
 </div>
 </section>
@@ -4321,33 +3881,6 @@
 <script>
       (function () {
         var app = document.getElementById("app");
-        function setLang(l) {
-          app.setAttribute("data-l", l);
-          document.documentElement.lang = l;
-          document
-            .getElementById("btn-ko")
-            .setAttribute("aria-pressed", l === "ko");
-          document
-            .getElementById("btn-en")
-            .setAttribute("aria-pressed", l === "en");
-          try {
-            localStorage.setItem("pf-lang", l);
-          } catch (e) {}
-        }
-        var start = "ko";
-        try {
-          var s = localStorage.getItem("pf-lang");
-          if (s === "ko" || s === "en") start = s;
-          else if (!/^ko/i.test(navigator.language || "")) start = "en";
-        } catch (e) {}
-        if (location.hash === "#en") start = "en";
-        if (location.hash === "#ko") start = "ko";
-        setLang(start);
-        document.querySelectorAll(".lang button").forEach(function (b) {
-          b.addEventListener("click", function () {
-            setLang(b.getAttribute("data-set"));
-          });
-        });
         document.querySelectorAll(".copy").forEach(function (b) {
           b.addEventListener("click", function () {
             var t = b.getAttribute("data-copy");
@@ -4574,6 +4107,9 @@
     </script>
 <script async="" data-goatcounter="https://h1turaev.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/page-lang.js"></script>
 <script src="assets/board-letters.js"></script>
+<script src="assets/engineering-motion.js"></script>
 </body>
 </html>

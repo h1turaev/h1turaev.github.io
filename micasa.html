@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#52ace9" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="https://h1turaev.github.io/micasa.html" property="og:url"/>
+<meta content="micasa · an online cosmetics shop, its back office and its API · Humoyun Turaev" property="og:title"/>
+<meta content="https://h1turaev.github.io/img/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://h1turaev.github.io/" rel="canonical"/>
+<meta content="How micasa is built: an online ordering site for a cosmetics shop, with a back office and an API. Screens, decisions and measured results." property="og:description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141412'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%23ffc71f'%3E%3E_%3C/text%3E%3C/svg%3E" rel="icon"/>
+<title>micasa · an online cosmetics shop, its back office and its API · Humoyun Turaev</title>
+<meta content="How micasa is built: an online ordering site for a cosmetics shop, with a back office and an API. Screens, decisions and measured results." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+      /* Layout: one dark terminal column; text left, evidence (screens, diagrams, logs) right; code rain only in the hero. */
+      :root {
+        --void: #f4f4f1;
+        --panel: #ffffff;
+        --panel2: #f8f8f5;
+        --line: #e4e4de;
+        --line2: #cdcdc5;
+        --ink: #141412;
+        --text: #2a2a26;
+        --dim: #5a5a53;
+        --faint: #6d6d65;
+        --yel: #ffc71f;
+        --yel-deep: #d39b00;
+        --yel-soft: #fff1bf;
+        --phos: var(--ink);
+        --phos-mid: var(--ink);
+        --before: #96968d;
+        --sans:
+          "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+          "Noto Sans KR", system-ui, sans-serif;
+        --data:
+          "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, "SFMono-Regular",
+          Menlo, Consolas, monospace;
+        --mono: var(--sans);
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 64px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        background: var(--void);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.72;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+        -webkit-font-smoothing: antialiased;
+      }
+      #app:not([data-l="en"]) [lang="en"] {
+        display: none;
+      }
+      #app[data-l="en"] [lang="ko"] {
+        display: none;
+      }
+      a {
+        color: var(--phos);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line2);
+      }
+      a:hover {
+        border-bottom-color: var(--phos);
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--phos);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding-inline: 20px;
+      }
+
+      /* top bar */
+      .top {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--line);
+      }
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 52px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--dim);
+        border: 0;
+        white-space: nowrap;
+      }
+      .brand b {
+        color: var(--phos);
+        font-weight: 500;
+      }
+      .nav {
+        display: flex;
+        gap: 18px;
+        font-family: var(--mono);
+        font-size: 13px;
+        flex-wrap: wrap;
+        margin-left: auto;
+      }
+      .nav a {
+        color: var(--dim);
+        border: 0;
+      }
+      .nav a:hover {
+        color: var(--phos);
+      }
+      .lang {
+        display: flex;
+        border: 1px solid var(--line2);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .lang button {
+        font-family: var(--mono);
+        font-size: 12px;
+        background: transparent;
+        color: var(--dim);
+        border: 0;
+        padding: 4px 10px;
+        cursor: pointer;
+      }
+      .lang button[aria-pressed="true"] {
+        background: var(--phos);
+        color: var(--void);
+      }
+      @media (max-width: 720px) {
+        .top .wrap {
+          gap: 4px 12px;
+          padding-block: 6px;
+        }
+        .nav {
+          order: 3;
+          width: 100%;
+          margin-left: 0;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          gap: 16px;
+          padding: 2px 0 4px;
+          scrollbar-width: none;
+        }
+        .nav::-webkit-scrollbar {
+          display: none;
+        }
+        .nav a {
+          white-space: nowrap;
+        }
+        .lang {
+          margin-left: auto;
+        }
+        html {
+          scroll-padding-top: 96px;
+        }
+      }
+
+      /* hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+      #rain {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        opacity: 0.9;
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.1) 0%,
+          rgba(0, 0, 0, 0.16) 45%,
+          #000 78%
+        );
+        mask-image: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.1) 0%,
+          rgba(0, 0, 0, 0.16) 45%,
+          #000 78%
+        );
+      }
+      @media (max-width: 720px) {
+        #rain {
+          -webkit-mask-image: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.25) 70%,
+            #000
+          );
+          mask-image: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.25) 70%,
+            #000
+          );
+        }
+      }
+      .hero .wrap {
+        position: relative;
+        padding-block: 88px 72px;
+      }
+      .prompt {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--phos-mid);
+        margin: 0 0 18px;
+      }
+      .prompt .cur {
+        display: inline-block;
+        width: 0.6em;
+        height: 1.05em;
+        background: var(--phos);
+        vertical-align: -2px;
+        margin-left: 4px;
+        animation: blink 1.1s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .prompt .cur {
+          animation: none;
+        }
+      }
+      .hero h1 {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: clamp(38px, 6.4vw, 76px);
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        margin: 0;
+        color: var(--ink);
+        text-shadow: none;
+      }
+      .hero .alt {
+        display: block;
+        font-family: var(--sans);
+        font-weight: 500;
+        font-size: clamp(17px, 2vw, 22px);
+        letter-spacing: 0;
+        color: var(--dim);
+        margin-top: 14px;
+        text-shadow: none;
+      }
+      .role {
+        font-family: var(--mono);
+        font-size: clamp(14px, 1.5vw, 16px);
+        color: var(--phos);
+        margin: 22px 0 0;
+      }
+      .thesis {
+        font-size: clamp(19px, 2.2vw, 25px);
+        line-height: 1.5;
+        max-width: 30em;
+        margin: 26px 0 0;
+        color: var(--text);
+        text-wrap: balance;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, max-content));
+        gap: 6px 36px;
+        margin: 36px 0 0;
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      .facts div {
+        display: flex;
+        flex-direction: column;
+      }
+      .facts dt {
+        color: var(--faint);
+      }
+      .facts dd {
+        margin: 0;
+        color: var(--text);
+      }
+      @media (max-width: 720px) {
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .index {
+        list-style: none;
+        padding: 0;
+        margin: 44px 0 0;
+        max-width: 760px;
+        border-top: 1px solid var(--line);
+      }
+      .index li {
+        border-bottom: 1px solid var(--line);
+      }
+      .index a {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr) auto;
+        gap: 16px;
+        padding: 12px 0;
+        border: 0;
+        color: var(--text);
+        align-items: baseline;
+      }
+      .index a:hover .ip {
+        color: var(--phos);
+      }
+      .ip {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--phos-mid);
+      }
+      .it {
+        font-size: 15px;
+      }
+      .is {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        white-space: nowrap;
+      }
+      @media (max-width: 620px) {
+        .index a {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .is {
+          white-space: normal;
+        }
+      }
+
+      /* sections */
+      section {
+        border-bottom: 1px solid var(--line);
+      }
+      section > .wrap {
+        padding-block: 80px;
+      }
+      .sec-path {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--phos-mid);
+        margin: 0 0 10px;
+      }
+      h2 {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: clamp(26px, 3.4vw, 38px);
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        margin: 0;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+      .sec-meta {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--dim);
+        margin: 12px 0 0;
+      }
+      .sec-intro {
+        max-width: 44em;
+        margin: 20px 0 0;
+        color: var(--text);
+      }
+      .case {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+        gap: 44px;
+        margin-top: 64px;
+        padding-top: 44px;
+        border-top: 1px dashed var(--line2);
+      }
+      .case.flip {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      }
+      .case.flip > .txt {
+        order: 2;
+      }
+      @media (max-width: 900px) {
+        .case,
+        .case.flip {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .case.flip > .txt {
+          order: 0;
+        }
+      }
+      .txt,
+      .ev {
+        min-width: 0;
+      }
+      .ev {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      p.path {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--faint);
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: clamp(21px, 2.3vw, 26px);
+        line-height: 1.35;
+        margin: 0;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+      .lead {
+        margin: 14px 0 0;
+        color: var(--text);
+      }
+      .decision {
+        margin: 18px 0 0;
+        padding: 12px 14px;
+        border-left: 2px solid var(--phos);
+        background: var(--panel);
+        font-size: 15.5px;
+      }
+      .decision b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--phos);
+        margin-right: 8px;
+      }
+      .dec {
+        margin: 22px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .dec .d {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+      .dec dt {
+        font-family: var(--mono);
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--phos);
+      }
+      .dec dt::before {
+        content: "> ";
+        color: var(--faint);
+      }
+      .dec dd {
+        margin: 0;
+        font-size: 15px;
+        color: var(--text);
+      }
+      .rej {
+        margin: 16px 0 0;
+        font-size: 14.5px;
+        color: var(--dim);
+      }
+      .rej b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--before);
+        margin-right: 6px;
+      }
+      .counts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        margin: 22px 0 0;
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .counts b {
+        display: block;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      /* evidence */
+      .win {
+        margin: 0;
+        border: 1px solid var(--line2);
+        background: var(--panel);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .win .bar {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .win img {
+        width: 100%;
+      }
+      .win figcaption {
+        font-size: 13px;
+        color: var(--dim);
+        padding: 9px 12px;
+        border-top: 1px solid var(--line);
+      }
+      .phones {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .gallery {
+        display: grid;
+        gap: 22px;
+        margin: 36px 0 8px;
+        width: min(1320px, calc(100vw - 40px));
+        margin-left: calc(50% - min(660px, 50vw - 20px));
+      }
+      .gallery.g5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .gallery.g3 {
+        grid-template-columns: repeat(3, minmax(0, 300px));
+        justify-content: center;
+        gap: 32px;
+      }
+      .gallery:focus-visible {
+        outline: 2px solid var(--phos);
+        outline-offset: 6px;
+      }
+      .ph {
+        margin: 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ph img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 26px;
+        border: 1px solid var(--line2);
+        box-shadow:
+          0 0 0 6px #ffffff,
+          0 0 0 7px var(--line),
+          0 28px 60px -28px rgba(20, 20, 18, 0.3);
+      }
+      .ph-n {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--faint);
+      }
+      .ph figcaption {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--dim);
+      }
+      .ph figcaption b {
+        display: block;
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: 13.5px;
+        color: var(--phos);
+        margin-bottom: 2px;
+      }
+      @media (max-width: 1100px) {
+        .gallery.g5,
+        .gallery.g3 {
+          display: flex;
+          gap: 18px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          padding: 8px 8px 14px;
+        }
+        .gallery .ph {
+          flex: 0 0 min(250px, 64vw);
+          scroll-snap-align: start;
+        }
+      }
+      .phones.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 440px;
+      }
+      .ascii {
+        margin: 0;
+        border: 1px solid var(--line2);
+        background: var(--panel);
+        border-radius: 4px;
+      }
+      .ascii .path {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--line);
+        margin: 0;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .ascii pre {
+        margin: 0;
+        padding: 14px 14px 16px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11.6px;
+        line-height: 1.5;
+        color: var(--phos-mid);
+        white-space: pre;
+        tab-size: 2;
+      }
+      .log {
+        list-style: none;
+        margin: 0;
+        padding: 12px 14px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        font-family: var(--mono);
+        font-size: 12.6px;
+        line-height: 1.55;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .log li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 10px;
+      }
+      .log .t {
+        color: var(--faint);
+        grid-row: span 3;
+      }
+      .log .w {
+        color: var(--text);
+      }
+      .log .v {
+        font-size: 17px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .log .b {
+        color: var(--before);
+        font-weight: 500;
+      }
+      .log .arr {
+        color: var(--faint);
+        font-weight: 400;
+      }
+      .log .a {
+        color: var(--phos);
+      }
+      .log .h {
+        color: var(--dim);
+        font-family: var(--sans);
+        font-size: 12.6px;
+      }
+      .note {
+        font-size: 13.5px;
+        color: var(--dim);
+        margin: 14px 0 0;
+      }
+      .next {
+        margin: 22px 0 0;
+        font-size: 14.5px;
+        color: var(--dim);
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+      .next b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--text);
+        margin-right: 6px;
+      }
+      .gap {
+        margin: 20px 0 0;
+        padding: 12px 14px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel2);
+        font-size: 15px;
+      }
+      .gap b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--phos);
+      }
+
+      /* table */
+      .tbl {
+        overflow-x: auto;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13.5px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: 12.5px;
+        color: var(--faint);
+      }
+      td:first-child {
+        color: var(--ink);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      /* about */
+      .about {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 44px;
+        margin-top: 40px;
+      }
+      @media (max-width: 760px) {
+        .about {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .portrait {
+        margin: 0;
+        max-width: 200px;
+        align-self: start;
+        position: relative;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        overflow: hidden;
+        background: #000;
+      }
+      .portrait img {
+        filter: grayscale(1) contrast(1.15) brightness(0.92);
+        mix-blend-mode: screen;
+        opacity: 0.95;
+      }
+      .portrait::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--phos-mid);
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+      .portrait::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.28) 0 1px,
+          transparent 1px 3px
+        );
+        pointer-events: none;
+      }
+      .code {
+        margin: 24px 0 0;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      .code .path {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--line);
+        margin: 0;
+      }
+      .code ol {
+        list-style: none;
+        margin: 0;
+        padding: 12px 14px;
+        font-family: var(--mono);
+        font-size: 13.5px;
+        line-height: 1.65;
+        counter-reset: ln;
+      }
+      .code li {
+        display: grid;
+        grid-template-columns: 2.2em minmax(0, 1fr);
+        counter-increment: ln;
+      }
+      .code li::before {
+        content: counter(ln);
+        color: var(--faint);
+        text-align: right;
+        padding-right: 1em;
+      }
+      .code .k {
+        color: var(--phos);
+      }
+      .code .s {
+        color: var(--text);
+        font-family: var(--sans);
+      }
+      .code .c {
+        color: var(--faint);
+      }
+      .code .p {
+        color: var(--dim);
+      }
+
+      /* earlier + contact */
+      .grid2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 44px;
+        margin-top: 40px;
+      }
+      @media (max-width: 900px) {
+        .grid2 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .jobs {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .job h4 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .job .m {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--dim);
+        margin: 2px 0 6px;
+      }
+      .job p {
+        margin: 0;
+        font-size: 15px;
+      }
+      .contact {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .cbox {
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        padding: 12px 14px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .cbox .k {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--faint);
+      }
+      .cbox .v {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 14.5px;
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+      .copy {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--phos);
+        background: transparent;
+        border: 1px solid var(--line2);
+        border-radius: 3px;
+        padding: 2px 8px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      footer .wrap {
+        padding-block: 36px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--faint);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 28px;
+      }
+
+      .facts2 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 24px 0 0;
+      }
+      @media (max-width: 760px) {
+        .facts2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .facts2 div {
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        padding: 10px 12px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .facts2 dt {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--faint);
+      }
+      .facts2 dd {
+        margin: 2px 0 0;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .company {
+        margin: 28px 0 0;
+        padding: 16px 18px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        max-width: 60em;
+      }
+      .company .k {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--phos-mid);
+        margin: 0 0 6px;
+      }
+      .company p {
+        margin: 0;
+      }
+      .wide {
+        margin-top: 40px;
+      }
+      .stack td {
+        font-size: 13.5px;
+        vertical-align: top;
+      }
+      .stack td:first-child {
+        white-space: nowrap;
+        font-weight: 700;
+      }
+      .dbl {
+        margin: 20px 0 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 28px;
+      }
+      @media (max-width: 760px) {
+        .dbl {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .dbl div {
+        min-width: 0;
+      }
+      .dbl b {
+        display: block;
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: 13.5px;
+        color: var(--phos);
+      }
+      .dbl span {
+        font-size: 14.5px;
+      }
+      .how {
+        grid-column: 1/-1;
+        order: 3;
+        margin-top: -14px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .how > summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 12px 16px;
+        font-family: var(--mono);
+        font-size: 13.5px;
+        color: var(--phos);
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .how > summary::-webkit-details-marker {
+        display: none;
+      }
+      .how > summary > span {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        align-items: baseline;
+      }
+      #app:not([data-l="en"]) .how > summary > span[lang="en"],
+      #app[data-l="en"] .how > summary > span[lang="ko"] {
+        display: none;
+      }
+      @media (max-width: 600px) {
+        .how .hp {
+          display: none;
+        }
+      }
+      .how > summary::before {
+        content: "+";
+        flex: none;
+        width: 1.4ch;
+        color: var(--faint);
+      }
+      .how[open] > summary::before {
+        content: "-";
+      }
+      .how > summary:hover {
+        background: var(--panel2);
+      }
+      .how > summary:focus-visible {
+        outline: 2px solid var(--phos);
+        outline-offset: 2px;
+      }
+      .how .hp {
+        color: var(--faint);
+      }
+      .hw {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 8px 32px;
+        padding: 2px 18px 18px;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 900px) {
+        .hw {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .hw .hl {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--phos-mid);
+        margin: 16px 0 8px;
+      }
+      .hw ol {
+        margin: 0;
+        padding-left: 1.5em;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .hw ol li::marker {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      .hw li,
+      .hw p,
+      .hw dd {
+        font-size: 14.5px;
+        line-height: 1.65;
+      }
+      .hw p {
+        margin: 0;
+      }
+      .hw dl {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .hw dt {
+        font-weight: 600;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--ink);
+      }
+      .hw dd {
+        margin: 4px 0 0;
+        color: var(--text);
+      }
+      .hw code {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        color: var(--phos-mid);
+        overflow-wrap: anywhere;
+      }
+
+      .sheet {
+        --ink: #14201a;
+        --ink2: #3d4d43;
+        --ink3: #6a7a70;
+        --acc: #141412;
+        --rule: #d5e0d8;
+        background: #f7f9f7;
+        color: var(--ink);
+        font-family:
+          "IBM Plex Sans KR", "Pretendard", "Apple SD Gothic Neo",
+          "Malgun Gothic", system-ui, sans-serif;
+        font-size: 13.5px;
+        line-height: 1.55;
+        border-radius: 6px;
+        padding: 44px 48px;
+        max-width: 880px;
+        margin: 0 auto;
+        box-shadow:
+          0 0 0 1px var(--line2),
+          0 30px 80px -30px rgba(0, 0, 0, 0.9);
+      }
+      .sheet * {
+        box-sizing: border-box;
+      }
+      .sheet b {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .rs-head {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        padding-bottom: 18px;
+        border-bottom: 2px solid var(--ink);
+      }
+      .rs-photo {
+        width: 92px;
+        height: auto;
+        border-radius: 4px;
+        flex: none;
+        filter: none;
+      }
+      .rs-id {
+        min-width: 0;
+        flex: 1;
+      }
+      .sheet h3 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        font-family: inherit;
+      }
+      .sheet h3 small {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink3);
+        margin-left: 6px;
+        letter-spacing: 0;
+      }
+      .rs-title {
+        margin: 6px 0 10px;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--acc);
+      }
+      .rs-contact {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        font-size: 12.5px;
+        color: var(--ink2);
+      }
+      .rs-contact span {
+        color: var(--ink3);
+        margin-right: 6px;
+      }
+      .sheet section {
+        margin-top: 18px;
+        padding: 0;
+        border: 0;
+        min-height: 0;
+      }
+      .sheet h4 {
+        margin: 0 0 8px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--acc);
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 4px;
+      }
+      .sheet[lang="ko"] h4 {
+        letter-spacing: 0.06em;
+      }
+      .rs-sum {
+        margin: 0;
+        color: var(--ink2);
+      }
+      .rs-job,
+      .rs-proj {
+        margin-top: 12px;
+        break-inside: avoid;
+      }
+      .rs-job:first-of-type {
+        margin-top: 4px;
+      }
+      .rs-jh {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+      }
+      .rs-jh b {
+        font-size: 15px;
+      }
+      .rs-jh span {
+        margin-left: 8px;
+        font-size: 12.5px;
+        color: var(--ink3);
+      }
+      .rs-jh time {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        color: var(--ink3);
+        white-space: nowrap;
+      }
+      .rs-role {
+        margin: 1px 0 4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink2);
+      }
+      .rs-grp {
+        margin: 9px 0 3px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        color: var(--ink3);
+      }
+      .sheet b.ld {
+        color: var(--acc);
+      }
+      .rs-hl {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .rs-hl div {
+        border: 1px solid var(--rule);
+        border-top: 3px solid var(--acc);
+        border-radius: 4px;
+        padding: 9px 11px 10px;
+      }
+      .rs-hl b {
+        display: block;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--acc);
+      }
+      .rs-hl span {
+        display: block;
+        margin-top: 3px;
+        font-size: 11.5px;
+        line-height: 1.4;
+        color: var(--ink2);
+      }
+      @media (max-width: 700px) {
+        .rs-hl {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .dlink {
+        margin: 18px 0 0;
+        font-family: var(--mono);
+        font-size: 12.5px;
+      }
+      .dlink a {
+        color: var(--phos-mid);
+      }
+      .dlink a:hover {
+        color: var(--phos);
+      }
+      .more {
+        margin-top: 64px;
+        padding-top: 36px;
+        border-top: 1px dashed var(--line2);
+      }
+      .more h3 {
+        margin: 6px 0 0;
+        font-size: 19px;
+        color: var(--text);
+      }
+      .more ul {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 9px;
+        max-width: 54em;
+      }
+      .more li {
+        padding-left: 1.6em;
+        text-indent: -1.6em;
+      }
+      .more li::before {
+        content: "→ ";
+        font-family: var(--mono);
+        color: var(--phos-mid);
+      }
+      .more a {
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line2);
+      }
+      .more a:hover {
+        color: var(--phos);
+        border-bottom-color: var(--phos-mid);
+      }
+      .sheet ul:not(.rs-contact) {
+        margin: 0;
+        padding-left: 1.15em;
+      }
+      .sheet ul:not(.rs-contact) li {
+        margin: 2px 0;
+        color: var(--ink);
+      }
+      .sheet ul:not(.rs-contact) li::marker {
+        color: var(--acc);
+      }
+      .rs-proj p {
+        margin: 2px 0 0;
+        color: var(--ink2);
+      }
+      .rs-skills {
+        margin: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3px;
+      }
+      .rs-skills div {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 10px;
+      }
+      .rs-skills dt {
+        font-weight: 700;
+        font-size: 12.5px;
+        color: var(--ink);
+      }
+      .rs-skills dd {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--ink2);
+      }
+      .rs-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+      .rs-two p {
+        margin: 0;
+        color: var(--ink2);
+      }
+      .sheet .nw {
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .sheet {
+          padding: 26px 18px;
+          font-size: 13px;
+        }
+        .rs-head {
+          flex-direction: column;
+          gap: 14px;
+        }
+        .rs-jh {
+          flex-direction: column;
+          gap: 0;
+        }
+        .rs-two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .rs-skills div {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+        .sheet h3 {
+          font-size: 24px;
+        }
+      }
+
+      .rs-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0 26px;
+      }
+      .rs-btn {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--void);
+        background: var(--phos);
+        border-radius: 4px;
+        padding: 9px 14px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .rs-btn:hover {
+        background: #ffd34d;
+      }
+      .rs-btn:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .rs-stage {
+        padding: 0;
+      }
+
+      .svc {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .svc article {
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--panel);
+        padding: 16px 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+      }
+      .svc h3 {
+        font-family: var(--mono);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--phos);
+        margin: 0;
+        line-height: 1.35;
+      }
+      .svc p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--text);
+      }
+      .svc .tags {
+        margin-top: auto;
+        padding-top: 6px;
+        font-family: var(--mono);
+        font-size: 11.8px;
+        line-height: 1.6;
+        color: var(--dim);
+      }
+      .svc article.hl {
+        border-color: var(--phos-mid);
+      }
+
+      .proof-wrap {
+        margin-top: 26px;
+      }
+      .proof {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .proof th,
+      .proof td {
+        text-align: left;
+        vertical-align: top;
+        padding: 12px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .proof thead th {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--faint);
+        border-bottom: 1px solid var(--line2);
+      }
+      .proof td:first-child b {
+        display: block;
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--phos);
+        font-weight: 600;
+      }
+      .proof td:first-child span {
+        display: block;
+        font-family: var(--mono);
+        font-size: 11.8px;
+        color: var(--dim);
+        margin-top: 4px;
+        line-height: 1.5;
+      }
+      .proof td:nth-child(3) {
+        color: var(--ink);
+      }
+      .proof a {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--phos-mid);
+        white-space: nowrap;
+      }
+      @media (max-width: 860px) {
+        .proof thead {
+          display: none;
+        }
+        .proof,
+        .proof tbody,
+        .proof tr,
+        .proof td {
+          display: block;
+          width: 100%;
+        }
+        .proof tr {
+          border: 1px solid var(--line2);
+          border-radius: 4px;
+          margin-bottom: 12px;
+          background: var(--panel);
+        }
+        .proof td {
+          border: 0;
+          padding: 8px 14px;
+        }
+        .proof td:first-child {
+          padding-top: 14px;
+        }
+        .proof td:last-child {
+          padding-bottom: 14px;
+        }
+      }
+      .outcomes {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 26px;
+      }
+      @media (max-width: 1100px) {
+        .outcomes {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 860px) {
+        .outcomes {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .outcomes div {
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        padding: 16px;
+        background: var(--panel);
+      }
+      .outcomes .n {
+        font-family: var(--mono);
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--phos);
+        line-height: 1.2;
+      }
+      .outcomes .n s {
+        color: var(--before);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 18px;
+      }
+      .outcomes p {
+        margin: 6px 0 0;
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+      .stackline {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--dim);
+        margin: 18px 0 0;
+        max-width: 46em;
+      }
+      .org {
+        margin: 8px 0 0;
+        font-size: 15px;
+        color: var(--dim);
+      }
+      .org b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .org b,
+      .org .nw {
+        white-space: nowrap;
+      }
+      .opento {
+        margin: 12px 0 0;
+        font-size: 15px;
+        color: var(--text);
+      }
+      .opento b {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--phos);
+        margin-right: 8px;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0 0;
+      }
+      .cta a {
+        font-family: var(--mono);
+        font-size: 13px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        padding: 8px 14px;
+        color: var(--text);
+        text-decoration: none;
+        background: var(--panel);
+      }
+      .cta a.pri {
+        background: var(--phos);
+        border-color: var(--phos);
+        color: var(--void);
+        font-weight: 600;
+      }
+      .cta a:hover {
+        border-color: var(--phos);
+      }
+      .cta a:focus-visible,
+      .totop:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .totop {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 30;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--void);
+        background: var(--phos);
+        border-radius: 4px;
+        padding: 8px 11px;
+        text-decoration: none;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .totop.on {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    
+      /* light professional theme: one sans family for reading, the mono face only for data (diagrams, logs, measured values) */
+      html, body { margin: 0; }
+      body { font-size: 16.5px; }
+      .ip { display: none; }
+      .index a { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; }
+      .it { font-size: 16px; font-weight: 500; color: var(--ink); }
+      .index a:hover .it { color: var(--phos); }
+      @media (min-width: 1080px) {
+        .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 80px; align-items: start; }
+        .hero .wrap > * { grid-column: 1; }
+        .hero .wrap > .index { grid-column: 2; grid-row: 1 / span 8; align-self: center; margin-top: 0; max-width: none; }
+        .index a { grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 15px 0; }
+      }
+      .prompt, .sec-path, .case p.path, .more p.path { display: none; }
+      .top { backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+      .brand { font-size: 15.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+      .brand b { color: var(--ink); }
+      .nav { font-size: 14px; }
+      .lang button { font-size: 12.5px; font-weight: 500; }
+      .lang button[aria-pressed="true"], .cta a.pri, .totop { color: var(--ink); background: var(--yel); }
+      .lang { border-color: var(--line2); }
+      a { border-bottom: 2px solid var(--yel); }
+      a:hover { border-bottom-color: var(--yel-deep); }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); }
+      .nav a, .brand, .index a, .cta a, .more a, .rs-btn, .totop, .ph a { border-bottom: 0; }
+      .nav a:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--yel); }
+      .hero { background: var(--panel); }
+      .hero .wrap { padding-block: 96px 76px; }
+      .hero h1 { font-family: var(--sans); font-weight: 700; font-size: clamp(46px, 7.4vw, 92px); letter-spacing: -0.04em; line-height: 0.98; }
+      .hero .alt { margin-top: 18px; }
+      .role { font-family: var(--sans); font-weight: 700; font-size: clamp(19px, 2.1vw, 24px); letter-spacing: -0.01em; margin-top: 30px; color: var(--ink); }
+      .role > span { background: linear-gradient(transparent 58%, var(--yel) 58%); padding: 0 3px; margin: 0 -3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .org { font-size: 16.5px; }
+      .thesis { color: var(--ink); max-width: 30em; line-height: 1.45; }
+      .stackline { font-size: 14.5px; max-width: 56em; line-height: 1.7; }
+      .opento b { font-weight: 700; }
+      .cta a { font-size: 15px; font-weight: 500; border-radius: 7px; padding: 11px 18px; background: var(--panel); border-color: var(--line2); color: var(--ink); }
+      .cta a { border: 1px solid var(--line2); }
+      .cta a.pri { background: var(--yel); border-color: var(--yel-deep); font-weight: 700; }
+      .cta a:hover { border-color: var(--ink); }
+      .cta a.pri:hover { background: #ffd34d; }
+      .facts { font-size: 14.5px; }
+      .ip { font-size: 14.5px; font-weight: 500; }
+      .is { font-size: 13.5px; }
+      h2 { font-family: var(--sans); font-weight: 700; font-size: clamp(30px, 3.9vw, 46px); letter-spacing: -0.03em; line-height: 1.12; }
+      h3 { letter-spacing: -0.018em; }
+      .sec-meta { font-size: 15px; }
+      .case { border-top: 1px solid var(--line); }
+      .dec dt { font-size: 16px; font-weight: 700; color: var(--ink); }
+      .dec dt::before { content: none; }
+      .dec dd { font-size: 15.5px; }
+      .decision b, .rej b, .gap b, .next b, .dbl b { font-weight: 700; }
+      .dbl b { font-size: 15.5px; color: var(--ink); }
+      .log, .code ol, .hw code, .outcomes .n, .counts b, .cbox .v { font-family: var(--data); }
+      .log { font-size: 12.8px; }
+      .log .h { font-size: 13.2px; }
+      .counts { font-size: 14px; }
+      .ascii, .log, .win, .code, .company, .how, .tbl, .gap, .cbox, .facts2 div, .outcomes div { border-radius: 8px; }
+      .ascii, .win, .code, .how, .tbl { overflow: hidden; }
+      .ascii .path, .code .path, .win .bar { font-size: 13px; background: var(--panel2); }
+      .ascii pre { color: #2a2a26; }
+      .outcomes div { border-top: 4px solid var(--yel); padding: 18px 18px 20px; }
+      .outcomes .n { font-size: 27px; letter-spacing: -0.02em; }
+      .company .k, .hw .hl, .facts2 dt, .cbox .k { font-size: 13px; font-weight: 500; }
+      th, .proof thead th { font-size: 13.5px; font-weight: 500; }
+      .proof td:first-child b { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+      .proof td:first-child span { font-size: 13px; }
+      .proof a, .dlink { font-size: 14px; font-weight: 500; }
+      .how > summary { font-size: 15px; font-weight: 500; }
+      .how .hp { display: none; }
+      .portrait { background: var(--panel2); border-radius: 8px; max-width: 220px; }
+      .portrait img { filter: none; mix-blend-mode: normal; opacity: 1; display: block; }
+      .portrait::before, .portrait::after { display: none; }
+      .code .s { color: var(--text); }
+      .job .m, footer .wrap, .copy { font-size: 13px; }
+      .more h3 { font-size: 21px; color: var(--ink); }
+      .more a { color: var(--ink); border-bottom: 2px solid var(--yel); }
+      .more li::before { color: var(--yel-deep); }
+      .dlink a, .proof a { border-bottom: 2px solid var(--yel); }
+      .decision { border-left-color: var(--yel); }
+      .svc article.hl { border-color: var(--yel-deep); }
+      .code .k { color: #8a6500; }
+      .hw code { color: #6b4f00; }
+      .log .a { font-weight: 600; }
+      .index a:hover .it { color: var(--ink); box-shadow: inset 0 -2px 0 var(--yel); }
+      .sheet { --acc: #141412; --ink: #141412; --ink2: #3c3c37; --ink3: #6d6d65; --rule: #dcdcd5; }
+      .sheet ul:not(.rs-contact) li::marker { color: var(--yel-deep); }
+      .rs-hl div { border-top-color: var(--yel); }
+      .rs-btn { background: var(--yel); color: var(--ink); font-size: 14px; border-radius: 7px; padding: 10px 16px; border: 1px solid var(--yel-deep); }
+      .rs-btn:hover { background: #ffd34d; }
+      .rs-btn:focus-visible { outline: 2px solid var(--ink); }
+      .sheet { box-shadow: 0 0 0 1px var(--line2), 0 22px 48px -30px rgba(20, 20, 18, 0.35); background: #ffffff; }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Do+Hyeon&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="assets/engineering.css" rel="stylesheet"/>
+
+
+</head>
+<body class="pj-mc">
+<div data-l="ko" id="app">
+<header class="top">
+<div class="wrap">
+<a class="back" href="./#micasa"><svg aria-hidden="true" height="16" viewBox="0 0 24 24" width="16"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span lang="ko">포트폴리오</span><span lang="en">Portfolio</span></a>
+<nav aria-label="Projects" class="nav"><a aria-current="page" href="micasa.html">micasa</a><a href="medov.html">MEDOV</a><a href="stabled.html">STABLE-D</a></nav>
+<div aria-label="Language" class="lang" role="group">
+<button aria-pressed="false" data-set="ko" id="btn-ko" type="button">KO</button><button aria-pressed="true" data-set="en" id="btn-en" type="button">EN</button><button aria-pressed="false" data-set="uz" id="btn-uz" type="button">UZ</button><button aria-pressed="false" data-set="ru" id="btn-ru" type="button">RU</button>
+</div>
+</div>
+</header>
+<main class="pj" id="top">
+<section id="micasa">
+<div class="wrap">
+<div class="pj-hero">
+<div class="band"><p class="sec-path">~/micasa</p>
+<h2 lang="ko">micasa: 온라인 화장품 쇼핑몰 · 백오피스 · API</h2>
+<h2 lang="en">micasa: an online cosmetics shop, its back office and its API</h2>
+<p class="sec-meta">
+<span lang="ko">온라인 화장품 쇼핑몰의 주문 사이트 · 기획 · 설계 · 개발 · 배포</span><span lang="en">Online ordering site for a cosmetics shop. Planning, design, development and
+                deployment</span>
+</p><p class="pj-pitch"><span lang="ko">손님이 앱처럼 쓰는 쇼핑몰입니다. 피부 타입으로 상품을 찾고, 온라인이나 착불로 결제합니다. 판매, 할인, 주문은 휴대폰으로 관리합니다.</span><span lang="en">A shop customers use like an app: they find products by skin type and pay online or on delivery. Sales, discounts and orders are run from a phone.</span></p>
+<ul class="pj-points">
+<li><span lang="ko">손님이 필요한 것 기준으로 정리된 상품</span><span lang="en">Products sorted by what the customer needs</span></li>
+<li><span lang="ko">날짜에 맞춰 스스로 켜지고 꺼지는 할인</span><span lang="en">A sale switches on and off by its dates</span></li>
+<li><span lang="ko">주문, 반품, 이익을 한 곳에서</span><span lang="en">Orders, returns and profit in one back office</span></li>
+</ul>
+</div>
+<div class="pj-show">
+<a class="pc-home" data-zoom href="img/mc-desk.webp"><img alt="micasa on a desktop: home page" height="800" src="img/mc-desk.webp" width="1280"/></a>
+<div class="pj-phone"><img alt="micasa on a phone: home page" height="1200" loading="lazy" src="img/mc-tall.jpg" width="560"/></div>
+</div>
+</div>
+<p class="pcs-hint"><span lang="ko">창 하나가 페이지 전체입니다. 누르면 끝까지 스크롤해 볼 수 있습니다.</span><span lang="en">Each window is a whole page. Click one to scroll through all of it.</span></p>
+<div class="pcs">
+<figure class="pc"><a data-zoom href="img/mc-pc-1.webp"><img alt="micasa on a desktop: Catalog" height="800" loading="lazy" src="img/mc-pc-1.webp" width="1280"/></a><figcaption><span lang="ko">상품 목록</span><span lang="en">Catalog</span></figcaption></figure>
+<figure class="pc"><a data-zoom href="img/mc-pc-2.webp"><img alt="micasa on a desktop: Category: moisturizers" height="800" loading="lazy" src="img/mc-pc-2.webp" width="1280"/></a><figcaption><span lang="ko">카테고리: 보습</span><span lang="en">Category: moisturizers</span></figcaption></figure>
+<figure class="pc"><a data-zoom href="img/mc-pc-3.webp"><img alt="micasa on a desktop: Product page" height="800" loading="lazy" src="img/mc-pc-3.webp" width="1280"/></a><figcaption><span lang="ko">상품 페이지</span><span lang="en">Product page</span></figcaption></figure>
+<figure class="pc"><a data-zoom href="img/mc-pc-4.webp"><img alt="micasa on a desktop: Product page: serum" height="800" loading="lazy" src="img/mc-pc-4.webp" width="1280"/></a><figcaption><span lang="ko">상품 페이지: 세럼</span><span lang="en">Product page: serum</span></figcaption></figure>
+<figure class="pc"><a data-zoom href="img/mc-pc-5.webp"><img alt="micasa on a desktop: Community" height="800" loading="lazy" src="img/mc-pc-5.webp" width="1280"/></a><figcaption><span lang="ko">커뮤니티</span><span lang="en">Community</span></figcaption></figure>
+<figure class="pc"><a data-zoom href="img/mc-pc-6.webp"><img alt="micasa on a desktop: Search" height="800" loading="lazy" src="img/mc-pc-6.webp" width="1280"/></a><figcaption><span lang="ko">검색</span><span lang="en">Search</span></figcaption></figure>
+</div>
+<div aria-label="micasa on a phone" class="gallery g5" role="region" tabindex="0">
+<figure class="ph">
+<img alt="micasa on a phone: Picks for dry skin" height="749" loading="lazy" src="img/mc-m-1.webp" width="346"/>
+<figcaption>
+<span lang="ko"><b>건성 피부 추천</b></span><span lang="en"><b>Picks for dry skin</b></span>
+</figcaption>
+</figure>
+<figure class="ph">
+<img alt="micasa on a phone: Shop" height="749" loading="lazy" src="img/mc-m-2.webp" width="346"/>
+<figcaption>
+<span lang="ko"><b>쇼핑</b></span><span lang="en"><b>Shop</b></span>
+</figcaption>
+</figure>
+<figure class="ph">
+<img alt="micasa on a phone: Product page" height="749" loading="lazy" src="img/mc-m-3.webp" width="346"/>
+<figcaption>
+<span lang="ko"><b>상품 페이지</b></span><span lang="en"><b>Product page</b></span>
+</figcaption>
+</figure>
+<figure class="ph">
+<img alt="micasa on a phone: Community" height="749" loading="lazy" src="img/mc-m-4.webp" width="346"/>
+<figcaption>
+<span lang="ko"><b>커뮤니티</b></span><span lang="en"><b>Community</b></span>
+</figcaption>
+</figure>
+<figure class="ph">
+<img alt="micasa on a phone: Where most people start" height="749" loading="lazy" src="img/mc-m-5.webp" width="346"/>
+<figcaption>
+<span lang="ko"><b>인기 상품</b></span><span lang="en"><b>Where most people start</b></span>
+</figcaption>
+</figure>
+</div>
+<div class="tech-head">
+<p class="sec-path">~/micasa/how-it-works</p>
+<h3 lang="ko">엔지니어를 위한 설명: 어떻게 만들었나</h3>
+<h3 lang="en">For engineers: how it is built</h3>
+<p class="tech-lead"><span lang="ko">비즈니스 규칙, 아키텍처, 운영 화면을 기술팀을 위해 정리했습니다.</span><span lang="en">Business rules, architecture and the screens staff work in, written for technical teams.</span></p>
+</div>
+<div class="pcs ops">
+<figure class="pc"><a data-zoom href="img/mc-ops-1.webp"><img alt="micasa back office: Dashboard: what needs doing, then the numbers" height="800" loading="lazy" src="img/mc-ops-1.webp" width="1280"/></a><figcaption><span lang="ko">대시보드: 할 일, 그다음 현황</span><span lang="en">Dashboard: what needs doing, then the numbers</span></figcaption></figure>
+<figure class="pc"><a data-zoom href="img/mc-ops-2.webp"><img alt="micasa back office: Finance: sales, cost and profit by day" height="800" loading="lazy" src="img/mc-ops-2.webp" width="1280"/></a><figcaption><span lang="ko">재무: 일별 매출, 원가, 이익</span><span lang="en">Finance: sales, cost and profit by day</span></figcaption></figure>
+<figure class="pc"><a data-zoom href="img/mc-ops-3.webp"><img alt="micasa back office: Products: every item with its price, cost and stock" height="800" loading="lazy" src="img/mc-ops-3.webp" width="1280"/></a><figcaption><span lang="ko">상품 관리: 가격, 원가, 재고</span><span lang="en">Products: every item with its price, cost and stock</span></figcaption></figure>
+<figure class="pc"><a data-zoom href="img/mc-ops-4.webp"><img alt="micasa back office: Shop settings: the delivery price and where free delivery starts" height="800" loading="lazy" src="img/mc-ops-4.webp" width="1280"/></a><figcaption><span lang="ko">쇼핑몰 설정: 배송비와 무료 배송 기준</span><span lang="en">Shop settings: the delivery price and where free delivery starts</span></figcaption></figure>
+<figure class="ops-phone"><img alt="micasa back office on a phone" height="1126" loading="lazy" src="img/mc-admin.jpg" width="520"/><figcaption><span lang="ko">휴대폰에서도 같은 관리자 화면</span><span lang="en">The same back office on a phone</span></figcaption></figure>
+</div>
+<div aria-label="micasa: working screens on a phone" class="gallery g5 g4" role="region" tabindex="0">
+<figure class="ph">
+<img alt="micasa: Cart: the event discount, applied by the API" height="749" loading="lazy" src="img/mc-cart.jpg" width="346"/>
+<figcaption>
+<span lang="ko">장바구니: API가 적용한 이벤트 할인</span><span lang="en">Cart: the event discount, applied by the API</span>
+</figcaption>
+</figure>
+<figure class="ph">
+<img alt="micasa: Checkout: pay on delivery, Payme or Click" height="749" loading="lazy" src="img/mc-checkout.jpg" width="346"/>
+<figcaption>
+<span lang="ko">결제: 착불, Payme, Click</span><span lang="en">Checkout: pay on delivery, Payme or Click</span>
+</figcaption>
+</figure>
+<figure class="ph">
+<img alt="micasa: Back office on a phone" height="749" loading="lazy" src="img/mc-admin.jpg" width="346"/>
+<figcaption>
+<span lang="ko">휴대폰의 관리자 화면</span><span lang="en">Back office on a phone</span>
+</figcaption>
+</figure>
+<figure class="ph">
+<img alt="micasa: The books on a phone" height="749" loading="lazy" src="img/mc-finance.jpg" width="346"/>
+<figcaption>
+<span lang="ko">휴대폰의 장부</span><span lang="en">The books on a phone</span>
+</figcaption>
+</figure>
+</div>
+<div class="case" id="micasa-platform">
+<div class="txt">
+<p class="path">~/micasa/platform</p>
+<h3 lang="ko">하나의 워크스페이스, 하나의 UI, 서버가 지키는 규칙</h3>
+<h3 lang="en">One workspace, one interface, rules the server owns</h3>
+<p class="lead" lang="ko">
+                  pnpm + Turborepo 워크스페이스에 NestJS API, Next.js 쇼핑몰,
+                  Next.js 백오피스가 있고, 스키마 · UI · 언어 · 서버 헬퍼는
+                  공유 패키지입니다. 브라우저는 API를 직접 호출하지 않습니다.
+                  Next 서버 코드가 호출하고 토큰은 httpOnly 쿠키에만 둡니다.
+                </p>
+<p class="lead" lang="en">
+                  A pnpm + Turborepo workspace with a NestJS API, a Next.js
+                  storefront and a Next.js back office, and shared packages for
+                  schemas, UI, languages and server helpers. The browser never
+                  calls the API: Next server code does, and tokens stay in
+                  httpOnly cookies.
+                </p>
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">기본은 거부</span><span lang="en">Deny by default</span>
+</dt>
+<dd>
+<span lang="ko">모든 API 경로는 정책이 있어야 열리고, 공개 경로가
+                        예외입니다. 모든 입력은 양쪽에서 같은 zod 스키마로
+                        검증합니다.</span><span lang="en">Every API route needs a policy to open; a public route is
+                        the exception. Every input is validated with the same
+                        zod schemas on both sides of the wire.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">UI 패키지 하나</span><span lang="en">One UI package</span>
+</dt>
+<dd>
+<span lang="ko">토큰과 컴포넌트 모듈 37개가 한 패키지에 있습니다. 앱은
+                        조합만 하고 스타일을 다시 입히지 않아, 버튼 하나를
+                        바꾸면 모든 화면에 반영됩니다.</span><span lang="en">Tokens and 37 component modules live in one package. Apps
+                        compose them and never restyle, so a change to the
+                        button reaches every page.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">4개 언어</span><span lang="en">Four languages</span>
+</dt>
+<dd>
+<span lang="ko">영어 · 우즈베크어 · 러시아어 · 한국어를 기기 언어로
+                        고릅니다. 전환 버튼도, 주소 속 언어도 없습니다. 사전의
+                        모양은 타입 검사와 테스트가 지킵니다.</span><span lang="en">English, Uzbek, Russian and Korean, chosen from the
+                        device’s language with no switcher and no language in
+                        the address. The type-checker and tests keep the
+                        dictionaries in shape.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">폰에서는 앱처럼</span><span lang="en">An app on a phone</span>
+</dt>
+<dd>
+<span lang="ko">좁은 화면에서는 상단 바, 하단 탭, 아래에서 올라오는
+                        시트, 옆으로 미는 상품 줄로 된 앱 셸이 됩니다.</span><span lang="en">On a narrow screen the shop becomes an app shell: a top
+                        bar, bottom tabs, sheets from the bottom and product
+                        rows that slide sideways.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">커뮤니티</span><span lang="en">Community</span>
+</dt>
+<dd>
+<span lang="ko">별점이 있는 리뷰, 사진이 있는 글, 댓글, 좋아요, 신고가 있습니다. 직원은 관리자 화면에서 검수하고, 숨긴 글은 기록을 위해 데이터베이스에 남지만 직원에게만 보입니다.</span><span lang="en">Reviews with ratings, posts with pictures, comments, likes and reports. Staff moderate in the back office; hidden content stays in the database for the record and is shown to no one but staff.</span>
+</dd>
+</div>
+</dl>
+</div>
+<div class="ev">
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">단위 테스트</span><span lang="en">Unit tests</span></span><span class="v"><span class="a">125 / 125</span></span><span class="h"><span lang="ko">Vitest, 4개 패키지</span><span lang="en">Vitest, 4 packages</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">언어</span><span lang="en">Languages</span></span><span class="v"><span class="a">4</span></span><span class="h"><span lang="ko">EN · UZ · RU · KO, 사전 테스트 35개</span><span lang="en">EN, UZ, RU, KO; 35 dictionary tests</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">DB 마이그레이션</span><span lang="en">DB migrations</span></span><span class="v"><span class="a">8</span></span><span class="h"><span lang="ko">Drizzle, MySQL</span><span lang="en">Drizzle, MySQL</span></span>
+</li>
+</ul>
+</div>
+</div>
+<div class="case flip" id="micasa-money">
+<div class="txt">
+<p class="path">~/micasa/orders-money</p>
+<h3 lang="ko">가격, 할인, 결제는 API가 정합니다</h3>
+<h3 lang="en">Prices, discounts and payments are decided by the API</h3>
+<p class="lead" lang="ko">
+                  폼은 가격도, 합계도, 재고도 정하지 못합니다. API가
+                  장바구니 값을 매기고, 진행 중인 이벤트 할인 중 가장 큰
+                  하나를 적용하며, 주문이 결제 완료가 되는 곳도 한 군데뿐입니다.
+                </p>
+<p class="lead" lang="en">
+                  A form never decides a price, a total or stock. The API prices
+                  the cart, applies the best live event discount, and is the
+                  one place where an order becomes paid.
+                </p>
+<dl class="dec">
+<div class="d">
+<dt>
+<span lang="ko">이벤트 할인</span><span lang="en">Event discounts</span>
+</dt>
+<dd>
+<span lang="ko">직원이 이벤트에 할인율과 선택 조건(상한, 최소 주문액,
+                        카테고리)을 줍니다. 기간 안에서는 API가 조건에 맞는
+                        주문에 가장 큰 하나만 적용하고, 주문은 그 사본을
+                        보관합니다.</span><span lang="en">Staff give an event a percent with an optional cap,
+                        minimum order and category. While its dates are live the
+                        API takes the best one off each order that qualifies,
+                        never two, and the order keeps its own copy.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">온라인 결제</span><span lang="en">Online payments</span>
+</dt>
+<dd>
+<span lang="ko">Payme와 Click은 각자 폴더에 있고 모두 하나의 결제
+                        원장을 거쳐 기록합니다. API가 결제사의 키나 서명을
+                        확인하고 금액을 주문과 비교합니다.</span><span lang="en">Payme and Click each live in their own folder and all
+                        write through one payment ledger. The API checks the
+                        provider’s key or signature and compares the amount
+                        with the order.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">장부</span><span lang="en">The books</span>
+</dt>
+<dd>
+<span lang="ko">매출은 매번 주문에서 다시 합산하고, 주문에 없는 수입과
+                        지출은 손으로 적는 장부에 둡니다. 이익은 주문 시점에
+                        복사해 둔 원가로 계산하며, 원가는 쇼핑몰 쪽 API로
+                        나가지 않습니다.</span><span lang="en">Sales are added up from the orders every time; what no
+                        order accounts for goes in a hand-kept ledger. Profit
+                        uses the unit cost an order line copied at checkout,
+                        which no storefront endpoint returns.</span>
+</dd>
+</div>
+<div class="d">
+<dt>
+<span lang="ko">반품</span><span lang="en">Returns</span>
+</dt>
+<dd>
+<span lang="ko">회원이 요청하고 직원이 결정하며, 보고서는 그 결과를
+                        따라갑니다.</span><span lang="en">A member asks, staff decide, and the report follows the
+                        decision.</span>
+</dd>
+</div>
+</dl>
+</div>
+<div class="ev">
+<ul class="log">
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">이벤트 진행 중 장바구니</span><span lang="en">Cart during a live event</span></span><span class="v"><span class="a">$51.00 − 15% = $43.35</span></span><span class="h"><span lang="ko">API가 적용, 장바구니 · 주문 · 장부에서 같은 값</span><span lang="en">Applied by the API; the same figure in cart, order and books</span></span>
+</li>
+<li>
+<span class="t"><span lang="ko">[측정]</span><span lang="en">[measured]</span></span><span class="w"><span lang="ko">그 주문의 장부</span><span lang="en">The books for that order</span></span><span class="v"><span class="a"><span lang="ko">순매출 $48.35 − 원가 $21.50 = $26.85</span><span lang="en">$48.35 net − $21.50 cost = $26.85</span></span></span><span class="h"><span lang="ko">백오피스 재무 화면, 실행으로 확인</span><span lang="en">Back office finance screen, verified by running</span></span>
+</li>
+</ul>
+</div>
+</div>
+<div class="case" id="micasa-x-orders">
+<div class="txt">
+<p class="path">~/micasa/orders</p>
+<h3 lang="ko">주문의 일생: 장바구니에서 반품까지</h3>
+<h3 lang="en">An order’s life, from cart to return</h3>
+<p class="lead" lang="ko">장바구니에는 상품과 수량만 저장합니다. 가격, 할인, 배송비, 합계는 보여 줄 때마다 API가 다시 계산합니다. 체크아웃은 하나의 데이터베이스 트랜잭션 안에서 장바구니를 주문으로 바꾸고, 그 뒤의 모든 상태 이동은 전이 표를 따르며 API가 조건부 UPDATE로 강제합니다.</p>
+<p class="lead" lang="en">A cart stores products and quantities only; prices, the discount, the delivery fee and the total are worked out by the API every time it is shown. Checkout turns the cart into an order inside one database transaction, and every later move follows a transition table that the API enforces with conditional updates.</p>
+<dl class="dec">
+<div class="d">
+<dt><span lang="ko">장바구니</span><span lang="en">The cart</span></dt>
+<dd><span lang="ko">저장된 가격이 없으므로 조작할 가격도, 낡은 가격도 없습니다. 비회원 장바구니는 브라우저에 있고 POST /cart/quote로 값을 매기며, 로그인하면 계정의 장바구니에 합쳐집니다. 장바구니는 체크아웃과 같은 할인 · 배송비 계산을 거치므로 주문에 청구될 금액을 그대로 보여 줍니다. 재고는 장바구니에서 예약하지 않습니다.</span><span lang="en">No price is stored, so there is none to tamper with and none to go stale. A guest’s cart lives in the browser and is priced through POST /cart/quote; at sign-in its lines are merged into the account’s cart. The cart asks the same discount and delivery questions as checkout, so it shows what the order will be charged. Stock is not reserved in the cart.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">체크아웃</span><span lang="en">Checkout</span></dt>
+<dd><span lang="ko">장바구니 행을 먼저 잠그고 비우므로 버튼을 두 번 눌러도 주문은 하나입니다. 재고는 확인과 차감을 UPDATE 한 문장으로 처리해, 마지막 한 개를 두 사람이 함께 살 수 없습니다. 한 줄이라도 실패하면 트랜잭션 전체가 롤백되어 장바구니와 다른 상품은 그대로 남습니다.</span><span lang="en">The cart rows are locked and emptied first, so a double click makes one order. Stock is checked and taken in a single UPDATE, so two buyers cannot both take the last unit. If one line fails, the whole transaction rolls back and the cart and the other products are left untouched.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">상태 이동과 취소</span><span lang="en">Status moves and cancelling</span></dt>
+<dd><span lang="ko">직원은 주문을 placed, processing, shipped, delivered 순서로 한 단계씩 옮깁니다. 각 UPDATE는 출발 상태를 조건으로 걸기 때문에, 직원이 처리를 시작하는 순간 고객이 취소하면 한쪽만 성공하고 다른 쪽은 409를 받습니다. 고객은 placed 상태일 때만 취소할 수 있고, 취소는 같은 트랜잭션에서 수량을 재고로 되돌립니다.</span><span lang="en">Staff move an order through placed, processing, shipped and delivered, one step at a time. Each update is conditional on the status it starts from: when a customer cancels at the moment staff start processing, one wins and the other receives a 409. The owner can cancel only while the order is placed, and a cancel puts the units back into stock in the same transaction.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">반품</span><span lang="en">Returns</span></dt>
+<dd><span lang="ko">회원은 배송 완료 후 14일 안에 사유와 증빙 사진을 붙여 요청할 수 있고, 한 주문에 최대 두 번까지입니다. 직원이 승인하면 주문은 returned가 되고 결제된 금액은 환불로 표시되며, 수량은 직원이 다시 팔 수 있다고 할 때만 재고로 돌아갑니다. 문 앞에서 수령을 거부한 택배는 직원이 처음부터 승인된 반품으로 기록합니다. 반품되거나 취소된 주문은 장부의 매출에서 빠집니다.</span><span lang="en">A member can ask within 14 days of delivery, with a reason and proof pictures, at most twice for one order. When staff approve, the order becomes returned, what was paid is marked refunded, and the units go back on the shelf only if staff say they can be sold again. A parcel refused at the door is recorded by staff as a return approved from the start. Returned and cancelled orders are left out of the sales in the books.</span></dd>
+</div>
+</dl>
+</div>
+<div class="ev">
+<ul class="log">
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">체크아웃</span><span lang="en">Checkout</span></span><span class="v"><span class="a">OrdersService.placeOrder</span></span><span class="h"><span lang="ko">장바구니 잠금, 재고 차감, 가격 계산, 주문 기록이 한 트랜잭션</span><span lang="en">Cart lock, stock, pricing and the insert in one transaction</span></span></li>
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">전이 표</span><span lang="en">Transition table</span></span><span class="v"><span class="a">ORDER_TRANSITIONS</span></span><span class="h"><span lang="ko">packages/shared, 주문이 할 수 있는 모든 이동</span><span lang="en">packages/shared, every move an order may make</span></span></li>
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">대기 중인 반품은 하나</span><span lang="en">One return waiting</span></span><span class="v"><span class="a">order_returns_one_pending_unique</span></span><span class="h"><span lang="ko">생성 열의 고유 인덱스, 코드와 무관하게 DB가 막음</span><span lang="en">Unique index on a generated column; the database refuses a second one</span></span></li>
+</ul>
+</div>
+</div>
+<div class="case flip" id="micasa-x-payments">
+<div class="txt">
+<p class="path">~/micasa/payments</p>
+<h3 lang="ko">결제사는 둘, 주문이 결제 완료가 되는 곳은 하나</h3>
+<h3 lang="en">Two providers, one place where an order becomes paid</h3>
+<p class="lead" lang="ko">Payme와 Click은 프로토콜이 서로 다르고, 각자의 폴더에 컨트롤러, 서비스, 프로토콜 파일이 있습니다. 어느 쪽도 주문을 직접 고치지 않습니다. 둘 다 PaymentLedger를 거치며, 결제사의 통보로 주문의 결제 상태가 바뀌는 곳은 여기뿐입니다.</p>
+<p class="lead" lang="en">Payme and Click speak different protocols, and each has its own folder with a controller, a service and a protocol file. Neither writes to an order directly. Both go through PaymentLedger, the one place where an order’s payment status changes because a provider said so.</p>
+<dl class="dec">
+<div class="d">
+<dt><span lang="ko">들어오는 길</span><span lang="en">The way in</span></dt>
+<dd><span lang="ko">결제사는 쇼핑몰의 /hooks/payme, /hooks/click/prepare, /hooks/click/complete를 호출합니다. 이 Route Handler들은 본문, 콘텐츠 타입, Authorization 헤더를 그대로 API에 넘기고 API의 응답을 그대로 돌려줍니다. 호출자에게는 세션도 언어도 없으므로 언어 폴더 밖에 있고, 프록시는 /hooks/ 경로를 건너뜁니다.</span><span lang="en">A provider calls the storefront at /hooks/payme, /hooks/click/prepare and /hooks/click/complete. These Route Handlers pass the body, the content type and the Authorization header to the API unchanged and return its answer as it is. The caller has no session and no language, so they live outside the language folder and the proxy skips /hooks/.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">키와 서명</span><span lang="en">Key and signature</span></dt>
+<dd><span lang="ko">결제사는 로그인한 사용자가 아니므로 API의 이 경로들은 공개 경로이고, 대신 호출마다 검증합니다. Payme는 Authorization 헤더의 키를, Click은 필드와 비밀 키로 만든 서명을 상수 시간 비교로 확인합니다. Click의 서명은 무엇이든 조회하기 전에 먼저 확인합니다.</span><span lang="en">A provider is not a signed-in user, so these API routes are public and every call is checked instead. Payme’s key in the Authorization header and Click’s signature over its fields and the secret key are both compared in constant time. Click’s signature is checked before anything is looked up.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">금액</span><span lang="en">The amount</span></dt>
+<dd><span lang="ko">청구할 금액은 요청에서 받지 않고 주문에서 계산합니다. 결제사가 보낸 금액이 다르면 그 호출은 결제사의 금액 오류 코드로 거절됩니다. 결제사는 숨(UZS)으로만 받으므로 금액은 정수 티인으로 다루고, 다른 통화의 주문은 설정된 환율로 바꿔 숨 단위로 반올림합니다.</span><span lang="en">What is charged is computed from the order, never taken from a request. A call that carries a different amount is refused with the provider’s own wrong-amount code. Providers take soums (UZS) only, so amounts are integer tiyin, and an order in another currency is charged at a configured rate, rounded to a whole soum.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">진행 중인 결제는 하나</span><span lang="en">One active payment</span></dt>
+<dd><span lang="ko">원장의 모든 메서드는 주문 행을 먼저 잠근 트랜잭션 안에서 실행되므로, 두 결제사가 같은 주문을 동시에 결정하지 못합니다. 한 주문에 대기 중이거나 완료된 결제는 최대 하나이고, 고유 인덱스가 이를 한 번 더 보장합니다. 결제사의 제한 시간(Payme 12시간, Click 30분)을 넘긴 대기 결제는 새 결제가 열릴 때 취소됩니다.</span><span lang="en">Every ledger method runs inside a transaction that locks the order’s row first, so two providers never decide about the same order at once. An order has at most one payment that is pending or paid, and a unique index guarantees it a second time. A pending payment that outlived its provider’s time limit (12 hours for Payme, 30 minutes for Click) is cancelled when a new one is opened.</span></dd>
+</div>
+</dl>
+</div>
+<div class="ev">
+<ul class="log">
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">결제 완료</span><span lang="en">Becoming paid</span></span><span class="v"><span class="a">PaymentLedger.settle</span></span><span class="h"><span lang="ko">결제와 주문이 같은 트랜잭션에서 paid가 됨</span><span lang="en">The payment and its order become paid in the same transaction</span></span></li>
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">전달 경로</span><span lang="en">Pass-through</span></span><span class="v"><span class="a">/hooks/payme → /payments/payme</span></span><span class="h"><span lang="ko">apps/web의 Route Handler, 호출을 바꾸지 않고 전달</span><span lang="en">Route Handler in apps/web; the call is relayed unchanged</span></span></li>
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">제공 여부</span><span lang="en">Offered or not</span></span><span class="v"><span class="a">PaymentSettings.accepts</span></span><span class="h"><span lang="ko">값이 설정된 결제사만 제공, 폼이 무엇을 보내든 체크아웃이 거절</span><span lang="en">Only a provider whose values are set is offered; checkout refuses the rest whatever the form sent</span></span></li>
+</ul>
+</div>
+</div>
+<div class="case" id="micasa-x-sessions">
+<div class="txt">
+<p class="path">~/micasa/sessions</p>
+<h3 lang="ko">페이지의 스크립트가 볼 수 없는 세션</h3>
+<h3 lang="en">Sessions that page scripts never see</h3>
+<p class="lead" lang="ko">세션은 수명이 짧은 액세스 토큰과 회전하는 리프레시 토큰이며, 스크립트가 읽을 수 없는 쿠키 두 개에 담깁니다. 두 Next 앱의 프록시가 액세스 토큰이 만료되기 전에 토큰 쌍을 갱신하고, 리프레시 토큰이 두 번 쓰이면 API는 그 토큰 계열 전체를 폐기합니다.</p>
+<p class="lead" lang="en">A session is a short-lived access token and a rotating refresh token, kept in two cookies that scripts cannot read. A proxy in each Next app renews the pair before the access token expires, and the API revokes the whole token family when a refresh token is used twice.</p>
+<dl class="dec">
+<div class="d">
+<dt><span lang="ko">로그인과 쿠키</span><span lang="en">Sign-in and cookies</span></dt>
+<dd><span lang="ko">비밀번호는 scrypt로 해시하고, 로그인은 이메일이 틀렸을 때와 비밀번호가 틀렸을 때 같은 답을 합니다. 쿠키는 HttpOnly, SameSite=Lax이며 HTTPS로 서비스할 때는 Secure와 __Host- 접두사가 붙습니다. 브라우저는 같은 호스트의 포트 사이에 쿠키를 공유하므로 쇼핑몰(mc_*)과 백오피스(mca_*)는 쿠키 이름이 다릅니다.</span><span lang="en">Passwords are hashed with scrypt, and sign-in answers the same way for a wrong email and a wrong password. The cookies are HttpOnly and SameSite=Lax, and when the site is served over HTTPS they are Secure with the __Host- prefix. Browsers share cookies between ports of one host, so the storefront (mc_*) and the back office (mca_*) use different names.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">갱신</span><span lang="en">Renewal</span></dt>
+<dd><span lang="ko">프록시는 모든 페이지 요청 앞에서 실행되어 액세스 토큰이 끝나기 45초 전에 리프레시 토큰을 교환합니다. 리프레시 토큰은 한 번만 쓸 수 있는데 페이지 하나가 같은 쿠키로 여러 요청을 동시에 보내므로, 같은 토큰을 가진 요청들은 하나의 교환을 함께 기다려 같은 새 토큰 쌍을 받습니다. API가 토큰을 거절하면 쿠키를 지웁니다.</span><span lang="en">The proxy runs before every page request and exchanges the refresh token 45 seconds before the access token runs out. Refresh tokens are single-use and one page load sends several requests with the same cookie, so all requests carrying one token wait for the same exchange and receive the same new pair. When the API rejects the token, the cookies are cleared.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">방문자 주소와 요청 제한</span><span lang="en">Visitor’s address and rate limits</span></dt>
+<dd><span lang="ko">API를 호출하는 것은 Next 서버뿐이므로 방문자의 주소를 X-Forwarded-For로 전달합니다. 주소는 가장 가까운 신뢰 프록시가 적은 항목에서 읽는데, 클라이언트가 위조할 수 없는 항목은 그것뿐입니다. 그래서 요청 제한은 Next 서버가 아니라 방문자를 셉니다. 체크아웃, 반품 요청, 결제 시작에는 각각의 제한이 있습니다.</span><span lang="en">Only the Next servers call the API, so they forward the visitor’s address in X-Forwarded-For. It is read from the entry written by the nearest trusted proxy, the only one a client cannot forge, so rate limits count the visitor and not the Next server. Checkout, return requests and starting a payment each have a limit of their own.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">감사 기록</span><span lang="en">Audit log</span></dt>
+<dd><span lang="ko">백오피스에서 일어난 변경은 누가, 무엇을, 어떤 대상에, 어느 주소에서 했는지와 함께 audit_logs에 기록됩니다. 서비스는 열려 있는 트랜잭션을 넘겨 기록이 변경과 함께 커밋되게 합니다. 주문 상태, 반품 결정, 배송비 변경이 그렇게 기록됩니다. 메타데이터에는 비밀번호나 토큰을 담지 않습니다.</span><span lang="en">Changes made in the back office are written to audit_logs with who made them, the action, the entity and the address. Services pass their open transaction, so the record commits with the change it describes: an order’s status, a return decision, the delivery price. Metadata never holds passwords or tokens.</span></dd>
+</div>
+</dl>
+</div>
+<div class="ev">
+<ul class="log">
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">세션 프록시</span><span lang="en">Session proxy</span></span><span class="v"><span class="a">createSessionProxy</span></span><span class="h"><span lang="ko">packages/web-core, 두 Next 앱의 src/proxy.ts가 사용</span><span lang="en">packages/web-core, used by src/proxy.ts in both Next apps</span></span></li>
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">리프레시 토큰 저장소</span><span lang="en">Refresh token store</span></span><span class="v"><span class="a">DrizzleRefreshTokenStore</span></span><span class="h"><span lang="ko">MySQL에 저장, 같은 토큰의 두 갱신 중 하나만 행을 갱신</span><span lang="en">Kept in MySQL; of two refreshes with one token, exactly one updates the row</span></span></li>
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">감사 기록</span><span lang="en">Audit record</span></span><span class="v"><span class="a">AuditService.record</span></span><span class="h"><span lang="ko">apps/api/src/audit, 트랜잭션을 받아 변경과 함께 기록</span><span lang="en">apps/api/src/audit; takes the transaction and writes with the change</span></span></li>
+</ul>
+</div>
+</div>
+<div class="case flip" id="micasa-x-shop">
+<div class="txt">
+<p class="path">~/micasa/shop-cache</p>
+<h3 lang="ko">스위치 대신 설정, 날짜, 캐시</h3>
+<h3 lang="en">Settings, dates and a cache instead of switches</h3>
+<p class="lead" lang="ko">직원이 코드 변경 없이 바꾸는 것은 데이터베이스에 있습니다. 배송비는 설정 행 하나에, 이벤트는 시작일과 종료일과 함께 저장됩니다. 쇼핑몰은 이것들을 약 1분마다 새로 고치는 공유 캐시로 읽지만, 장바구니에 청구되는 금액은 언제나 장바구니와 함께 API에서 옵니다.</p>
+<p class="lead" lang="en">What staff change without a code change lives in the database: the delivery price in one settings row, events with their start and end dates. The storefront reads them through a shared cache refreshed about once a minute, while what a cart is charged always comes from the API with the cart itself.</p>
+<dl class="dec">
+<div class="d">
+<dt><span lang="ko">배송비</span><span lang="en">Delivery price</span></dt>
+<dd><span lang="ko">관리자가 백오피스에서 고치는 shop_settings의 한 행에 기본 배송비와 무료 배송 기준 금액이 있습니다. 장바구니와 체크아웃이 같은 행을 읽고, 체크아웃은 자기 트랜잭션 안에서 읽습니다. 무료 배송 여부는 할인 전 상품 합계로 정합니다. packages/shared의 SHIPPING_RULES는 새 상점의 첫 값일 뿐이며, 설정을 처음 읽을 때 행으로 기록됩니다.</span><span lang="en">One row in shop_settings, edited by an administrator in the back office, holds the flat fee and the amount from which delivery is free. The cart and checkout read the same row, and checkout reads it inside its own transaction. Free delivery goes by the product subtotal before a discount. SHIPPING_RULES in packages/shared is only what a new shop starts with, written to the row the first time the settings are read.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">날짜로 켜지는 이벤트</span><span lang="en">Events go by their dates</span></dt>
+<dd><span lang="ko">이벤트는 게시 상태이고 현재 시각이 기간 안에 있는 동안 진행 중입니다. 켜거나 끄는 것이 따로 없어서, 다음 주로 준비한 이벤트는 스스로 나타나고 끝난 이벤트는 사라집니다. 홈 화면은 약 1분짜리 캐시로 읽으므로 날짜로부터 1분 안에 반영됩니다. API가 응답하지 않으면 이벤트 없이 화면을 그립니다.</span><span lang="en">An event is live while it is published and the time is inside its dates. Nothing switches it on or off, so one prepared for next week appears by itself and one that ended is gone. The home page reads them through the cache of about a minute, so an event appears and leaves within a minute of its dates. When the API does not answer, the page renders with no events.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">카탈로그 캐시</span><span lang="en">Catalog cache</span></dt>
+<dd><span lang="ko">카테고리, 상품 목록, 상품 상세는 catalog 태그를 단 캐시 함수로 읽고 모든 방문자가 공유합니다. 재고를 바꾸는 Server Action인 체크아웃과 취소는 이 태그를 바로 비웁니다. 캐시가 무엇을 보여 주든 가격과 재고는 주문할 때 API가 다시 확인합니다.</span><span lang="en">Categories, product lists and product pages are read through cached functions tagged catalog and shared by all visitors. The Server Actions that change stock, checkout and cancel, drop that tag at once. Whatever the cache shows, prices and stock are checked again by the API when an order is placed.</span></dd>
+</div>
+<div class="d">
+<dt><span lang="ko">Suspense 규칙</span><span lang="en">The Suspense rule</span></dt>
+<dd><span lang="ko">cacheComponents를 켠 상태에서는 cookies, headers, params, searchParams를 읽는 것은 모두 &lt;Suspense&gt; 안에 둡니다. 캐시된 읽기는 요청을 먼저 기다리므로 앱을 빌드할 때 API가 떠 있을 필요가 없습니다.</span><span lang="en">With cacheComponents on, anything that reads cookies, headers, params or searchParams sits inside &lt;Suspense&gt;. Each cached read waits for a request first, so building the app never needs the API to be running.</span></dd>
+</div>
+</dl>
+</div>
+<div class="ev">
+<ul class="log">
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">배송 규칙</span><span lang="en">Delivery rules</span></span><span class="v"><span class="a">ShopService.shippingRules</span></span><span class="h"><span lang="ko">장바구니와 체크아웃이 같은 행을 읽음</span><span lang="en">The cart and checkout read the same row</span></span></li>
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">진행 중인 이벤트</span><span lang="en">Live events</span></span><span class="v"><span class="a">EventsService.live</span></span><span class="h"><span lang="ko">게시됨, 시작됨, 끝나지 않음: 쿼리가 정함</span><span lang="en">Published, started, not ended: the query decides</span></span></li>
+<li><span class="t"><span lang="ko">[코드]</span><span lang="en">[in code]</span></span><span class="w"><span lang="ko">캐시 비우기</span><span lang="en">Dropping the cache</span></span><span class="v"><span class="a">updateTag(CATALOG_TAG)</span></span><span class="h"><span lang="ko">apps/web의 체크아웃 · 취소 Server Action</span><span lang="en">Checkout and cancel Server Actions in apps/web</span></span></li>
+</ul>
+</div>
+</div>
+<dl class="pj-stack">
+<div><dt>Frontend</dt><dd>Next.js 16 (App Router, Cache Components, Server Actions), React 19, Tailwind CSS 4, own UI package, 4 languages</dd></div>
+<div><dt>Backend / data</dt><dd>NestJS 12, Drizzle ORM, MySQL, zod 4, sharp, Payme and Click</dd></div>
+<div><dt>Infra / tools</dt><dd>pnpm, Turborepo, Vitest, PM2, Railway</dd></div>
+</dl>
+</div>
+</section>
+<nav aria-label="More" class="pj-next">
+<div class="wrap">
+<div class="pj-cards"><a class="pj-card pj-medov" href="medov.html"><span class="pj-card-k"><span lang="ko">다른 프로젝트</span><span lang="en">Another project</span></span><span class="pj-card-n">MEDOV</span><span class="pj-card-d"><span lang="ko">디저트 카페 픽업 주문</span><span lang="en">Pickup ordering for a dessert café</span></span></a><a class="pj-card pj-stabled" href="stabled.html"><span class="pj-card-k"><span lang="ko">다른 프로젝트</span><span lang="en">Another project</span></span><span class="pj-card-n">STABLE-D</span><span class="pj-card-d"><span lang="ko">에스프레소 바 브랜드 사이트</span><span lang="en">Brand site for an espresso bar</span></span></a></div>
+<div class="pj-out">
+<a class="back" href="./#work"><svg aria-hidden="true" height="16" viewBox="0 0 24 24" width="16"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span lang="ko">포트폴리오로 돌아가기</span><span lang="en">Back to the portfolio</span></a>
+<a class="pj-more" href="engineering.html"><span lang="ko">회사 프로젝트와 이력서</span><span lang="en">Company work and resume</span></a>
+</div>
+</div>
+</nav>
+</main>
+</div>
+<dialog aria-label="Screenshot" class="zoom" id="zoom">
+<button aria-label="Close" class="zoom-close" type="button"><svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/></svg></button>
+<img alt=""/>
+</dialog>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/page-lang.js"></script>
+<script src="assets/board-letters.js"></script>
+<script src="assets/zoom.js"></script>
+<script src="assets/screens.js"></script>
+<script async="" data-goatcounter="https://h1turaev.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

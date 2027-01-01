@@ -16,7 +16,7 @@
   --fw: 12px;
   --pitch: 14px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --board: 'Barlow Condensed', 'Do Hyeon', 'Arial Narrow', sans-serif;
+  --board: 'Barlow Condensed', 'Oswald', 'Do Hyeon', 'Arial Narrow', sans-serif;
   --text: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --pad: clamp(1.25rem, 5vw, 5rem);
   transition: --felt 0.9s var(--ease), --ink 0.9s var(--ease), --acc 0.9s var(--ease), --dim 0.9s var(--ease);
@@ -51,19 +51,19 @@ ul, ol { padding: 0; list-style: none; }
 /* One language at a time. */
 body[data-l='en'] [lang]:not([lang='en']),
 body[data-l='ko'] [lang]:not([lang='ko']),
-body[data-l='uz'] [lang]:not([lang='uz']) { display: none; }
+body[data-l='uz'] [lang]:not([lang='uz']),
+body[data-l='ru'] [lang]:not([lang='ru']) { display: none; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--acc); color: var(--on-acc); padding: 0.75rem 1rem; }
 .skip:focus { left: calc(var(--fw) + 8px); top: calc(var(--fw) + 8px); }
 
-/* The felt: grooves every 14px and a fine nap, in whatever colour the board wears now. */
+/* The felt: a plain ground with a fine nap, in whatever colour the board wears now. */
 .board {
   position: fixed; inset: 0; z-index: -1;
   background-color: var(--felt);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(to bottom, transparent 0 calc(var(--pitch) - 3px), rgba(255, 255, 255, 0.035) calc(var(--pitch) - 3px) calc(var(--pitch) - 2px), rgba(0, 0, 0, 0.1) calc(var(--pitch) - 2px) var(--pitch));
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
 .frame {
   position: fixed; inset: 0; z-index: 60; pointer-events: none;
@@ -155,13 +155,15 @@ body[data-l='uz'] [lang]:not([lang='uz']) { display: none; }
   box-shadow: 0 30px 50px -22px rgba(0, 0, 0, 0.75);
 }
 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0%; }
 .stage .browser { transform: rotate(-1.6deg); width: 92%; margin-left: 8%; }
 .stage .phone { position: absolute; left: 0; bottom: -6%; width: 30%; transform: rotate(2.4deg); }
-.shot.on .phone img { animation: browse 22s ease-in-out 1.2s infinite alternate; }
-@keyframes browse { to { object-position: 50% 62%; } }
+.shot.on .phone img { animation: browse 15s ease-in-out 1.2s infinite alternate; }
+.shot.on .browser img { animation: browse 21s ease-in-out 1.2s infinite alternate; }
+@keyframes browse { to { object-position: 50% 100%; } }
 
 /* A project: the board in that business's own colour. */
-.world, .plain-world { padding: clamp(5rem, 14vh, 9rem) var(--pad) clamp(4rem, 10vh, 7rem); }
+.world, .plain-world { overflow-x: clip; padding: clamp(5rem, 14vh, 9rem) var(--pad) clamp(4rem, 10vh, 7rem); }
 .pin { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
 .status { font-size: 0.95rem; font-weight: 600; color: var(--dim); margin-bottom: 1.25rem; }
 .big { font-size: clamp(3.2rem, 13vw, 6rem); font-weight: 700; }
@@ -187,9 +189,68 @@ body[data-l='uz'] [lang]:not([lang='uz']) { display: none; }
 }
 .rail::-webkit-scrollbar { display: none; }
 .rail figure { flex: 0 0 clamp(11rem, 44vw, 15.5rem); scroll-snap-align: start; }
-.rail img { border-radius: 22px; border: 5px solid #12110f; box-shadow: 0 24px 40px -22px rgba(0, 0, 0, 0.6); transition: transform 0.5s var(--ease); }
+.rail img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: 50% 0%; border-radius: 22px; border: 5px solid #12110f; box-shadow: 0 24px 40px -22px rgba(0, 0, 0, 0.6); transition: transform 0.5s var(--ease); }
 .rail figure:hover img { transform: translateY(-8px) rotate(-1deg); }
 .rail figcaption { margin-top: 0.8rem; font-size: 0.95rem; font-weight: 600; }
+
+/* Desktop screens: four browser windows per project, opened at full size on a click. */
+.desks { display: grid; grid-template-columns: 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: clamp(3rem, 8vh, 5rem); }
+.desks-title { grid-column: 1 / -1; font-size: clamp(1.5rem, 4vw, 2.1rem); color: var(--dim); }
+.desk { display: block; text-decoration: none; cursor: zoom-in; }
+.show a.browser { display: block; cursor: zoom-in; }
+.desks-hint { grid-column: 1 / -1; margin-top: -0.75rem; font-size: 0.95rem; font-weight: 600; color: var(--dim); }
+.desk .browser { display: block; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.desk:hover .browser { transform: translateY(-8px) rotate(-0.6deg); box-shadow: 0 44px 70px -30px rgba(0, 0, 0, 0.75); }
+.desk .cap { display: block; margin-top: 0.8rem; font-size: 0.95rem; font-weight: 600; }
+
+.zoom { padding: 0; border: 0; background: #12110f; width: min(96vw, 1280px); max-width: none; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; border-radius: 12px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
+.zoom::backdrop { background: rgba(10, 9, 8, 0.86); }
+.zoom img { display: block; width: 100%; height: auto; }
+.zoom .zoom-close { position: fixed; top: max(12px, 2vh); right: max(12px, 2vw); }
+@media (max-width: 719px) {
+  /* A desktop page is too small to read at a phone's width: show it larger and let it pan. */
+  .zoom { overflow: auto; }
+  .zoom img { width: 230%; max-width: none; }
+}
+.zoom-close {
+  position: absolute; top: -0.5rem; right: -0.5rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: #ffd21f; color: #191816; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* "Write to me": a small board with the ways to reach me, so the button works with or without a
+   mail app on the visitor's device. */
+.write {
+  width: min(92vw, 30rem); padding: clamp(1.5rem, 5vw, 2.25rem); border: 8px solid #c49a5c; border-radius: 4px;
+  background: #191816; color: #f4efe4; overflow: visible; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+}
+.write::backdrop { background: rgba(10, 9, 8, 0.78); }
+.write .tag, .write .zoom-close { background: #ffd21f; color: #191816; }
+.write-title { font-size: clamp(2rem, 8vw, 2.75rem); font-weight: 700; }
+.write-row { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(244, 239, 228, 0.22); }
+.write-label { font-size: 0.9rem; font-weight: 600; color: #bdb6a7; }
+.write-value { font: 600 clamp(1.35rem, 5.6vw, 1.75rem)/1.2 var(--board); letter-spacing: 0.04em; margin-top: 0.25rem; overflow-wrap: anywhere; user-select: all; }
+.write-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 0.9rem; }
+.tag.small { min-height: 2.5rem; padding: 0 1rem; font-size: 1.1rem; border: 0; cursor: pointer; }
+.copy-done { display: none; }
+[data-copy].done .copy-idle { display: none; }
+[data-copy].done .copy-done { display: inline; }
+
+/* The person: a large print pinned to the board. */
+.me { display: grid; grid-template-columns: 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+.print {
+  position: relative; justify-self: center; width: min(100%, 30rem); padding: 0.9rem 0.9rem 0; background: #f4efe4; border-radius: 3px;
+  transform: rotate(-3deg); box-shadow: 0 34px 60px -26px rgba(0, 0, 0, 0.75); transition: transform 0.6s var(--ease);
+}
+.print:hover { transform: rotate(-1deg) translateY(-6px); }
+.print img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 2px; }
+.print figcaption { padding: 0.85rem 0.25rem 1rem; color: #191816; font-size: 1.5rem; text-shadow: none; }
+.print::before, .print::after {
+  content: ''; position: absolute; top: -0.6rem; width: 1.4rem; height: 1.4rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e3bd82, #b98a4c 60%, #8f6732); box-shadow: 0 5px 8px -2px rgba(0, 0, 0, 0.55);
+}
+.print::before { left: 16%; }
+.print::after { right: 16%; }
+.me-say .pitch + .pitch { margin-top: 1rem; }
 
 /* Services, the engineers' door and the close. */
 .offer { margin-top: 2.5rem; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
@@ -216,18 +277,25 @@ body[data-l='uz'] [lang]:not([lang='uz']) { display: none; }
 @media (max-width: 719px) {
   :root { --fw: 7px; }
   .top-nav a:not([href='engineering.html']) { display: none; }
-  .top { gap: 0.9rem; }
+  .top { gap: 0.65rem; }
   .top-nav { font-size: 0.85rem; }
+  .langs { flex: none; }
+  .langs button { padding: 0.5rem 0.3rem; min-width: 2.05rem; }
+  .name, .top-nav a { white-space: nowrap; }
+  .name { font-size: 1.1rem; }
+  .top-nav { font-size: 0.78rem; }
   .stage { min-height: 0; aspect-ratio: 1 / 0.86; margin-bottom: 2rem; }
 }
 
 @media (min-width: 720px) {
+  .desks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .offer .dots { display: block; }
   .offer .desc { flex: 0 1 26rem; }
   .steps { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (min-width: 1000px) {
+  .me { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
   .hero { padding-bottom: 0; }
   .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
   .stage { margin-top: -6rem; min-height: 36rem; }
@@ -243,6 +311,52 @@ body[data-l='uz'] [lang]:not([lang='uz']) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   :root { transition: none; }
   html { scroll-behavior: auto; }
-  .shot, .row, .tag, .rail img { transition: none; }
-  .shot.on .phone img { animation: none; }
+  .shot, .row, .tag, .rail img, .desk .browser, .print { transition: none; }
+  .shot.on .phone img, .shot.on .browser img { animation: none; }
+}
+
+/* The desktop windows are hung differently in each project, as on its own page. Below 900px they
+   stay a plain column or pair. */
+@media (min-width: 900px) {
+  .desks { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+  /* micasa: an offset mosaic, wide and narrow windows alternating. */
+  #micasa .desks { row-gap: clamp(2rem, 5vw, 4.5rem); }
+  #micasa .desk:nth-of-type(1) { grid-column: 1 / span 7; }
+  #micasa .desk:nth-of-type(2) { grid-column: 8 / span 5; margin-top: 5.5rem; }
+  #micasa .desk:nth-of-type(3) { grid-column: 1 / span 5; }
+  #micasa .desk:nth-of-type(4) { grid-column: 6 / span 7; margin-top: -3rem; }
+  #micasa .desk:nth-of-type(5) { grid-column: 2 / span 6; }
+  #micasa .desk:nth-of-type(6) { grid-column: 8 / span 5; margin-top: 4rem; }
+  #micasa .desk:nth-of-type(odd) .browser { transform: rotate(-0.7deg); }
+  #micasa .desk:nth-of-type(even) .browser { transform: rotate(0.9deg); }
+  /* MEDOV: a cascade, each window overlapping the one before it from the other side. */
+  #medov .desks { row-gap: 0; }
+  #medov .desk { position: relative; }
+  #medov .desk:nth-of-type(odd) { grid-column: 1 / span 7; }
+  #medov .desk:nth-of-type(even) { grid-column: 6 / span 7; }
+  #medov .desk + .desk { margin-top: -16vw; }
+  #medov .desks-title { margin-bottom: 0.9rem; }
+  #medov .desks-hint { margin-top: 0; margin-bottom: 1.25rem; }
+  #medov .desk:nth-of-type(even) .cap { text-align: right; }
+  #medov .desk:nth-of-type(1) { z-index: 1; margin-top: 1.5rem; }
+  #medov .desk:nth-of-type(2) { z-index: 2; }
+  #medov .desk:nth-of-type(3) { z-index: 3; }
+  #medov .desk:nth-of-type(4) { z-index: 4; }
+  #medov .desk:nth-of-type(5) { z-index: 5; }
+  #medov .desk:nth-of-type(6) { z-index: 6; }
+  #medov .desk:nth-of-type(odd) .browser { transform: rotate(-1.2deg); }
+  #medov .desk:nth-of-type(even) .browser { transform: rotate(1.2deg); }
+  /* STABLE-D: a gallery wall, one large print in the middle, framed prints around it. */
+  #stabled .desks { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr) minmax(0, 1.15fr); align-items: center; row-gap: clamp(1.5rem, 3vw, 2.5rem); }
+  #stabled .desk:nth-of-type(1) { grid-column: 2; grid-row: 3 / span 2; }
+  #stabled .desk:nth-of-type(2) { grid-column: 1; grid-row: 3; }
+  #stabled .desk:nth-of-type(3) { grid-column: 3; grid-row: 3; }
+  #stabled .desk:nth-of-type(4) { grid-column: 1; grid-row: 4; }
+  #stabled .desk:nth-of-type(5) { grid-column: 3; grid-row: 4; }
+  #stabled .desk:nth-of-type(6) { grid-column: 1 / -1; grid-row: 5; width: 58%; justify-self: center; }
+  #stabled .desk .browser { border: 8px solid #2d1d15; border-radius: 6px; }
+  #stabled .desk .browser::before { display: none; }
+  #stabled .desk .cap { text-align: center; }
+  #work .desk:hover .browser { transform: translateY(-8px) rotate(0deg); }
+  #work .desk:hover { z-index: 9; }
 }
