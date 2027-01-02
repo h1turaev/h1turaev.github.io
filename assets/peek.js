@@ -9,7 +9,8 @@
   var main = document.querySelector('main');
   if (!app || !main || typeof HTMLDialogElement === 'undefined' || !window.fetch || !window.DOMParser) return;
   var root = document.documentElement;
-  var here = location.pathname.split('/').pop() || 'engineering.html';
+  // some hosts show the page's address without ".html": the name is the same page either way
+  var here = (location.pathname.split('/').pop() || 'engineering').replace(/\.html$/, '') + '.html';
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var WORDS = {

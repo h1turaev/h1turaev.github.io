@@ -142,7 +142,7 @@
     if (href.charAt(0) === '#' && href.length > 1 && document.getElementById(href.slice(1))) { remember(); return; }
     // a link to the other long page: it will offer the way back to this exact place
     if (/^(details|engineering)\.html/.test(href)) {
-      try { sessionStorage.setItem('pf-return', JSON.stringify({ href: location.pathname.split('/').pop() || 'engineering.html', y: window.scrollY, at: anchor(), name: place() })); } catch (e) { /* private mode */ }
+      try { sessionStorage.setItem('pf-return', JSON.stringify({ href: (location.pathname.split('/').pop() || 'engineering').replace(/\.html$/, '') + '.html', y: window.scrollY, at: anchor(), name: place() })); } catch (e) { /* private mode */ }
     }
   });
   // where the reader is, as "this far into this part": it survives pictures loading and a change of language
@@ -303,7 +303,7 @@
   // or, on the way back, land on that exact place
   try {
     var restore = JSON.parse(sessionStorage.getItem('pf-restore') || 'null');
-    var here = location.pathname.split('/').pop() || 'engineering.html';
+    var here = (location.pathname.split('/').pop() || 'engineering').replace(/\.html$/, '') + '.html';
     if (restore && restore.href === here) {
       sessionStorage.removeItem('pf-restore');
       // once when the page has loaded, and again when the translations and late pictures have settled,
