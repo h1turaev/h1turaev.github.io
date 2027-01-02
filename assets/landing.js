@@ -192,6 +192,65 @@
     });
   });
 
+  /* ---------- services: tap what is needed, and it goes into the message ---------- */
+  var picker = document.querySelector('.offer[data-pick]');
+  if (picker) {
+    var note = document.querySelector('.pick-note');
+    var chips = Array.prototype.slice.call(picker.children);
+    var HELLO = { en: 'Hello Humoyun, I need: ', ko: '안녕하세요, 다음이 필요합니다: ', uz: 'Salom Humoyun, menga kerak: ', ru: 'Здравствуйте, Хумоюн. Мне нужно: ' };
+    var SUBJECT = { en: 'Project', ko: '프로젝트 문의', uz: 'Loyiha', ru: 'Проект' };
+    var nameOf = function (chip) {
+      var lang = body.getAttribute('data-l') || 'en';
+      var el = chip.querySelector('.item [lang="' + lang + '"]') || chip.querySelector('.item [lang="en"]');
+      return el.textContent.replace(/\s+/g, ' ').trim();
+    };
+    var describe = function (chip) {
+      if (!note) return;
+      note.textContent = '';
+      Array.prototype.forEach.call(chip.querySelectorAll('.desc [lang]'), function (part) { note.appendChild(part.cloneNode(true)); });
+    };
+    var fillMessage = function () {
+      var lang = body.getAttribute('data-l') || 'en';
+      var picked = chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; }).map(nameOf);
+      var box = document.querySelector('.write-picked');
+      if (box) {
+        box.hidden = !picked.length;
+        box.querySelector('.write-picked-list').textContent = picked.join(', ');
+      }
+      var gmail = document.querySelector('#write a[href*="mail.google.com"]');
+      var mail = document.querySelector('#write a[href^="mailto:"]');
+      [gmail, mail].forEach(function (link) {
+        if (!link) return;
+        if (!link.hasAttribute('data-base')) link.setAttribute('data-base', link.getAttribute('href'));
+        var base = link.getAttribute('data-base');
+        if (!picked.length) { link.setAttribute('href', base); return; }
+        var subject = encodeURIComponent(SUBJECT[lang] || SUBJECT.en);
+        var text = encodeURIComponent((HELLO[lang] || HELLO.en) + picked.join(', ') + '.');
+        link.setAttribute('href', link === gmail ? base + '&su=' + subject + '&body=' + text : base + '?subject=' + subject + '&body=' + text);
+      });
+    };
+    picker.classList.add('picking');
+    chips.forEach(function (chip) {
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('tabindex', '0');
+      chip.setAttribute('aria-pressed', 'false');
+      var press = function () {
+        var on = chip.getAttribute('aria-pressed') !== 'true';
+        chip.setAttribute('aria-pressed', String(on));
+        describe(chip);
+        fillMessage();
+      };
+      chip.addEventListener('click', press);
+      chip.addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        press();
+      });
+    });
+    if (chips.length) describe(chips[0]);
+    document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { window.setTimeout(fillMessage, 0); }); });
+  }
+
   /* ---------- start ---------- */
   splitAll();
   setLang(pickLang(), false);

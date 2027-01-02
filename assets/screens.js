@@ -20,6 +20,8 @@
     var vh = window.innerHeight;
     onScreen.forEach(function (img) {
       if (!img.naturalWidth) return;
+      // the project page's opening screen on a phone is moved by its own script
+      if (img.closest('.m-open')) return;
       var box = img.getBoundingClientRect();
       // How far the picture can travel inside its frame, in screen pixels.
       var travel = (img.naturalHeight / img.naturalWidth) * box.width - box.height;

@@ -10,7 +10,7 @@
 
   var LANGS = ['ko', 'en', 'uz', 'ru'];
   var FETCHED = { uz: true, ru: true };
-  var VERSION = '1';
+  var VERSION = '3';
   var buttons = document.querySelectorAll('.lang button');
   var current = 'en';
   var built = {};
@@ -103,4 +103,24 @@
   buttons.forEach(function (button) {
     button.addEventListener('click', function () { setLang(button.getAttribute('data-set')); });
   });
+
+  // A piece of page brought in later (a part opened in the side panel from the deep-dive page)
+  // goes through the same steps: in Uzbek and Russian each English text gets its translation set
+  // beside it, and a text with no translation stays on show.
+  window.PF_translate = function (root) {
+    var lang = current;
+    if (!FETCHED[lang]) return;
+    var table = (window.PF_I18N || {})[lang] || {};
+    Array.prototype.forEach.call(root.querySelectorAll('[lang="en"]'), function (el) {
+      var text = el.innerHTML.replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      var html = table[keyOf(text)];
+      if (typeof html !== 'string') { el.setAttribute('lang', lang); return; }
+      var copy = el.cloneNode(false);
+      copy.removeAttribute('id');
+      copy.setAttribute('lang', lang);
+      copy.innerHTML = html;
+      el.parentNode.insertBefore(copy, el.nextSibling);
+    });
+  };
 })();

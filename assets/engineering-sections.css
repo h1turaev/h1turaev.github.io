@@ -393,3 +393,12 @@
     .cta a, .index a, .index .it, .proof-wrap .proof a, .dlink a, .more ul a, .gallery .ph img, .rs-btn, .totop, #contact .cbox .v a { transition: none; }
   }
 }
+
+/* No pins anywhere: nothing on these pages is "tacked to a wall" (the owner's order, 2027-01-02).
+   Cards, the portrait, the notes and the resume sheet sit flat and straight. */
+@media screen {
+  .outcomes > div::before, .about .portrait::before, .about .portrait::after, .facts2 > div::before,
+  .sheet::before, .sheet::after, .print::before, .print::after { content: none !important; display: none !important; }
+  .about .portrait, .facts2 > div, .sheet, .outcomes > div { transform: none !important; rotate: none !important; }
+  .sheet { box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.8) !important; }
+}

@@ -426,3 +426,78 @@
   /* The narrowest phones: a long word in a section title still fits the line. */
   .band h2 { font-size: clamp(1.5rem, 8.4vw, 2rem); }
 }
+
+/* ================= The phone (under 720px) =================
+   Not the desktop page made narrow: no frame, one language button, a tab bar, the phone screens
+   first, every row of pictures sliding sideways, and the technical cases as a list that opens. */
+@media screen and (max-width: 719px) {
+  :root { --fw: 0px; }
+  body::after { display: none; }
+  .top .wrap { padding-inline: 16px; gap: 6px 10px; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* The other projects are one tap away in the tab bar, so the header stays one row. */
+  body[class^='pj-'] .top .nav { display: none; }
+  body[class^='pj-'] .totop { display: none; }
+
+  .pj > section > .wrap { display: flex; flex-direction: column; padding-inline: 18px; }
+  .pj > section > .wrap > * { order: 6; }
+
+  /* First screen: the site on a phone, then what it is. */
+  .pj > section > .wrap > .pj-hero { order: 1; display: flex; flex-direction: column; gap: 1.5rem; width: auto; min-height: 0; margin: 0; padding-top: 1rem; }
+  .pj .pj-hero .pj-show { order: -1; display: grid; justify-items: center; width: 100%; margin: 0; padding: 0; }
+  .pj .pj-show .pc-home { display: none; }
+  .pj .pj-show .pj-phone { position: static; width: min(58%, 14.5rem); aspect-ratio: 390 / 844; }
+  .pj .pj-hero .band h2 { font-size: clamp(2rem, 9.6vw, 2.7rem); max-width: none; }
+  body[class^='pj-'] .pj-hero .band h2[lang='ru'] { font-size: clamp(1.8rem, 8.6vw, 2.4rem); }
+
+  /* Rows of pictures slide sideways; the next one always peeks in. */
+  .pj > section > .wrap > .gallery.g5:not(.g4) { order: 2; }
+  .pj > section > .wrap > .pcs-hint { order: 3; margin: 1.75rem 0 0; }
+  .pj > section > .wrap > .pcs:not(.ops) { order: 4; }
+  .pj .pcs, .pj .gallery {
+    display: flex; grid-template-columns: none; gap: 12px; width: auto; max-width: none; margin: 0.9rem -18px 0; padding: 4px 18px 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .pj .pcs::-webkit-scrollbar, .pj .gallery::-webkit-scrollbar { display: none; }
+  .pj .pcs .pc { flex: 0 0 min(84vw, 22rem); width: auto; margin: 0; scroll-snap-align: start; }
+  .pj .pcs .pc a { transform: none; }
+  .pj .pcs .pc figcaption, .pj .gallery .ph figcaption { font-size: 14.5px; text-align: left; }
+  .pj .pcs.ops .ops-phone { flex: 0 0 min(46vw, 12rem); width: auto; margin: 0; scroll-snap-align: start; }
+  .pj .pcs.ops .ops-phone img { transform: none; }
+  .pj .gallery .ph { flex: 0 0 min(60vw, 15rem); margin: 0; scroll-snap-align: start; }
+  .pj .gallery.g4 { margin-left: -18px; }
+  .pj .tech-head { margin-top: 3rem; }
+
+  /* Technical cases: titles to tap, each opening its text and its evidence. */
+  .pj .case.m-acc { display: block; margin-top: 0; padding: 14px 0 12px; border-top: 1px solid var(--line2); }
+  .pj .tech-head ~ .case.m-acc:first-of-type, .pj .pcs.ops ~ .case.m-acc { margin-top: 0; }
+  .pj .case.m-acc .txt > h3 {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin: 6px 0 0; min-height: 44px;
+    font-size: 1.3rem; line-height: 1.14; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .pj .case.m-acc .txt > h3::after {
+    content: ''; flex: none; width: 10px; height: 10px; margin: 5px 6px 0 0; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+    transform: rotate(45deg); transition: transform 0.3s var(--ease);
+  }
+  .pj .case.m-acc.open .txt > h3::after { transform: translateY(5px) rotate(-135deg); }
+  .pj .case.m-acc:not(.open) .txt > :not(h3):not(.lead):not(.path), .pj .case.m-acc:not(.open) .ev { display: none; }
+  .pj .case.m-acc:not(.open) .lead { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 6px 0 0; font-size: 15px; color: var(--dim); }
+  .pj .case.m-acc.open .ev { margin-top: 18px; }
+  .pj .case.m-acc .txt > h3:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+}
+@media screen and (max-width: 719px) and (prefers-reduced-motion: reduce) {
+  .pj .case.m-acc .txt > h3::after { transition: none; }
+}
+@media screen and (max-width: 719px) {
+  /* The engineering page: its four results are one row to swipe, not four screens to scroll. */
+  .outcomes {
+    display: flex; grid-template-columns: none; gap: 12px; margin-inline: -20px; padding: 6px 20px 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .outcomes::-webkit-scrollbar { display: none; }
+  .outcomes > * { flex: 0 0 min(78vw, 19rem); scroll-snap-align: start; }
+}
+
+/* Russian: one face for the whole line, so Latin letters inside a Cyrillic title match it. */
+#app[data-l='ru'] { --board: 'Oswald', 'Barlow Condensed', 'Do Hyeon', 'Arial Narrow', sans-serif; }

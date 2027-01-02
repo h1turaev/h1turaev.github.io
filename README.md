@@ -1,6 +1,6 @@
-# Humoyun Turaev (Ray)
+# Humoyun Turaev
 
-Senior Lead Developer at **Seeann Solution** in Songdo, Incheon, Korea.
+Senior Software Developer at **Seeann Solution** in Songdo, Incheon, Korea.
 
 Seeann Solution makes patient-specific surgical guides and implants from CT scans.
 I lead development of the company's medical ordering platform, where surgeons place orders
