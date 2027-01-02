@@ -264,6 +264,26 @@ html.eng .nav a[aria-current='true'] { color: #fafafa !important; box-shadow: 0 
   .pj .gallery.g4:has(> .ph:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(1240px, calc(100vw - 40px)); margin-left: calc(50% - min(620px, 50vw - 20px)); }
 }
 
+/* ---- "About me" on a phone: the first lines stand open, the rest opens for whoever wants to read it ---- */
+.me-more { display: flow-root; }
+.me .me-say .me-more > .pitch:first-child { margin-top: 0.9rem; }
+.me-toggle { display: none; }
+@media (max-width: 719px) {
+  .me-more[hidden] { display: none; }
+  @supports (content-visibility: hidden) { .me-more[hidden='until-found'] { display: block; } }
+  .me-toggle:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 1.1rem; padding: 0 16px; border: 1px solid #3f3f46; border-radius: 8px; background: #111113; color: #e4e4e7; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+  html.land #me { overflow-anchor: none; }
+  .me-toggle:focus-visible { outline: 2px solid #fafafa; outline-offset: 2px; }
+  .me-toggle svg { flex: none; transition: rotate 0.3s; }
+  .me-toggle .me-close, .me-toggle[aria-expanded='true'] .me-open { display: none; }
+  .me-toggle[aria-expanded='true'] .me-close { display: inline; }
+  .me-toggle[aria-expanded='true'] svg { rotate: 180deg; }
+  /* while the text is read the button stays at hand, just above the tab bar */
+  .me-toggle[aria-expanded='true'] { position: sticky; bottom: calc(var(--me-bar, 72px) + 10px); z-index: 2; box-shadow: 0 0 0 6px #09090b; }
+  #me .me-toggle + .cta { margin-top: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .me-toggle svg { transition: none; } }
+
 /* ---- "Pictures": every page of the project, as a window and as a phone, in different sizes ---- */
 .shots { order: 5; margin: clamp(3rem, 7vw, 6rem) 0 0; padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid #27272a; }
 .shots-title { margin: 0; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1; color: #fafafa; }

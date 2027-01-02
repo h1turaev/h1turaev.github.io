@@ -54,7 +54,7 @@ body[data-l] { --m-ground: var(--felt); --m-accent: var(--acc); --m-on-accent: v
   .tabbar a {
     display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 52px; padding: 4px 2px;
     border: 0; border-radius: 14px; text-decoration: none; color: color-mix(in srgb, var(--m-ink) 88%, transparent);
-    font: 600 0.71875rem/1.1 inherit; font-family: inherit; letter-spacing: 0.01em; white-space: nowrap;
+    font-family: inherit; font-size: clamp(11.5px, 3.35vw, 14px); font-weight: 600; line-height: 1.15; letter-spacing: 0; white-space: nowrap;
     transition: background-color 0.25s, color 0.25s;
   }
   .tabbar svg { width: 24px; height: 24px; }
@@ -72,7 +72,7 @@ body[data-l] { --m-ground: var(--felt); --m-accent: var(--acc); --m-on-accent: v
 }
 @media (max-width: 340px) {
   .tabbar { padding-inline: 4px; gap: 0; }
-  .tabbar a { font-size: 0.65rem; letter-spacing: 0; }
+  .tabbar a { padding-inline: 0; }
 }
 
 /* Small things a thumb and an eye need on a phone. */

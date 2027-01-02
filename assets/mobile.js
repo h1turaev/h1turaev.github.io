@@ -141,6 +141,51 @@
   }
 })();
 
+/* "About me" on a phone: the first lines are shown, the rest opens and folds away again, so whoever
+   came for the work is two swipes from it. */
+(function () {
+  'use strict';
+  var more = document.getElementById('me-more');
+  var button = document.querySelector('.me-toggle');
+  if (!more || !button) return;
+  var phone = window.matchMedia('(max-width: 719px)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var measure = function () {
+    // the page is a different height now: what appears on scroll has to know
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  };
+  var set = function (open) {
+    button.setAttribute('aria-expanded', String(open));
+    if (open) more.removeAttribute('hidden'); else more.setAttribute('hidden', 'until-found');
+  };
+  var arrange = function () {
+    button.hidden = !phone.matches;
+    set(!phone.matches);
+    var bar = document.querySelector('.tabbar');
+    if (bar && phone.matches) button.style.setProperty('--me-bar', bar.offsetHeight + 'px');
+  };
+  button.addEventListener('click', function () {
+    var open = button.getAttribute('aria-expanded') !== 'true';
+    if (open) {
+      // the text opens below the reader: the page stays where it is, at the text's first line
+      var y = window.scrollY;
+      set(true);
+      window.scrollTo({ top: y, behavior: 'instant' });
+      if (more.animate && !calm.matches) more.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    } else {
+      // wherever in the text it is folded, the button stays under the finger and the page closes round it
+      var before = button.getBoundingClientRect().top;
+      set(false);
+      window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
+    }
+    measure();
+  });
+  // a word searched for in the browser, found in the folded text, opens it
+  more.addEventListener('beforematch', function () { button.setAttribute('aria-expanded', 'true'); window.setTimeout(measure, 0); });
+  if (phone.addEventListener) phone.addEventListener('change', function () { arrange(); measure(); }); else phone.addListener(arrange);
+  arrange();
+})();
+
 /* On a phone: a window that says the site is seen whole, and better, on a desktop or a laptop.
    It opens every time the site is entered (the owner's wish: not once per phone), on whichever page
    that is; going from one page of the site to another does not open it again. */
