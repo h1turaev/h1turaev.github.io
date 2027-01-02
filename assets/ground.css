@@ -279,7 +279,7 @@ html.eng .nav a[aria-current='true'] { color: #fafafa !important; box-shadow: 0 
   .me-toggle[aria-expanded='true'] .me-close { display: inline; }
   .me-toggle[aria-expanded='true'] svg { rotate: 180deg; }
   /* while the text is read the button stays at hand, just above the tab bar */
-  .me-toggle[aria-expanded='true'] { position: sticky; bottom: calc(var(--me-bar, 72px) + 10px); z-index: 2; box-shadow: 0 0 0 6px #09090b; }
+  .me-toggle[aria-expanded='true'] { position: sticky; bottom: calc(var(--me-bar, 72px) + 10px); z-index: 2; box-shadow: 0 0 0 11px #09090b; }
   #me .me-toggle + .cta { margin-top: 0.75rem; }
 }
 @media (prefers-reduced-motion: reduce) { .me-toggle svg { transition: none; } }
